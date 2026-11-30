@@ -6,6 +6,12 @@
 alter table public.films
   add column if not exists subtitles jsonb not null default '[]'::jsonb;
 
+-- 1b) Filmlere görüntü kalitesi seçenekleri: [{ "label": "720p", "src": "https://..." }, …]
+alter table public.films
+  add column if not exists qualities jsonb not null default '[]'::jsonb;
+
+notify pgrst, 'reload schema';
+
 -- 2) Depolama (Storage): yalnızca yönetici (profiles.role = 'admin') dosya yükleyebilir,
 --    güncelleyebilir ve silebilir. Okuma, bucket "Public" olduğu için herkese açıktır.
 --    Bucket adı: filimler ve filmler

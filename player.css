@@ -40,6 +40,53 @@
   inset: 0;
   z-index: 1;
   cursor: pointer;
+  touch-action: manipulation;   /* çift dokunuşta sayfa yakınlaşmasın */
+}
+
+/* ---------- Altyazılar ---------- */
+.tlf-captions {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 7%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  pointer-events: none;
+  transition: bottom .3s ease;
+}
+.tlf-captions span {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 10px 3px;
+  background: rgba(10, 10, 10, .62);
+  color: #fbf7f0;
+  font: 500 clamp(14px, 2.3vw, 26px)/1.35 Arial, Helvetica, sans-serif;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+  border-radius: 2px;
+}
+/* Kontroller görünürken altyazı yukarı kayar */
+.tlf-player:not(.is-idle) .tlf-captions { bottom: 92px; }
+.tlf-player.is-ended .tlf-captions,
+.tlf-player.is-error .tlf-captions { display: none; }
+.tlf-player.is-fullscreen .tlf-captions span { font-size: clamp(20px, 2.6vw, 42px); }
+.tlf-player.is-fullscreen:not(.is-idle) .tlf-captions { bottom: 120px; }
+
+/* Altyazı açıkken düğmenin altında kırmızı çizgi */
+.tlf-subs { position: relative; }
+.tlf-cc { position: relative; }
+.tlf-player.is-subs-on .tlf-cc::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+  height: 2px;
+  background: var(--tlf-red);
 }
 
 /* ---------- Ortadaki büyük oynat düğmesi ---------- */
@@ -64,6 +111,7 @@
 }
 .tlf-bigplay svg { width: 30px; height: 30px; margin-left: 4px; }
 .tlf-bigplay:hover { transform: scale(1.06); background: rgba(168, 59, 53, .85); border-color: var(--tlf-red); color: var(--tlf-text); }
+.tlf-player.is-started .tlf-bigplay,   /* film bir kez başladıktan sonra alt çubuk yeterli */
 .tlf-player.is-playing .tlf-bigplay,
 .tlf-player.is-loading .tlf-bigplay,
 .tlf-player.is-ended .tlf-bigplay,
@@ -304,18 +352,189 @@
   opacity: .6;
 }
 
+/* ---------- Ses ---------- */
+.tlf-volume {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tlf-vol {
+  --val: 100%;
+  width: 0;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: width .2s ease, opacity .2s ease;
+}
+.tlf-volume:hover .tlf-vol,
+.tlf-vol:focus-visible { width: 78px; opacity: 1; }
+.tlf-vol::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(90deg, var(--tlf-gold) var(--val), var(--tlf-line) var(--val));
+}
+.tlf-vol::-moz-range-track { height: 3px; background: var(--tlf-line); }
+.tlf-vol::-moz-range-progress { height: 3px; background: var(--tlf-gold); }
+.tlf-vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tlf-text);
+}
+.tlf-vol::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--tlf-text); }
+
+/* ---------- Oynatma hızı ---------- */
+.tlf-speed { position: relative; }
+.tlf-speed-btn {
+  width: auto;
+  min-width: 44px;
+  padding: 0 8px;
+  border-radius: 3px;
+  font: 700 12px Arial, sans-serif;
+  letter-spacing: .04em;
+}
+.tlf-player.is-fast .tlf-speed-btn { color: var(--tlf-gold); }
+
+/* ---------- Görüntü kalitesi ---------- */
+.tlf-quality { position: relative; }
+.tlf-q-btn {
+  width: auto;
+  min-width: 52px;
+  padding: 0 8px;
+  border-radius: 3px;
+  font: 700 12px Arial, sans-serif;
+  letter-spacing: .04em;
+}
+/* Otomatik moddayken etiketin üstünde küçük altın nokta */
+.tlf-player.is-q-auto .tlf-q-btn { position: relative; }
+.tlf-player.is-q-auto .tlf-q-btn::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tlf-gold);
+}
+
+.tlf-menu {
+  position: absolute;
+  right: 0;
+  bottom: 46px;
+  min-width: 150px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: rgba(27, 25, 24, .97);
+  border: 1px solid rgba(197, 164, 106, .35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .55);
+  animation: tlf-fade .15s ease;
+}
+.tlf-menu-title {
+  padding: 6px 16px 8px;
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--tlf-gold);
+  border-bottom: 1px solid var(--tlf-line);
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+.tlf-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--tlf-text);
+  font: 13px Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.tlf-menu button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+.tlf-menu button[aria-checked="true"] { color: var(--tlf-gold); }
+.tlf-menu button[aria-checked="true"]::before { background: var(--tlf-red); }
+.tlf-menu button:hover,
+.tlf-menu button:focus-visible { background: rgba(255, 255, 255, .06); outline: none; }
+
+/* ---------- Ortadaki kısa bilgi (ör. "+10 sn") ---------- */
+.tlf-osd {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  z-index: 3;
+  padding: 8px 16px;
+  background: rgba(16, 16, 16, .72);
+  border: 1px solid rgba(197, 164, 106, .35);
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: var(--tlf-text);
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.tlf-osd.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Kontrollerin otomatik gizlenmesi ---------- */
+.tlf-player.is-idle .tlf-controls { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.tlf-player.is-idle,
+.tlf-player.is-idle .tlf-stage { cursor: none; }
+
+/* ---------- Tam ekran ---------- */
+.tlf-player:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border: 0; }
+.tlf-player:-webkit-full-screen { width: 100%; height: 100%; aspect-ratio: auto; border: 0; }
+.tlf-player.is-fullscreen .tlf-controls { padding: 60px 32px 22px; }
+.tlf-player.is-fullscreen .tlf-btn { width: 44px; height: 44px; }
+.tlf-player.is-fullscreen .tlf-btn svg { width: 25px; height: 25px; }
+.tlf-player.is-fullscreen .tlf-time { font-size: 14px; }
+
+/* Dokunmatik cihazlarda ses telefonun tuşlarıyla ayarlanır; kaydırıcı gizlenir */
+@media (hover: none) {
+  .tlf-vol { display: none; }
+}
+
 /* ---------- Küçük ekranlar ---------- */
 @media (max-width: 600px) {
   .tlf-controls { padding: 26px 10px 6px; }
   .tlf-row { gap: 8px; margin-top: 4px; }
   .tlf-btn { width: 40px; height: 40px; }
-  .tlf-mark span { display: none; }
+  .tlf-mark { display: none; }
+  .tlf-time { font-size: 11px; }
+  .tlf-btn svg { width: 20px; height: 20px; }
+  .tlf-speed-btn { min-width: 38px; padding: 0 4px; }
+  .tlf-player:not(.is-idle) .tlf-captions { bottom: 64px; }
+  .tlf-captions { left: 3%; right: 3%; }
   .tlf-bigplay { width: 66px; height: 66px; margin: -33px 0 0 -33px; }
   .tlf-bigplay svg { width: 24px; height: 24px; }
   .tlf-screen { gap: 9px; padding: 14px; }
   .tlf-screen img { width: 44px; height: 44px; }
   .tlf-screen p { font-size: 12px; }
   .tlf-action { padding: 10px 14px; }
+}
+
+/* Çok dar telefonlarda sarma düğmeleri yer kaplamasın (3. aşamada çift dokunarak sarma gelecek) */
+@media (max-width: 480px) {
+  .tlf-rew, .tlf-fwd { display: none; }
+  .tlf-row { gap: 4px; }
+  .tlf-btn { width: 34px; height: 34px; }
+  .tlf-speed-btn { min-width: 34px; }
+  .tlf-q-btn { min-width: 44px; padding: 0 4px; font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

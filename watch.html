@@ -342,10 +342,19 @@
         player.append(t);
       });
 
-      // THE LAST FRAME oynatıcısı (player.js). Yüklenemezse tarayıcının standart oynatıcısı kalır.
-      if (typeof TLFPlayer !== "undefined") TLFPlayer.mount(player, { title: title || "The Last Frame" });
+      // Görüntü kalitesi seçenekleri (film kaydındaki "qualities" alanından; yalnızca veritabanından okunur)
+      const qualities = ((subFilm && subFilm.qualities) || [])
+        .filter(q => q && q.src && q.label)
+        .map(q => ({ label: String(q.label), src: new URL(q.src, window.location.href).href }));
 
-      player.src = new URL(videoFile, window.location.href).href;
+      // THE LAST FRAME oynatıcısı (player.js). Yüklenemezse tarayıcının standart oynatıcısı kalır.
+      let startSrc = null;
+      if (typeof TLFPlayer !== "undefined") {
+        const tlf = TLFPlayer.mount(player, { title: title || "The Last Frame", qualities });
+        startSrc = tlf.startSrc;   // birden fazla kalite varsa oynatıcının seçtiği dosya
+      }
+
+      player.src = startSrc || new URL(videoFile, window.location.href).href;
       filmTitle.textContent = title || "The Last Frame Film";
       watchInfo.textContent = "Film yükleniyor...";
 

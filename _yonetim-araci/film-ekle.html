@@ -38,6 +38,13 @@
     .ghost.danger { border-color: var(--red); color: #d98a85; }
     .sub-row { display: grid; grid-template-columns: 1.4fr .5fr .8fr auto; gap: 10px; align-items: end; margin-bottom: 10px; }
     .sub-row label { margin: 0; }
+    .q-row { display: grid; grid-template-columns: 1.6fr .6fr auto; gap: 10px; align-items: end; margin-bottom: 10px; }
+    .q-row label { margin: 0; }
+    @media (max-width: 640px) { .q-row { grid-template-columns: 1fr; } }
+    .sub-row .sub-ai { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0; font: 13px Arial, sans-serif; color: var(--text); cursor: pointer; }
+    .sub-row .sub-ai input { width: 16px; height: 16px; accent-color: var(--gold); flex: none; }
+    .sub-row .sub-ai input:disabled + span { opacity: .45; }
+    .sub-row .sub-ai small { color: var(--muted); }
     .err { color: #d98a85; font: 13px/1.6 Arial, sans-serif; margin: 10px 0 0; }
     .ok { color: var(--gold); font: 13px/1.6 Arial, sans-serif; margin: 10px 0 0; }
     .log { margin-top: 16px; font: 12px/1.7 Arial, sans-serif; color: #d6cdc1; }
@@ -160,6 +167,17 @@
           <input type="text" id="f-video-url" placeholder="https://... (.mp4 linki ya da YouTube / Vimeo / Dailymotion / archive.org sayfası)">
           <small id="f-video-hint">Doğrudan .mp4 linki sitenin kendi oynatıcısında oynar. YouTube, Vimeo, Dailymotion veya archive.org sayfa linki ise o sitenin resmi oynatıcısı gömülür (film öncesi reklam ve buradaki altyazılar o zaman gösterilmez).</small>
         </label>
+
+        <p class="eyebrow" style="margin:6px 0 10px">GÖRÜNTÜ KALİTESİ (isteğe bağlı)</p>
+        <p class="or" style="margin:0 0 12px">İzleyicilere kalite seçeneği (1080p / 720p / 480p…) sunmak istersen, aynı filmin daha düşük kaliteli sürümlerini de ekle. Sürümleri HandBrake ile hazırlayabilirsin. Eklemezsen film tek kalitede oynar.</p>
+        <label>Yukarıdaki ana video dosyasının kalitesi
+          <select id="f-main-q">
+            <option>2160p</option><option selected>1080p</option><option>720p</option><option>480p</option><option>360p</option>
+          </select>
+        </label>
+        <div id="q-rows"></div>
+        <button class="ghost" type="button" id="add-q">+ KALİTE SÜRÜMÜ EKLE</button>
+        <div style="height:18px"></div>
 
         <label>Afiş görseli
           <input type="file" id="f-poster-file" accept="image/*">
@@ -328,11 +346,38 @@
       <label>Dosya <input type="file" class="sub-file" accept=".srt,.vtt"></label>
       <label>Dil kodu <input type="text" class="sub-lang" value="tr" maxlength="5"></label>
       <label>Görünen ad <input type="text" class="sub-label" value="Türkçe" maxlength="20"></label>
-      <button type="button" class="ghost danger">SİL</button>`;
+      <button type="button" class="ghost danger">SİL</button>
+      <label class="sub-ai"><input type="checkbox" class="sub-translate">
+        <span>Yapay zekâ ile <b>Türkçe çevirisini</b> de oluştur <small>(altyazı başka bir dildeyse; filme ayrı bir "Türkçe" seçeneği eklenir)</small></span>
+      </label>`;
     row.querySelector("button").addEventListener("click", () => row.remove());
+    // Dil kodu "tr" ise çeviri seçeneği anlamsız: kapat
+    const langInput = row.querySelector(".sub-lang"), aiBox = row.querySelector(".sub-translate");
+    const syncAi = () => {
+      const isTr = langInput.value.trim().toLowerCase() === "tr";
+      aiBox.disabled = isTr;
+      if (isTr) aiBox.checked = false;
+    };
+    langInput.addEventListener("input", syncAi);
+    syncAi();
     $("#sub-rows").append(row);
   }
   $("#add-sub").addEventListener("click", addSubRow);
+
+  /* ---------- KALİTE SÜRÜMLERİ ---------- */
+  const QUALITY_LABELS = ["2160p", "1080p", "720p", "480p", "360p"];
+  function addQualityRow() {
+    const row = mk("div", "q-row");
+    const used = [$("#f-main-q").value, ...[...document.querySelectorAll(".q-label")].map(s => s.value)];
+    const suggest = QUALITY_LABELS.find(l => !used.includes(l) && parseInt(l) < parseInt($("#f-main-q").value)) || "720p";
+    row.innerHTML = `
+      <label>Aynı filmin başka kalitedeki dosyası <input type="file" class="q-file" accept="video/mp4,video/*"></label>
+      <label>Kalite <select class="q-label">${QUALITY_LABELS.map(l => `<option${l === suggest ? " selected" : ""}>${l}</option>`).join("")}</select></label>
+      <button type="button" class="ghost danger">SİL</button>`;
+    row.querySelector("button").addEventListener("click", () => row.remove());
+    $("#q-rows").append(row);
+  }
+  $("#add-q").addEventListener("click", addQualityRow);
 
   /* ---------- YARDIMCILAR ---------- */
   function slugify(s) {
@@ -346,6 +391,68 @@
     text = text.replace(/^﻿/, "").replace(/\r+/g, "");
     if (/^WEBVTT/.test(text)) return text;
     return "WEBVTT\n\n" + text.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
+  }
+
+  /* ---------- YAPAY ZEKÂ İLE ALTYAZI ÇEVİRİSİ ----------
+     Altyazı, zaman kodları tarayıcıda kalacak şekilde parçalara bölünür; yalnızca metin satırları
+     Supabase'deki "translate-subtitles" fonksiyonuna (oradan Claude'a) gönderilir. Böylece senkron bozulmaz. */
+  const TRANSLATE_FUNCTION = "translate-subtitles";
+  const TRANSLATE_CHUNK = 100;          // tek istekte gönderilen altyazı satırı
+  const TRANSLATE_RETRIES = 2;          // bir parça başarısız olursa kaç kez daha denensin
+  const TRANSLATE_PARALLEL = 3;         // aynı anda çevrilen parça sayısı
+
+  // VTT metnini bloklara ayırır: { head: [kimlik?, zaman satırı], text: "..." } ya da { raw: "..." } (NOTE, STYLE vb.)
+  function parseVtt(vtt) {
+    const blocks = vtt.replace(/^﻿/, "").replace(/\r/g, "").split(/\n{2,}/);
+    const header = blocks.shift();      // "WEBVTT ..." satırı
+    return {
+      header,
+      blocks: blocks.filter(b => b.trim()).map(b => {
+        const lines = b.split("\n");
+        const t = lines.findIndex(l => l.includes("-->"));
+        if (t < 0) return { raw: b };
+        return { head: lines.slice(0, t + 1), text: lines.slice(t + 1).join("\n") };
+      })
+    };
+  }
+  const buildVtt = parsed => [parsed.header, ...parsed.blocks.map(b => b.raw ?? [...b.head, b.text].join("\n"))].join("\n\n") + "\n";
+
+  async function translateChunk(lines, target, filmTitle) {
+    let lastError;
+    for (let attempt = 0; attempt <= TRANSLATE_RETRIES; attempt++) {
+      const { data, error } = await sb.functions.invoke(TRANSLATE_FUNCTION, { body: { lines, target, title: filmTitle } });
+      if (!error && data && Array.isArray(data.translations) && data.translations.length === lines.length) return data.translations;
+      lastError = error ? error.message : "Beklenmeyen yanıt";
+      if (error) {
+        try { lastError = (await error.context.json()).error || lastError; } catch (e) {}
+        // Yetki / ayar hatalarında tekrar denemenin anlamı yok
+        if (error.context && [401, 403, 400].includes(error.context.status)) break;
+      }
+      await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+    }
+    throw new Error("Çeviri başarısız: " + lastError);
+  }
+
+  async function translateVtt(vttText, target, filmTitle, onProgress) {
+    const parsed = parseVtt(vttText);
+    const cues = parsed.blocks.filter(b => b.head && b.text.trim());
+    if (!cues.length) throw new Error("Altyazı dosyasında çevrilecek satır bulunamadı.");
+    const parts = [];
+    for (let i = 0; i < cues.length; i += TRANSLATE_CHUNK) parts.push(cues.slice(i, i + TRANSLATE_CHUNK));
+
+    // Aynı anda en fazla TRANSLATE_PARALLEL parça çevrilir; her parça kendi yerine yazılır, sıra bozulmaz
+    let next = 0, done = 0;
+    async function worker() {
+      while (next < parts.length) {
+        const part = parts[next++];
+        const out = await translateChunk(part.map(c => c.text), target, filmTitle);
+        part.forEach((c, j) => { c.text = out[j].replace(/\r/g, "").replace(/\n{2,}/g, "\n").trim() || c.text; });
+        done += part.length;
+        onProgress(Math.min(1, done / cues.length));
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(TRANSLATE_PARALLEL, parts.length) }, worker));
+    return buildVtt(parsed);
   }
 
   function addLog(text) {
@@ -403,6 +510,18 @@
     const videoUrlInput = $("#f-video-url").value.trim();
     if (!videoFile && !videoUrlInput) { err.textContent = "Bir video dosyası seç ya da video adresi yaz."; err.hidden = false; return; }
 
+    // Kalite sürümleri: yalnızca sitenin kendi oynatıcısında (MP4) anlamlı; etiketler tekrar etmemeli
+    const mainQ = $("#f-main-q").value;
+    const qRows = [...document.querySelectorAll(".q-row")].filter(r => r.querySelector(".q-file").files[0]);
+    if (qRows.length) {
+      const isEmbed = !videoFile && typeof Embed !== "undefined" && Embed.parse(videoUrlInput);
+      const labels = [mainQ, ...qRows.map(r => r.querySelector(".q-label").value)];
+      const problem = isEmbed ? "Kalite sürümleri YouTube/Vimeo gibi gömülü videolarda kullanılamaz; ana video bir MP4 olmalı."
+        : new Set(labels).size !== labels.length ? "Her kalite sürümünün etiketi farklı olmalı (ör. ana dosya 1080p, ek sürümler 720p ve 480p)."
+        : "";
+      if (problem) { err.textContent = problem; err.hidden = false; return; }
+    }
+
     btn.disabled = true;
     try {
       const id = slugify(title) + "-" + Date.now().toString(36).slice(-4);
@@ -410,22 +529,49 @@
       let video = videoUrlInput;
       if (videoFile) video = await uploadWithLog("Video yükleniyor: " + videoFile.name, `${id}/video.${extOf(videoFile.name)}`, videoFile);
 
+      // Ek kalite sürümlerini yükle; ana dosya da listeye kendi etiketiyle girer
+      const qualities = [];
+      if (qRows.length) {
+        qualities.push({ label: mainQ, src: video });
+        for (const row of qRows) {
+          const file = row.querySelector(".q-file").files[0];
+          const label = row.querySelector(".q-label").value;
+          const src = await uploadWithLog(`${label} sürümü yükleniyor: ${file.name}`, `${id}/video-${label}.${extOf(file.name)}`, file);
+          qualities.push({ label, src });
+        }
+      }
+
       let poster = $("#f-poster-url").value.trim();
       const posterFile = $("#f-poster-file").files[0];
       if (posterFile) poster = await uploadWithLog("Afiş yükleniyor: " + posterFile.name, `${id}/afis.${extOf(posterFile.name)}`, posterFile);
 
       const subtitles = [];
-      for (const row of document.querySelectorAll(".sub-row")) {
+      const rows = [...document.querySelectorAll(".sub-row")];
+      const hasManualTr = rows.some(r => r.querySelector(".sub-file").files[0] && r.querySelector(".sub-lang").value.trim().toLowerCase() === "tr");
+      let aiDone = false;
+      for (const row of rows) {
         const file = row.querySelector(".sub-file").files[0];
         if (!file) continue;
-        const lang = (row.querySelector(".sub-lang").value.trim() || "tr").toLowerCase();
+        const lang = (row.querySelector(".sub-lang").value.trim() || "tr").toLowerCase().replace(/[^a-z0-9-]/g, "") || "xx";
         const label = row.querySelector(".sub-label").value.trim() || lang;
-        const vtt = new Blob([srtToVtt(await file.text())], { type: "text/vtt" });
+        const vttText = srtToVtt(await file.text());
+        const vtt = new Blob([vttText], { type: "text/vtt" });
         const src = await uploadWithLog(`Altyazı yükleniyor (${label})`, `${id}/altyazi-${lang}.vtt`, vtt, "text/vtt");
         subtitles.push({ lang, label, src });
+
+        // Yapay zekâ ile Türkçe çeviri (bir kez; elle eklenmiş Türkçe altyazı varsa ayrı adla)
+        if (row.querySelector(".sub-translate").checked && lang !== "tr" && !aiDone) {
+          aiDone = true;
+          const fill = addLog(`Yapay zekâ Türkçeye çeviriyor (${label} altyazısından)… Uzun filmlerde birkaç dakika sürebilir, sayfayı kapatma.`);
+          const trText = await translateVtt(vttText, "tr", title, p => { fill.style.width = Math.round(p * 100) + "%"; });
+          const trLabel = hasManualTr ? "Türkçe (YZ)" : "Türkçe";
+          const trPath = `${id}/altyazi-${hasManualTr ? "tr-yz" : "tr"}.vtt`;
+          const trSrc = await uploadWithLog(`Türkçe altyazı yükleniyor (${trLabel})`, trPath, new Blob([trText], { type: "text/vtt" }), "text/vtt");
+          subtitles.push({ lang: "tr", label: trLabel, src: trSrc });
+        }
       }
 
-      const { error } = await sb.from("films").insert({
+      const record = {
         id, title,
         year: $("#f-year").value.trim(),
         director: $("#f-director").value.trim(),
@@ -435,13 +581,20 @@
         language: $("#f-language").value.trim(),
         description: $("#f-description").value.trim(),
         poster, video, subtitles
-      });
+      };
+      // "qualities" sütunu yalnızca kalite sürümü eklendiyse gönderilir (sütun henüz yoksa diğer filmler etkilenmesin)
+      if (qualities.length) record.qualities = qualities;
+      const { error } = await sb.from("films").insert(record);
+      if (error && /qualities/.test(error.message)) {
+        throw new Error("Film kaydedilemedi: veritabanında kalite sütunu yok. Supabase SQL Editor'de KALITE-KURULUM.md'deki komutu çalıştırıp tekrar dene. (Dosyalar yüklendi; tekrar eklediğinde yeniden yüklenir.)");
+      }
       if (error) throw new Error("Film kaydedilemedi: " + error.message);
 
       ok.textContent = `"${title}" eklendi. Arşivde görmek için sitede sayfayı yenile.`;
       ok.hidden = false;
       e.target.reset();
       $("#sub-rows").innerHTML = ""; addSubRow();
+      $("#q-rows").innerHTML = "";
       loadList();
     } catch (ex) {
       err.textContent = ex.message;

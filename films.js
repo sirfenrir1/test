@@ -49,6 +49,7 @@ function filmFromRow(r) {
     hls: "",
     video: r.video || "",
     subtitles: Array.isArray(r.subtitles) ? r.subtitles : [],
+    qualities: Array.isArray(r.qualities) ? r.qualities : [],   // [{ label: "720p", src: "..." }, …]
     createdAt: r.created_at || "",
     remote: true
   };
