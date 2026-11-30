@@ -198,3 +198,10 @@ textarea { resize: vertical; line-height: 1.6; }
 
 /* Gizli yönetim sayfası üst menü etiketi */
 .admin-badge { font: 11px Arial, sans-serif; letter-spacing: .2em; color: var(--gold); margin-left: auto; margin-right: 6px; }
+
+/* Konu ve yanıt yazarları: profil fotoğrafı + ad + üyelik rozeti */
+#thread-body .topic-meta,
+.thread-post .who { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#thread-body .topic-meta .member-badge,
+.thread-post .who .member-badge { margin-left: 0; }
+.thread-post .who small { margin-left: 0; }

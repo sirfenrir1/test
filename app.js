@@ -12,8 +12,8 @@ function render() {
   const q = search.value.trim().toLocaleLowerCase("tr");
 
   const list = films.filter(f =>
-    (activeFilter === "all" || f.category === activeFilter) &&
-    [f.title, f.director, f.category, f.year]
+    (activeFilter === "all" || filmCategories(f).includes(activeFilter)) &&
+    [f.title, f.director, filmCategories(f).join(" "), f.year]
       .join(" ")
       .toLocaleLowerCase("tr")
       .includes(q)
@@ -153,9 +153,17 @@ document.querySelector("#watch-button").addEventListener("click", () => {
 });
 
 
-// DETAY EKRANINI KAPAT
+// DETAY EKRANINI KAPAT: çarpı işaretine ya da pencerenin dışındaki karanlık boşluğa dokununca
 document.querySelector("#dialog-close").addEventListener("click", () => {
   document.querySelector("#film-dialog").close();
+});
+
+document.querySelector("#film-dialog").addEventListener("click", (e) => {
+  const dialog = e.currentTarget;
+  if (e.target !== dialog) return;   // pencerenin içine yapılan dokunuşlar kapatmaz
+  const r = dialog.getBoundingClientRect();
+  const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  if (outside) dialog.close();
 });
 
 // EKRAN KAPANINCA VİDEOYU DURDUR
@@ -181,19 +189,29 @@ document.querySelector("#film-dialog").addEventListener("close", () => {
 // ARAMA
 search.addEventListener("input", render);
 
-// KATEGORİ FİLTRELERİ
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".filter").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-    activeFilter = button.dataset.filter;
-
-    render();
-  });
+// KATEGORİ FİLTRELERİ (düğmeler kategori listesinden yeniden çizilebildiği için tıklama kutuda dinlenir)
+const filterBox = document.querySelector(".filters");
+filterBox.addEventListener("click", (e) => {
+  const button = e.target.closest(".filter");
+  if (!button) return;
+  filterBox.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
+  activeFilter = button.dataset.filter;
+  render();
 });
+
+// Veritabanındaki kategorilerden filtre düğmelerini oluştur (sıra ve adlar film ekleme aracından yönetilir)
+function renderFilterButtons() {
+  const buttons = [["all", "TÜMÜ"], ...categoryList.map(c => [c.name, c.name.toLocaleUpperCase("tr")])];
+  if (!buttons.some(([value]) => value === activeFilter)) activeFilter = "all";
+  filterBox.replaceChildren(...buttons.map(([value, text]) => {
+    const b = document.createElement("button");
+    b.className = "filter" + (value === activeFilter ? " active" : "");
+    b.dataset.filter = value;
+    b.textContent = text;
+    return b;
+  }));
+}
 
 // ALT BİLGİDEKİ YIL
 document.querySelector("#year").textContent = new Date().getFullYear();
@@ -217,5 +235,7 @@ if (incomingFilter) {
 // SAYFAYI BAŞLAT
 render();
 Promise.all([Auth.ready, loadRemoteFilms()]).then(() => {
+  if (incomingFilter && categoryList.some(c => c.name === incomingFilter)) activeFilter = incomingFilter;
+  renderFilterButtons();
   render();
 });

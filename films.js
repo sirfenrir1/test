@@ -30,21 +30,48 @@ const FILM_COLORS = {
 
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-let films = [...baseFilms];
+// Kategoriler (veritabanındaki "categories" tablosundan; yoksa yukarıdaki dört kategori geçerli)
+let categoryList = ["Sanat Sineması", "Dünya Klasikleri", "Türk Sineması", "Bağımsız"]
+  .map((name, i) => ({ name, color: FILM_COLORS[name][0], sort: i }));
+
+// Kategori renginden kartın koyu ikinci tonunu üret
+function darkShade(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const mix = c => Math.round(c * 0.28 + 0x14 * 0.72);
+  return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map(c => mix(c).toString(16).padStart(2, "0")).join("");
+}
+
+async function loadCategories() {
+  try {
+    const { data, error } = await sb.from("categories").select("name, color, sort").order("sort").order("name");
+    if (!error && data && data.length) {
+      categoryList = data;
+      data.forEach(c => { FILM_COLORS[c.name] = [c.color, darkShade(c.color)]; });
+    }
+  } catch (e) {}
+  return categoryList;
+}
+
+// Bir filmin kategorileri (eski kayıtlarda yalnızca "category" vardır)
+const filmCategories = f => (Array.isArray(f.categories) && f.categories.length ? f.categories : (f.category ? [f.category] : []));
+
+let films = baseFilms.map(f => ({ ...f, categories: filmCategories(f) }));
 
 function filmFromRow(r) {
+  const cats = filmCategories(r);
   return {
     id: r.id,
     title: r.title,
     year: r.year || "—",
     director: r.director || "—",
-    category: r.category,
+    category: cats[0] || r.category || "",
+    categories: cats,
     duration: r.duration || "—",
     country: r.country || "—",
     language: r.language || "—",
     description: r.description || "",
     posterTitle: escapeHtml((r.title || "").toUpperCase()),
-    colors: FILM_COLORS[r.category] || FILM_COLORS["Sanat Sineması"],
+    colors: FILM_COLORS[cats[0]] || FILM_COLORS["Sanat Sineması"],
     poster: r.poster || "",
     hls: "",
     video: r.video || "",
@@ -56,9 +83,10 @@ function filmFromRow(r) {
 }
 
 async function loadRemoteFilms() {
+  await loadCategories();   // kart renkleri için önce kategoriler
   try {
     const { data, error } = await sb.from("films").select("*").order("created_at", { ascending: true });
-    if (!error && data) films = [...baseFilms, ...data.map(filmFromRow)];
+    if (!error && data) films = [...baseFilms.map(f => ({ ...f, categories: filmCategories(f) })), ...data.map(filmFromRow)];
   } catch (e) {}
   return films;
 }

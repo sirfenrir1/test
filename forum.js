@@ -28,7 +28,7 @@ function fail(err) {
 async function loadTopics() {
   const { data, error } = await sb
     .from("topics")
-    .select("id, title, body, category, pinned, locked, created_at, user_id, profiles(username), replies(count)")
+    .select("id, title, body, category, pinned, locked, created_at, user_id, profiles(*), replies(count)")
     .order("created_at", { ascending: false })
     .limit(300);
 
@@ -36,6 +36,7 @@ async function loadTopics() {
     $("#topic-list").replaceChildren(el("p", "empty", "Forum yüklenemedi: " + error.message));
     return;
   }
+  await Auth.loadBadges(data.map(t => t.user_id));   // üyelik rozetleri
   topics = data.map(t => ({
     ...t,
     author: t.profiles ? t.profiles.username : "Silinmiş üye",
@@ -119,10 +120,11 @@ async function openThread(id) {
 
   const { data: replies, error } = await sb
     .from("replies")
-    .select("id, body, created_at, user_id, profiles(username)")
+    .select("id, body, created_at, user_id, profiles(*)")
     .eq("topic_id", id)
     .order("created_at", { ascending: true });
   if (error) return fail(error);
+  await Auth.loadBadges(replies.map(r => r.user_id));
 
   const me = Auth.current();
   const body = $("#thread-body");
@@ -134,7 +136,10 @@ async function openThread(id) {
   const tags = el("div", "topic-meta");
   if (t.pinned) tags.append(el("span", "badge", "SABİT"));
   if (t.locked) tags.append(el("span", "badge red", "KİLİTLİ"));
-  tags.append(document.createTextNode(`${t.author} · ${fmt(t.created_at)}`));
+  if (t.profiles) tags.append(Auth.avatar(t.profiles, "sm"));
+  tags.append(document.createTextNode(t.author));
+  Auth.appendBadges(tags, t.user_id);
+  tags.append(document.createTextNode(` · ${fmt(t.created_at)}`));
   body.append(tags);
 
   // Konu sahibi kendi konusunu silebilir
@@ -157,7 +162,10 @@ async function openThread(id) {
 
   replies.forEach(r => {
     const post = el("div", "thread-post");
-    const who = el("div", "who", r.profiles ? r.profiles.username : "Silinmiş üye");
+    const who = el("div", "who");
+    if (r.profiles) who.append(Auth.avatar(r.profiles, "sm"));
+    who.append(document.createTextNode(r.profiles ? r.profiles.username : "Silinmiş üye"));
+    Auth.appendBadges(who, r.user_id);
     who.append(el("small", "", fmt(r.created_at)));
     if (me && me.id === r.user_id) {
       const d = el("button", "mini-del", "SİL");

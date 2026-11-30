@@ -62,6 +62,70 @@
     .tmdb-item span { display: block; color: var(--muted); font: 12px Arial, sans-serif; margin-top: 3px; }
     .tmdb-credit { margin: 14px 0 0; color: var(--muted); font: 11px/1.6 Arial, sans-serif; }
     [hidden] { display: none !important; }
+
+    /* ---------- Yönetim sekmeleri ---------- */
+    .tool-tabs { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .tool-tab { padding: 13px 18px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); }
+    .tool-tab:hover { color: var(--text); }
+    .tool-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* Kategoriler */
+    .field-mini { margin: 0 0 8px; font: 11px Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+    .field-mini small { text-transform: none; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip { flex-direction: row !important; align-items: center; gap: 7px !important; margin: 0 !important; padding: 7px 11px; border: 1px solid var(--line); background: #171615; color: var(--text) !important; font: 12px Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; cursor: pointer; }
+    .chip:has(input:checked) { border-color: var(--gold); background: rgba(197,164,106,.12); }
+    .chip input { accent-color: var(--gold); margin: 0; }
+    .cat-list { display: grid; gap: 8px; margin-bottom: 18px; }
+    .cat-row { display: grid; grid-template-columns: 42px 1fr auto auto auto auto auto; gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--line); background: #171615; }
+    .cat-row input[type=color], .color-label input[type=color] { width: 42px; height: 36px; padding: 2px; border: 1px solid var(--line); background: #171615; cursor: pointer; }
+    .cat-count { font: 11px Arial, sans-serif; color: var(--muted); white-space: nowrap; }
+    .ghost.icon { padding: 9px 11px; }
+    .ghost:disabled { opacity: .35; cursor: default; }
+    .inline-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    .inline-form label { margin: 0; flex: 1; min-width: 180px; }
+    .inline-form .color-label { flex: none; min-width: 0; }
+    .warn { padding: 12px 14px; margin-bottom: 14px; border: 1px solid var(--red); background: rgba(168,59,53,.1); color: #e3b0ac; font: 13px/1.6 Arial, sans-serif; }
+
+    /* Film listesi */
+    .film-title { font-weight: 400; color: #e9dfcf; }
+    .film-sub { color: var(--muted); }
+    .cat-pill { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 8px; border: 1px solid var(--line); font-size: 11px; color: #d6cdc1; }
+    .cat-pill.main { border-color: rgba(197,164,106,.6); color: var(--gold); }
+    td.actions { white-space: nowrap; }
+    td.actions .ghost { margin: 2px 4px 2px 0; padding: 7px 10px; }
+    .bulk-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px; margin-bottom: 12px; border: 1px solid rgba(197,164,106,.4); background: rgba(197,164,106,.07); font: 12px Arial, sans-serif; }
+    .bulk-bar select { width: auto; min-width: 180px; }
+    th input, td input.film-check { width: 16px; height: 16px; accent-color: var(--gold); }
+
+    /* Düzenleme ve hediye kartı pencereleri */
+    .edit-dialog { width: min(720px, calc(100% - 24px)); max-height: calc(100vh - 40px); overflow: auto; padding: 26px; background: var(--panel); color: var(--text); border: 1px solid var(--gold); }
+    .edit-dialog::backdrop { background: rgba(0,0,0,.8); }
+    .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .gift-canvas { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+    #gift-message { font: 12px/1.6 Arial, sans-serif; }
+
+    /* Üyelik türleri ve kodlar */
+    .member-badge { --badge: #c5a46a; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border: 1px solid var(--badge); border-radius: 999px; background: rgba(197,164,106,.1); color: var(--badge); font: 700 10px/1.4 Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .type-list { display: grid; gap: 8px; margin-bottom: 18px; }
+    .type-row { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: 1px solid var(--line); background: #171615; }
+    .type-row .ghost { margin-left: auto; padding: 7px 10px; }
+    .type-dur { font: 12px Arial, sans-serif; color: var(--muted); }
+    .type-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
+    .type-form label { margin: 0; }
+    .type-preview { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+    .pv-label { font: 10px Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .code-filter { display: flex; gap: 8px; margin: 18px 0 10px; }
+    .code-filter .ghost { padding: 7px 11px; }
+    .code-filter .ghost.on { background: rgba(197,164,106,.15); color: var(--text); }
+    td.mono { font-family: "Courier New", monospace; letter-spacing: .06em; color: #f0ece5; white-space: nowrap; }
+    td.status { font-size: 12px; }
+    tr.code-used td.status { color: #9fc79a; }
+    tr.code-revoked td, tr.code-expired td { opacity: .55; }
+    @media (max-width: 640px) {
+      .cat-row { grid-template-columns: 42px 1fr auto; }
+      table { display: block; overflow-x: auto; }
+    }
     @media (max-width: 640px) { .row, .sub-row { grid-template-columns: 1fr; } }
   </style>
   <link rel="icon" type="image/png" href="../media/favicon.png">
@@ -107,7 +171,14 @@
   <!-- ARAÇ -->
   <div id="tool" hidden>
 
-    <section class="card">
+    <nav class="tool-tabs" aria-label="Yönetim bölümleri">
+      <button type="button" class="tool-tab active" data-panel="add">FİLM EKLE</button>
+      <button type="button" class="tool-tab" data-panel="films">FİLMLER</button>
+      <button type="button" class="tool-tab" data-panel="cats">KATEGORİLER</button>
+      <button type="button" class="tool-tab" data-panel="members">ÜYELİKLER</button>
+    </nav>
+
+    <section class="card" data-panel="add">
       <p class="eyebrow">TMDB</p>
       <h2>Film bilgilerini otomatik doldur</h2>
       <p class="or" style="margin-top:-6px">Film adını ara, sonucu seç; ad, yıl, süre, yönetmen, ülke, dil, açıklama ve afiş aşağıdaki forma dolsun. Video dosyasını yine sen eklersin (TMDB video vermez).</p>
@@ -128,7 +199,7 @@
       <p class="tmdb-credit">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="add">
       <p class="eyebrow" id="who">—</p>
       <h1>Yeni film ekle</h1>
 
@@ -142,7 +213,7 @@
 
         <div class="row">
           <label>Yönetmen <input type="text" id="f-director" maxlength="60"></label>
-          <label>Kategori *
+          <label>Ana kategori *
             <select id="f-category">
               <option>Sanat Sineması</option>
               <option>Dünya Klasikleri</option>
@@ -150,6 +221,10 @@
               <option>Bağımsız</option>
             </select>
           </label>
+        </div>
+        <div id="f-extra-cats-wrap" hidden>
+          <p class="field-mini">Ek kategoriler (isteğe bağlı) <small>Film birden fazla filtrede görünsün istersen işaretle.</small></p>
+          <div class="cat-chips" id="f-extra-cats"></div>
         </div>
 
         <div class="row">
@@ -200,15 +275,149 @@
       </form>
     </section>
 
-    <section class="card">
-      <h2>Eklenen filmler</h2>
-      <p class="or" style="margin-top:-6px">Yalnızca bu araçla eklenen filmler listelenir. Silmek yalnızca arşivden kaldırır; yüklenen dosyalar depoda kalır.</p>
+    <section class="card" data-panel="films" hidden>
+      <h2>Filmler</h2>
+      <p class="or" style="margin-top:-6px">Bu araçla eklenen filmler. <b>DÜZENLE</b> ile bilgilerini ve kategorilerini değiştirebilirsin. Silmek yalnızca arşivden kaldırır; yüklenen dosyalar depoda kalır.</p>
+      <div class="bulk-bar" id="bulk-bar" hidden>
+        <span id="bulk-count">0 film seçildi</span>
+        <select id="bulk-cat" aria-label="Kategori"></select>
+        <button type="button" class="ghost" id="bulk-add">KATEGORİYE EKLE</button>
+        <button type="button" class="ghost danger" id="bulk-remove">KATEGORİDEN ÇIKAR</button>
+      </div>
       <table>
-        <thead><tr><th>Film</th><th>Kategori</th><th>İşlem</th></tr></thead>
+        <thead><tr><th style="width:28px"><input type="checkbox" id="film-check-all" aria-label="Tümünü seç"></th><th>Film</th><th>Kategoriler</th><th>İşlem</th></tr></thead>
         <tbody id="film-list"></tbody>
       </table>
       <p class="or" id="film-empty" hidden>Henüz film eklenmemiş.</p>
     </section>
+
+    <!-- KATEGORİLER -->
+    <section class="card" data-panel="cats" hidden>
+      <h2>Kategoriler</h2>
+      <p class="or" style="margin-top:-6px">Arşivdeki filtre düğmeleri bu listeden ve bu sırayla oluşur. Adını değiştirdiğin kategori, o kategorideki tüm filmlerde de değişir.</p>
+      <div id="cat-setup-note" class="warn" hidden>Kategori tablosu henüz kurulmamış. Supabase SQL Editor'de <b>supabase-uyelik-kategori.sql</b> dosyasını çalıştır.</div>
+      <div id="cat-list" class="cat-list"></div>
+      <form id="cat-add" class="inline-form">
+        <label>Yeni kategori <input type="text" id="cat-name" maxlength="40" placeholder="ör. Sessiz Sinema" required></label>
+        <label class="color-label">Renk <input type="color" id="cat-color" value="#8a5c45"></label>
+        <button class="gold" type="submit">EKLE</button>
+      </form>
+      <p class="err" id="cat-err" hidden></p>
+    </section>
+
+    <!-- ÜYELİKLER -->
+    <section class="card" data-panel="members" hidden>
+      <p class="eyebrow">HEDİYE ÜYELİK</p>
+      <h2>Üyelik türleri</h2>
+      <p class="or" style="margin-top:-6px">Her tür bir rozettir (ör. "★ Altın Üye"). Kodu kullanan kişinin profilinde, yorumlarında ve forumda görünür.</p>
+      <div id="mem-setup-note" class="warn" hidden>Üyelik tabloları henüz kurulmamış. Supabase SQL Editor'de <b>supabase-uyelik-kategori.sql</b> dosyasını çalıştır.</div>
+      <div id="type-list" class="type-list"></div>
+      <form id="type-add" class="type-form">
+        <label>Ad <input type="text" id="type-name" maxlength="30" placeholder="ör. Altın Üye" required></label>
+        <label>Simge
+          <select id="type-icon">
+            <option>★</option><option>✦</option><option>♛</option><option>◆</option><option>❖</option><option>✶</option><option>♥</option><option>✿</option><option>☾</option><option>⚑</option>
+          </select>
+        </label>
+        <label class="color-label">Renk <input type="color" id="type-color" value="#c5a46a"></label>
+        <label>Süre
+          <select id="type-duration">
+            <option value="30">1 ay</option><option value="90">3 ay</option><option value="180">6 ay</option>
+            <option value="365" selected>1 yıl</option><option value="">Süresiz</option>
+          </select>
+        </label>
+        <div class="type-preview"><span class="pv-label">Önizleme</span> <span id="type-preview"></span></div>
+        <button class="gold" type="submit">TÜR OLUŞTUR</button>
+      </form>
+      <p class="err" id="type-err" hidden></p>
+    </section>
+
+    <section class="card" data-panel="members" hidden>
+      <h2>Hediye kodu oluştur</h2>
+      <form id="code-form" class="type-form">
+        <label>Üyelik türü <select id="code-type" required></select></label>
+        <label>Kaç kod <input type="number" id="code-count" min="1" max="50" value="1"></label>
+        <label>Kimin için (not) <input type="text" id="code-note" maxlength="80" placeholder="ör. Ayşe Hanım, festival jürisi"></label>
+        <label>Kodun son kullanma tarihi <input type="date" id="code-expires"></label>
+        <button class="gold" type="submit">KOD OLUŞTUR</button>
+      </form>
+      <label style="margin-top:6px">Sitenin adresi (hediye linkleri için)
+        <input type="text" id="site-url" value="https://thelastframe.bid">
+      </label>
+      <p class="err" id="code-err" hidden></p>
+      <div class="code-filter">
+        <button type="button" class="ghost on" data-show="all">TÜMÜ</button>
+        <button type="button" class="ghost" data-show="open">KULLANILMAMIŞ</button>
+        <button type="button" class="ghost" data-show="used">KULLANILMIŞ</button>
+      </div>
+      <table>
+        <thead><tr><th>Kod</th><th>Tür</th><th>Not</th><th>Durum</th><th>İşlem</th></tr></thead>
+        <tbody id="code-list"></tbody>
+      </table>
+      <p class="or" id="code-empty" hidden>Henüz kod oluşturulmadı.</p>
+    </section>
+
+    <section class="card" data-panel="members" hidden>
+      <h2>Üyeler</h2>
+      <p class="or" style="margin-top:-6px">Hediye kodunu kullanmış kişiler. İptal edersen rozet hemen kaybolur.</p>
+      <table>
+        <thead><tr><th>Üye</th><th>Üyelik</th><th>Başlangıç</th><th>Bitiş</th><th>İşlem</th></tr></thead>
+        <tbody id="member-list"></tbody>
+      </table>
+      <p class="or" id="member-empty" hidden>Henüz hediye kodu kullanan olmadı.</p>
+      <h2 style="margin-top:28px">Profil fotoğrafı kaldır</h2>
+      <p class="or" style="margin-top:-6px">Uygunsuz bir profil fotoğrafını kullanıcı adıyla kaldırabilirsin.</p>
+      <form id="avatar-clear" class="inline-form">
+        <label>Kullanıcı adı <input type="text" id="avatar-user" maxlength="20" required></label>
+        <button class="ghost danger" type="submit">FOTOĞRAFI KALDIR</button>
+      </form>
+      <p class="ok" id="avatar-msg" hidden></p>
+    </section>
+
+    <!-- FİLM DÜZENLE -->
+    <dialog id="edit-dialog" class="edit-dialog">
+      <form id="edit-form" method="dialog">
+        <p class="eyebrow">FİLMİ DÜZENLE</p>
+        <h2 id="edit-heading">—</h2>
+        <label>Film adı * <input type="text" id="e-title" maxlength="120" required></label>
+        <div class="row">
+          <label>Yıl <input type="text" id="e-year" maxlength="10"></label>
+          <label>Süre <input type="text" id="e-duration" maxlength="20"></label>
+        </div>
+        <div class="row">
+          <label>Yönetmen <input type="text" id="e-director" maxlength="60"></label>
+          <label>Ana kategori * <select id="e-category" required></select></label>
+        </div>
+        <p class="field-mini">Ek kategoriler</p>
+        <div class="cat-chips" id="e-extra-cats"></div>
+        <div class="row">
+          <label>Ülke <input type="text" id="e-country" maxlength="40"></label>
+          <label>Dil <input type="text" id="e-language" maxlength="30"></label>
+        </div>
+        <label>Açıklama <textarea id="e-description" rows="3"></textarea></label>
+        <label>Afiş adresi <input type="text" id="e-poster"></label>
+        <label>Video adresi <input type="text" id="e-video"></label>
+        <p class="err" id="e-err" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="ghost" id="e-cancel">VAZGEÇ</button>
+          <button type="submit" class="gold" id="e-save">KAYDET</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- HEDİYE KARTI -->
+    <dialog id="gift-dialog" class="edit-dialog">
+      <p class="eyebrow">HEDİYE KARTI</p>
+      <canvas id="gift-canvas" width="1200" height="675" class="gift-canvas"></canvas>
+      <p class="or" style="margin:12px 0 4px">Gönderilecek mesaj</p>
+      <textarea id="gift-message" rows="4" readonly></textarea>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="gift-copy-link">LİNKİ KOPYALA</button>
+        <button type="button" class="ghost" id="gift-copy-msg">MESAJI KOPYALA</button>
+        <button type="button" class="gold" id="gift-download">KARTI İNDİR (PNG)</button>
+        <button type="button" class="ghost" id="gift-close">KAPAT</button>
+      </div>
+    </dialog>
 
     <button class="ghost" id="logout">ÇIKIŞ YAP</button>
   </div>
@@ -222,6 +431,7 @@
 </script>
 <script src="../supabase-config.js"></script>
 <script src="../embed.js"></script>
+<script src="yonetim.js"></script>
 <script>
   /* Safari, bilgisayardan açılan sayfada üst klasördeki ../supabase-config.js dosyasını
      engelleyebiliyor. O zaman aynı (herkese açık) bağlantı bilgileriyle burada oluştur.
@@ -269,7 +479,7 @@
     $("#tool").hidden = false;
     $("#who").textContent = "Giriş yapan: " + p.username;
     if (!$("#sub-rows").children.length) addSubRow();
-    loadList();
+    if (window.AdminTools) AdminTools.init(); else loadList();
   }
 
   $("#login-form").addEventListener("submit", async (e) => {
@@ -576,6 +786,7 @@
         year: $("#f-year").value.trim(),
         director: $("#f-director").value.trim(),
         category: $("#f-category").value,
+        ...(window.AdminTools && AdminTools.categoriesReady() ? { categories: AdminTools.selectedNewCategories() } : {}),
         duration: $("#f-duration").value.trim(),
         country: $("#f-country").value.trim(),
         language: $("#f-language").value.trim(),
@@ -629,7 +840,8 @@
   }
 
   const regionName = c => { try { return new Intl.DisplayNames(["tr"], { type: "region" }).of(c); } catch (e) { return c; } };
-  const langName = c => { try { return new Intl.DisplayNames(["tr"], { type: "language" }).of(c); } catch (e) { return c; } };
+  // TMDB sessiz/diyalogsuz filmler için "xx" kodunu kullanır
+  const langName = c => { if (c === "xx") return "Diyalogsuz"; try { return new Intl.DisplayNames(["tr"], { type: "language" }).of(c); } catch (e) { return c; } };
   const cap = s => s ? s.charAt(0).toLocaleUpperCase("tr") + s.slice(1) : s;
 
   function tmdbMsg(kind, text) {
@@ -701,6 +913,7 @@
 
   /* ---------- LİSTE ---------- */
   async function loadList() {
+    if (window.AdminTools) return AdminTools.loadFilms();   // yeni film listesi (yonetim.js)
     const { data, error } = await sb.from("films").select("id, title, category").order("created_at", { ascending: false });
     const body = $("#film-list");
     body.innerHTML = "";

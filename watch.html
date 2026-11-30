@@ -432,7 +432,7 @@
 
       const { data, error } = await sb
         .from("comments")
-        .select("id, body, created_at, user_id, profiles(username, color)")
+        .select("id, body, created_at, user_id, profiles(*)")
         .eq("film_id", filmId)
         .order("created_at", { ascending: false });
 
@@ -449,6 +449,7 @@
       }
 
       const me = Auth.current();
+      await Auth.loadBadges(data.map(c => c.user_id));   // üyelik rozetleri
       data.forEach(c => {
         const p = c.profiles || { username: "Silinmiş üye", color: "#666b7a" };
         const row = mk("div", "comment");
@@ -456,6 +457,7 @@
 
         const right = mk("div");
         const who = mk("div", "who", p.username);
+        Auth.appendBadges(who, c.user_id);
         who.append(mk("small", "", fmt(c.created_at)));
         if (me && me.id === c.user_id) {
           const del = mk("button", "del", "SİL");

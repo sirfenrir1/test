@@ -99,6 +99,51 @@
     min-height: 350px;
   }
 }
+
+/* Film detay penceresi: her ekranda tam ortada açılsın.
+   (Yukarıdaki eski kuraldaki "position: relative" pencereyi sayfanın en altına düşürüyordu.) */
+.film-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: 90vh;
+  max-height: 90dvh;          /* telefonda adres çubuğu açılıp kapanınca da ekrana sığsın */
+  overscroll-behavior: contain;
+}
+
+/* Detay içeriği (sayfadaki sınıf adı "dialog-content") */
+.dialog-content { max-width: 650px; }
+.dialog-content h2 {
+  font-size: clamp(30px, 6vw, 60px);
+  line-height: 1.05;
+  margin: 14px 0 16px;
+}
+.dialog-content #dialog-meta,
+.dialog-content #dialog-facts {
+  margin: 0 0 8px;
+  font: 12px/1.6 Arial, sans-serif;
+  letter-spacing: .04em;
+  color: #c9c0b5;
+}
+.dialog-content #dialog-description {
+  margin: 18px 0 24px;
+  color: #d0c8bd;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.dialog-content #dialog-description:empty { display: none; }
+.dialog-content .watch-button,
+.dialog-content .fav-button { margin: 0 10px 10px 0; }
+
+@media (max-width: 600px) {
+  .film-dialog { width: calc(100vw - 24px); }
+  .detail-backdrop { min-height: 0; padding: 64px 20px 22px; }
+  .dialog-content h2 { font-size: 30px; }
+  .dialog-content #dialog-description { font-size: 14px; line-height: 1.7; }
+  .dialog-content .watch-button,
+  .dialog-content .fav-button { width: 100%; margin: 0 0 10px; }
+}
 /* Film afişleri */
 .poster {
   position: relative;

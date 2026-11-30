@@ -96,7 +96,7 @@
     const nextParam = new URLSearchParams(location.search).get("next") || "";
     const next = /^[\w-]+\.html(\?[\w%&=.\-]*)?$/.test(nextParam) ? nextParam : "profil.html";
 
-    Auth.ready.then(u => { if (u) location.replace("profil.html"); });
+    Auth.ready.then(u => { if (u) location.replace(next); });
 
     const tabs = document.querySelectorAll(".auth-tab");
     const forms = { login: document.querySelector("#login-form"), register: document.querySelector("#register-form") };
@@ -136,6 +136,11 @@
         }
       } catch (err) { showError("#r-error", err.message); }
     });
+
+    // "?tab=register" ile gelinirse (ör. hediye linkinden) doğrudan "Üye ol" sekmesini aç
+    if (new URLSearchParams(location.search).get("tab") === "register") {
+      document.querySelector('.auth-tab[data-tab="register"]').click();
+    }
 
     // Şifremi unuttum
     const forgot = document.querySelector("#forgot-form");

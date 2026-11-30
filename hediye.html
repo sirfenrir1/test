@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>The Last Frame — Hediye Üyelik</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="icon" type="image/png" href="media/favicon.png">
+  <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+  <style>
+    .gift-card {
+      position: relative; overflow: hidden; text-align: center;
+      padding: 34px 26px 30px; margin: 6px 0 24px;
+      border: 1px solid rgba(197,164,106,.55);
+      background: radial-gradient(ellipse at 50% 0%, rgba(197,164,106,.18), transparent 60%), linear-gradient(160deg, #241d1a, #141211);
+    }
+    .gift-card::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(197,164,106,.18); pointer-events: none; }
+    .gift-card img { width: 64px; height: 64px; border-radius: 50%; }
+    .gift-card h1 { margin: 14px 0 6px; font: 400 30px Georgia, serif; color: #e9dfcf; }
+    .gift-card p { margin: 0; color: var(--muted); font: 13px/1.6 Arial, sans-serif; }
+    .code-input {
+      text-transform: uppercase; letter-spacing: .18em; text-align: center;
+      font: 18px "Courier New", monospace !important;
+    }
+    .gift-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gift-actions a { text-decoration: none; }
+    .gift-success { text-align: center; }
+    .gift-success .member-badge { font-size: 12px; padding: 5px 14px; margin: 10px 0 6px; }
+    .gift-success h2 { font: 400 26px Georgia, serif; color: #e9dfcf; margin: 6px 0; }
+    .gift-success p { color: var(--muted); font: 13px/1.6 Arial, sans-serif; margin: 0 0 18px; }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="media/logo-256.webp" alt="The Last Frame logosu" width="48" height="48">
+      <span>THE LAST FRAME</span>
+    </a>
+
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="arsiv.html">Film Arşivi</a>
+      <a href="forum.html">Forum</a>
+      <a href="bagimsiz.html">Bağımsız Sinema</a>
+      <a href="fon.html">Film Fonu</a>
+    </nav>
+
+    <input type="search" id="search" class="search" placeholder="Film veya yönetmen ara..." aria-label="Film veya yönetmen ara">
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <div class="gift-card">
+        <img src="media/logo-256.webp" alt="">
+        <p class="eyebrow" style="margin-top:12px">THE LAST FRAME</p>
+        <h1>Hediye Üyelik</h1>
+        <p>Sana özel bir üyelik hediye edildi. Kodu hesabına ekleyerek rozetini al.</p>
+      </div>
+
+      <!-- Giriş yapmamış kişi -->
+      <div id="need-login" hidden>
+        <p class="auth-note">Hediyeyi kendi hesabına bağlamak için önce <b>kendi e-postanla üye ol</b> ya da giriş yap. Sonra bu sayfaya geri döneceksin.</p>
+        <div class="gift-actions">
+          <a class="gold-btn" id="go-register" href="giris.html">ÜYE OL</a>
+          <a class="ghost-btn" id="go-login" href="giris.html">GİRİŞ YAP</a>
+        </div>
+      </div>
+
+      <!-- Giriş yapmış kişi -->
+      <form id="redeem-form" class="auth-form" hidden>
+        <label>Hediye kodu
+          <input type="text" id="code" class="code-input" autocomplete="off" spellcheck="false"
+                 placeholder="TLF-XXXX-XXXX-XXXX" maxlength="19" required>
+        </label>
+        <p class="auth-note" id="who" style="margin:0"></p>
+        <p class="form-error" id="err" hidden></p>
+        <button type="submit" class="gold-btn" id="redeem-btn">HEDİYEYİ KULLAN</button>
+      </form>
+
+      <!-- Başarılı -->
+      <div class="gift-success" id="success" hidden>
+        <p class="eyebrow">TEBRİKLER</p>
+        <div id="success-badge"></div>
+        <h2 id="success-title"></h2>
+        <p id="success-text"></p>
+        <div class="gift-actions" style="justify-content:center">
+          <a class="gold-btn" href="profil.html">PROFİLİME GİT</a>
+          <a class="ghost-btn" href="arsiv.html">FİLM ARŞİVİ</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">THE LAST FRAME</div>
+    <p>Bağımsız dijital sinema platformu.</p>
+    <p>© <span id="year"></span> The Last Frame. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    const $ = s => document.querySelector(s);
+    const PENDING_KEY = "tlf_pending_gift";
+    const CODE_RE = /^TLF-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+
+    // Kodu "TLF-XXXX-XXXX-XXXX" biçimine getir (boşluk, küçük harf, tire eksikliği sorun olmasın)
+    function normalize(raw) {
+      let s = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (s.startsWith("TLF")) s = s.slice(3);
+      s = s.slice(0, 12);
+      const parts = s.match(/.{1,4}/g) || [];
+      return parts.length ? "TLF-" + parts.join("-") : "";
+    }
+
+    // Linkten gelen ya da daha önce kaydedilen kod (e-posta onayından sonra geri dönüldüğünde)
+    const fromUrl = normalize(new URLSearchParams(location.search).get("kod"));
+    let pending = "";
+    try { pending = localStorage.getItem(PENDING_KEY) || ""; } catch (e) {}
+    const startCode = CODE_RE.test(fromUrl) ? fromUrl : (CODE_RE.test(pending) ? pending : "");
+    if (startCode) { try { localStorage.setItem(PENDING_KEY, startCode); } catch (e) {} }
+
+    Auth.ready.then(user => {
+      const back = "hediye.html" + (startCode ? "?kod=" + startCode : "");
+      if (!user) {
+        $("#need-login").hidden = false;
+        $("#go-register").href = "giris.html?tab=register&next=" + encodeURIComponent(back);
+        $("#go-login").href = "giris.html?next=" + encodeURIComponent(back);
+        return;
+      }
+      $("#redeem-form").hidden = false;
+      $("#code").value = startCode;
+      $("#who").textContent = `Hediye, "${user.username}" hesabına (${user.email}) eklenecek.`;
+      if (!startCode) $("#code").focus();
+    });
+
+    $("#code").addEventListener("input", e => {
+      const pos = e.target.value.length;
+      const v = normalize(e.target.value);
+      if (v && pos >= e.target.value.length) e.target.value = v;
+    });
+
+    $("#redeem-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const err = $("#err");
+      err.hidden = true;
+      const code = normalize($("#code").value);
+      if (!CODE_RE.test(code)) { err.textContent = "Kod TLF-XXXX-XXXX-XXXX biçiminde olmalı."; err.hidden = false; return; }
+
+      const btn = $("#redeem-btn");
+      btn.disabled = true;
+      try {
+        const { data, error } = await sb.rpc("redeem_gift", { p_code: code });
+        if (error) throw new Error(error.message);
+        try { localStorage.removeItem(PENDING_KEY); } catch (e2) {}
+
+        $("#redeem-form").hidden = true;
+        $("#success").hidden = false;
+        $("#success-badge").replaceChildren(Auth.badge({ name: data.name, color: data.color, icon: data.icon, ends_at: data.ends_at }));
+        $("#success-title").textContent = data.name;
+        $("#success-text").textContent = data.ends_at
+          ? `Üyeliğin ${new Date(data.ends_at).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })} tarihine kadar geçerli. Rozetin profilinde, yorumlarında ve forumda görünecek.`
+          : "Üyeliğin süresiz. Rozetin profilinde, yorumlarında ve forumda görünecek.";
+      } catch (ex) {
+        err.textContent = /function|schema|redeem_gift/i.test(ex.message)
+          ? "Hediye sistemi henüz kurulmamış. Lütfen site yöneticisine haber ver."
+          : ex.message;
+        err.hidden = false;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

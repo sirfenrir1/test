@@ -24,6 +24,25 @@
 }
 .avatar.sm { width: 32px; height: 32px; font-size: 14px; }
 .avatar.lg { width: 96px; height: 96px; font-size: 40px; }
+.avatar { overflow: hidden; flex: none; }
+.avatar.has-photo { background: #1b1918; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ÜYELİK ROZETİ */
+.member-badge {
+  --badge: #c5a46a;
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-left: 8px; padding: 2px 8px 2px 7px;
+  border: 1px solid var(--badge);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--badge) 16%, transparent);
+  color: var(--badge);
+  font: 700 9px/1.5 Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  white-space: nowrap; vertical-align: middle;
+}
+@supports not (background: color-mix(in srgb, red 10%, transparent)) {
+  .member-badge { background: rgba(197, 164, 106, .12); }
+}
 
 /* GİRİŞ SAYFASI */
 .auth-page { min-height: 70vh; display: grid; place-items: center; padding: 50px 20px; }
@@ -146,3 +165,19 @@
 
 /* "hidden" özelliği display kurallarına ezilmesin */
 [hidden] { display: none !important; }
+
+/* PROFİL FOTOĞRAFI VE ROZETLER */
+.photo-actions { display: flex; justify-content: center; gap: 8px; margin: -4px 0 12px; }
+.photo-btn {
+  display: inline-block; padding: 6px 11px; cursor: pointer;
+  border: 1px solid rgba(197,164,106,.5); background: transparent; color: var(--gold);
+  font: 10px Arial, sans-serif; letter-spacing: .12em;
+}
+.photo-btn:hover { background: rgba(197,164,106,.12); }
+.photo-btn.subtle { border-color: var(--line); color: var(--muted); }
+.photo-btn:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.photo-note { text-align: center; margin: 0 0 10px; font: 12px Arial, sans-serif; color: var(--muted); }
+.photo-note.err { color: #d98a85; }
+.profile-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: -6px 0 10px; }
+.profile-badges .member-badge { margin-left: 0; font-size: 10px; padding: 3px 10px; }
+.gift-link { text-decoration: none; }

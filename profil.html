@@ -33,8 +33,17 @@
 
     <aside class="profile-card">
       <div id="p-avatar" class="avatar-slot"></div>
+      <div class="photo-actions">
+        <label class="photo-btn">FOTOĞRAF YÜKLE
+          <input type="file" id="p-photo" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
+        </label>
+        <button type="button" class="photo-btn subtle" id="p-photo-remove" hidden>KALDIR</button>
+      </div>
+      <p class="photo-note" id="p-photo-note" hidden></p>
       <h1 id="p-name"></h1>
+      <div class="profile-badges" id="p-badges"></div>
       <p class="profile-meta" id="p-joined"></p>
+      <p class="profile-meta" id="p-member-until" hidden></p>
 
       <div class="profile-stats">
         <div><b id="s-fav">0</b><span>Favori</span></div>
@@ -55,6 +64,7 @@
       </form>
 
       <div class="profile-actions">
+        <a class="ghost-btn gift-link" href="hediye.html">🎁 HEDİYE KODU KULLAN</a>
         <button class="ghost-btn" id="p-logout">ÇIKIŞ YAP</button>
       </div>
     </aside>
@@ -113,11 +123,60 @@
       function renderHead() {
         user = Auth.current();
         $("#p-avatar").replaceChildren(Auth.avatar(user, "lg"));
+        $("#p-photo-remove").hidden = !user.avatar_path;
         $("#p-name").textContent = user.username;
-        $("#p-joined").textContent = "Üyelik: " + fmt(user.joined);
+        $("#p-joined").textContent = "Katılım: " + fmt(user.joined);
         $("#p-bio").value = user.bio || "";
         Auth.renderHeader();
       }
+
+      // E-posta onayı sırasında yarım kalan bir hediye kodu varsa hatırlat
+      try {
+        const pendingGift = localStorage.getItem("tlf_pending_gift");
+        if (pendingGift) {
+          const a = mk("a", "ghost-btn gift-link", "🎁 BEKLEYEN HEDİYEN VAR: KULLAN");
+          a.href = "hediye.html?kod=" + encodeURIComponent(pendingGift);
+          a.style.cssText = "display:block;text-align:center;margin:0 0 16px;border-color:#c5a46a;color:#c5a46a";
+          $("#p-badges").after(a);
+        }
+      } catch (e) {}
+
+      // Üyelik rozetleri ve bitiş tarihi
+      async function renderBadges() {
+        await Auth.loadBadges([user.id]);
+        const list = Auth.badgesOf(user.id);
+        $("#p-badges").replaceChildren(...list.map(Auth.badge));
+        const until = $("#p-member-until");
+        if (list.length) {
+          until.hidden = false;
+          until.textContent = list.map(b => b.name + ": " + (b.ends_at ? fmt(b.ends_at) + " tarihine kadar" : "süresiz")).join(" · ");
+        } else until.hidden = true;
+      }
+
+      // Profil fotoğrafı
+      const note = (text, isError) => {
+        const n = $("#p-photo-note");
+        n.textContent = text;
+        n.classList.toggle("err", !!isError);
+        n.hidden = !text;
+      };
+      $("#p-photo").addEventListener("change", async e => {
+        const file = e.target.files[0];
+        e.target.value = "";
+        if (!file) return;
+        note("Fotoğraf yükleniyor…");
+        try {
+          await Auth.setAvatar(file);
+          renderHead();
+          note("Fotoğraf güncellendi.");
+          setTimeout(() => note(""), 2500);
+        } catch (err) { note(err.message, true); }
+      });
+      $("#p-photo-remove").addEventListener("click", async () => {
+        if (!confirm("Profil fotoğrafın kaldırılsın mı?")) return;
+        try { await Auth.removeAvatar(); renderHead(); note(""); }
+        catch (err) { note(err.message, true); }
+      });
 
       // Renk seçici
       const sw = $("#p-colors");
@@ -214,6 +273,7 @@
       }));
 
       renderHead();
+      renderBadges();
       renderFavs();
       renderActivity();
     }
