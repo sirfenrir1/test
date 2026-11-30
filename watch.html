@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Last Frame | Film İzle</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="player.css">
 
   <style>
     body {
@@ -289,6 +290,7 @@
   <script src="ads.js"></script>
   <script src="preroll.js"></script>
   <script src="embed.js"></script>
+  <script src="player.js"></script>
   <script src="auth.js"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -339,6 +341,9 @@
         if (i === 0) t.default = true;
         player.append(t);
       });
+
+      // THE LAST FRAME oynatıcısı (player.js). Yüklenemezse tarayıcının standart oynatıcısı kalır.
+      if (typeof TLFPlayer !== "undefined") TLFPlayer.mount(player, { title: title || "The Last Frame" });
 
       player.src = new URL(videoFile, window.location.href).href;
       filmTitle.textContent = title || "The Last Frame Film";
