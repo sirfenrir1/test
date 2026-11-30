@@ -37,7 +37,7 @@
     <div>
       <p class="eyebrow">THE LAST FRAME TOPLULUĞU</p>
       <h1>Sinema üzerine <em>konuşalım.</em></h1>
-      <p class="forum-intro">Filmler, yönetmenler, sinema tarihi ve bağımsız yapımlar hakkında düşüncelerini paylaş.</p>
+      <p class="forum-intro">Filmler, yönetmenler, sinema tarihi ve bağımsız yapımlar hakkında düşüncelerini paylaş. Tanışma ve Sohbet bölümlerinde toplulukla tanış.</p>
       <button class="gold-btn" id="new-topic-btn">+ YENİ KONU AÇ</button>
     </div>
     <div class="forum-stamp">FORUM</div>
@@ -51,13 +51,20 @@
     <section class="forum-main">
       <div class="section-heading">
         <div>
+          <p class="eyebrow">BÖLÜMLER</p>
+          <h2>Forum bölümleri</h2>
+        </div>
+      </div>
+
+      <div class="section-grid" id="section-grid"></div>
+
+      <div class="section-heading topics-heading">
+        <div>
           <p class="eyebrow">TARTIŞMALAR</p>
-          <h2>Konular</h2>
+          <h2 id="list-title">Konular</h2>
         </div>
         <span id="topic-count" class="muted small">0 konu</span>
       </div>
-
-      <div class="filters" id="cat-filters"></div>
 
       <div id="topic-list" class="topic-list"></div>
       <p class="empty" id="topic-empty" hidden>Bu filtreye uygun konu bulunamadı.</p>
@@ -65,18 +72,20 @@
 
     <aside class="forum-side">
 
+      <div class="side-card access-card" id="access-card"></div>
+
       <div class="side-card">
         <p class="eyebrow">FORUM</p>
         <div class="stat-row"><span>Konu</span><b id="stat-topics">0</b></div>
         <div class="stat-row"><span>Yanıt</span><b id="stat-replies">0</b></div>
-        <div class="stat-row"><span>Kategori</span><b id="stat-cats">0</b></div>
+        <div class="stat-row"><span>Bölüm</span><b id="stat-cats">0</b></div>
       </div>
 
       <div class="side-card">
         <p class="eyebrow">KURALLAR</p>
         <ul class="rules">
           <li>Saygılı bir dil kullan.</li>
-          <li>Film ve sinema dışına çıkma.</li>
+          <li>Konunu doğru bölümde aç; sinema dışı sohbetler için Sohbet bölümünü kullan.</li>
           <li>Filmin sonunu verecekse konu başlığında belirt.</li>
           <li>Telif hakkı içeren kaynak paylaşma.</li>
         </ul>
@@ -103,7 +112,7 @@
     <label>Başlık
       <input type="text" id="t-title" maxlength="120" required>
     </label>
-    <label>Kategori
+    <label>Bölüm
       <select id="t-cat"></select>
     </label>
     <label>Mesajın
@@ -112,6 +121,21 @@
 
     <button type="submit" class="gold-btn">YAYINLA</button>
   </form>
+</dialog>
+
+<!-- ÖZEL ÜYELİK BİLGİSİ -->
+<dialog id="members-dialog" class="forum-dialog">
+  <button class="dialog-close" data-close aria-label="Kapat">×</button>
+  <div class="dialog-body">
+    <p class="eyebrow">ÖZEL ÜYELİK</p>
+    <h2>Forumda yazmak özel üyelere açık</h2>
+    <p class="muted">Forumu herkes okuyabilir. Konu açmak ve yanıt yazmak için forum rozeti olan bir üyelik gerekir.
+      Sana bir hediye kodu verildiyse aşağıdan kullanabilirsin; rozet hesabına hemen eklenir.</p>
+    <div class="btn-row">
+      <a class="gold-btn" href="hediye.html">🎁 HEDİYE KODU KULLAN</a>
+      <button class="ghost-btn" data-close type="button">KAPAT</button>
+    </div>
+  </div>
 </dialog>
 
 <!-- KONU DETAYI -->

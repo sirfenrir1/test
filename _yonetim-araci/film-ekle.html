@@ -111,6 +111,12 @@
     .type-row { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: 1px solid var(--line); background: #171615; }
     .type-row .ghost { margin-left: auto; padding: 7px 10px; }
     .type-dur { font: 12px Arial, sans-serif; color: var(--muted); }
+    .type-flags { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
+    .type-row .chip { padding: 5px 9px; font-size: 11px !important; }
+    .section-row { display: grid; grid-template-columns: 58px minmax(120px, 1fr) minmax(160px, 1.6fr) 170px auto auto auto auto; gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--line); background: #171615; }
+    .section-row select, .section-row input { margin: 0; }
+    .section-row .save-hint { grid-column: 1 / -1; }
+    @media (max-width: 900px) { .section-row { grid-template-columns: 58px 1fr auto auto auto; } .section-row .sr-desc, .section-row .sr-who { grid-column: 1 / -1; } }
     .type-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
     .type-form label { margin: 0; }
     .type-preview { display: flex; align-items: center; gap: 8px; min-height: 40px; }
@@ -176,6 +182,7 @@
       <button type="button" class="tool-tab" data-panel="films">FİLMLER</button>
       <button type="button" class="tool-tab" data-panel="cats">KATEGORİLER</button>
       <button type="button" class="tool-tab" data-panel="members">ÜYELİKLER</button>
+      <button type="button" class="tool-tab" data-panel="forum">FORUM</button>
     </nav>
 
     <section class="card" data-panel="add">
@@ -327,9 +334,15 @@
           </select>
         </label>
         <div class="type-preview"><span class="pv-label">Önizleme</span> <span id="type-preview"></span></div>
+        <div class="type-flags">
+          <label class="chip"><input type="checkbox" id="type-forum-access"> Forumda yazma yetkisi verir</label>
+          <label class="chip"><input type="checkbox" id="type-forum-only"> Rozet sadece forumda görünsün</label>
+        </div>
         <button class="gold" type="submit">TÜR OLUŞTUR</button>
       </form>
       <p class="err" id="type-err" hidden></p>
+      <p class="or" style="margin:12px 0 0">Forum yalnızca <b>"Forumda yazma yetkisi verir"</b> işaretli bir rozeti olanlara açıktır (yönetici her zaman yazar).
+        Sadece forum için bir rozet istiyorsan ikisini de işaretle: rozet yalnızca forumda görünür, profilde ve film yorumlarında görünmez.</p>
     </section>
 
     <section class="card" data-panel="members" hidden>
@@ -372,6 +385,27 @@
         <button class="ghost danger" type="submit">FOTOĞRAFI KALDIR</button>
       </form>
       <p class="ok" id="avatar-msg" hidden></p>
+    </section>
+
+    <!-- FORUM BÖLÜMLERİ -->
+    <section class="card" data-panel="forum" hidden>
+      <p class="eyebrow">FORUM</p>
+      <h2>Forum bölümleri</h2>
+      <p class="or" style="margin-top:-6px">Forum sayfasındaki bölümler bu listeden ve bu sırayla oluşur. <b>Kim yazabilir</b> kutusundan bir bölümü tek bir rozete ayırabilirsin;
+        o bölüme yalnızca o rozeti olanlar yazar. Okumak herkese açıktır.</p>
+      <div id="forum-setup-note" class="warn" hidden>Forum bölümleri henüz kurulmamış. Supabase SQL Editor'de <b>supabase-forum.sql</b> dosyasını çalıştır.</div>
+      <div id="section-list" class="cat-list"></div>
+      <form id="section-add" class="inline-form">
+        <label class="color-label">Simge
+          <select id="section-icon">
+            <option>✦</option><option>☺</option><option>☕</option><option>★</option><option>◎</option><option>◆</option><option>☾</option><option>♛</option><option>❖</option><option>✎</option><option>♪</option><option>⚑</option>
+          </select>
+        </label>
+        <label>Yeni bölüm <input type="text" id="section-name" maxlength="40" placeholder="ör. Sinema Tarihi" required></label>
+        <label>Açıklama <input type="text" id="section-desc" maxlength="160" placeholder="Bölümde neler konuşulur?"></label>
+        <button class="gold" type="submit">EKLE</button>
+      </form>
+      <p class="err" id="section-err" hidden></p>
     </section>
 
     <!-- FİLM DÜZENLE -->

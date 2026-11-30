@@ -177,9 +177,9 @@ const Auth = (() => {
     if (!ids.length) return badgeCache;
     ids.forEach(id => badgeCache.set(id, []));
     try {
-      const { data, error } = await sb.from("memberships")
-        .select("user_id, ends_at, membership_types(name, color, icon)")
-        .in("user_id", ids);
+      const query = cols => sb.from("memberships").select(`user_id, ends_at, membership_types(${cols})`).in("user_id", ids);
+      let { data, error } = await query("name, color, icon, forum_only");
+      if (error) ({ data, error } = await query("name, color, icon"));   // forum ayarları henüz kurulmadıysa
       if (error || !data) return badgeCache;   // tablo henüz kurulmadıysa rozetsiz devam
       const now = Date.now();
       data.forEach(m => {
@@ -190,7 +190,8 @@ const Auth = (() => {
     return badgeCache;
   }
 
-  const badgesOf = id => badgeCache.get(id) || [];
+  // "Sadece forumda görünür" rozetler yalnızca forum sayfasında ({ forum: true }) gösterilir
+  const badgesOf = (id, opts) => (badgeCache.get(id) || []).filter(b => !b.forum_only || (opts && opts.forum));
 
   function badge(b) {
     const el = document.createElement("span");
@@ -202,8 +203,8 @@ const Auth = (() => {
   }
 
   // Bir isim satırına (ör. yorum yazarı) kişinin rozetlerini ekler
-  function appendBadges(target, userId) {
-    badgesOf(userId).forEach(b => target.append(badge(b)));
+  function appendBadges(target, userId, opts) {
+    badgesOf(userId, opts).forEach(b => target.append(badge(b)));
   }
 
   // Üst menüye giriş / profil bağlantısını ekler

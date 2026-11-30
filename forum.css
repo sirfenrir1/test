@@ -205,3 +205,47 @@ textarea { resize: vertical; line-height: 1.6; }
 #thread-body .topic-meta .member-badge,
 .thread-post .who .member-badge { margin-left: 0; }
 .thread-post .who small { margin-left: 0; }
+
+/* FORUM BÖLÜMLERİ (Tanışma, Sohbet, Film Önerileri…) */
+.section-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 40px; }
+.section-card {
+  display: flex; flex-direction: column; gap: 8px; text-align: left;
+  padding: 16px 18px; cursor: pointer; color: var(--text);
+  background: var(--panel); border: 1px solid rgba(197,164,106,.15);
+  font: inherit; transition: border-color .2s, transform .2s;
+}
+.section-card:hover { border-color: rgba(197,164,106,.6); transform: translateY(-2px); }
+.section-card.active { border-color: var(--gold); background: #211b19; box-shadow: inset 3px 0 0 var(--gold); }
+.section-head { display: flex; align-items: center; gap: 10px; }
+.section-head b { font: 400 18px Georgia, serif; color: #eee5d8; }
+.section-icon {
+  width: 30px; height: 30px; flex: none; display: grid; place-items: center;
+  border: 1px solid rgba(197,164,106,.45); color: var(--gold); font-size: 15px;
+}
+.section-card p { margin: 0; color: #b8afa4; font-size: 13px; line-height: 1.5; }
+.section-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; font: 10px Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.section-lock {
+  align-self: flex-start; padding: 3px 8px; font: 9px Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--badge, var(--gold)); border: 1px solid var(--badge, var(--gold));
+}
+.topics-heading { margin-top: 0; }
+
+/* Üyelik durumu kartı */
+.access-card { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.access-card .eyebrow { margin: 0; }
+.access-text { margin: 0; color: #c8beb3; font-size: 14px; line-height: 1.6; }
+.access-text.ok { color: #9fc49a; }
+.access-text.small { font-size: 12px; color: var(--muted); }
+.access-card .ghost-btn, .btn-row .gold-btn { display: inline-block; text-decoration: none; }
+#new-topic-btn.is-locked { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+.login-note { padding: 12px 14px; border: 1px solid rgba(197,164,106,.35); color: #c8beb3; font: 13px Arial, sans-serif; line-height: 1.6; }
+.login-note .inline-link { color: var(--gold); text-decoration: underline; }
+
+@media (max-width: 580px) {
+  .section-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .section-card { padding: 12px; }
+  .section-card p { display: none; }
+  .section-head b { font-size: 15px; }
+  .section-icon { width: 26px; height: 26px; font-size: 13px; }
+  .section-foot { flex-direction: column; gap: 2px; }
+}

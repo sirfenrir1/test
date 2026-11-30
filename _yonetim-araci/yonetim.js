@@ -4,6 +4,7 @@
 //   • Kategoriler: ekle, adını değiştir, renk, sıra, sil
 //   • Filmler: düzenle, birden fazla kategori, toplu kategori ekle/çıkar
 //   • Hediye üyelik: üyelik türleri (rozetler), hediye kodları, hediye kartı, üyeler
+//   • Forum: bölümler (ekle, ad, açıklama, simge, sıra, sil) ve bölümü bir rozete ayırma
 //
 // Bütün yazma işlemleri veritabanında "yönetici" kontrolünden geçer
 // (bkz. supabase-uyelik-kategori.sql). Bu dosya sadece arayüzdür.
@@ -38,6 +39,7 @@ const AdminTools = (() => {
     qa("[data-panel]").forEach(p => { if (!p.classList.contains("tool-tab")) p.hidden = p.dataset.panel !== name; });
     try { localStorage.setItem(TAB_KEY, name); } catch (e) {}
     if (name === "members") loadMembersPanel();
+    if (name === "forum") loadForumPanel();
   }
 
   /* =================================================================
@@ -328,6 +330,23 @@ const AdminTools = (() => {
     types.forEach(t => {
       const row = make("div", "type-row");
       row.append(badgePreview(t), make("span", "type-dur", durationText(t.duration_days)));
+      if ("forum_access" in t) {
+        // Forum ayarları (sonradan da değiştirilebilir)
+        const flag = (field, text) => {
+          const lab = make("label", "chip");
+          const box = make("input");
+          box.type = "checkbox";
+          box.checked = !!t[field];
+          box.addEventListener("change", async () => {
+            const { error: e } = await sb.from("membership_types").update({ [field]: box.checked }).eq("id", t.id);
+            if (e) { box.checked = !box.checked; return alert("Kaydedilemedi: " + e.message); }
+            t[field] = box.checked;
+          });
+          lab.append(box, document.createTextNode(" " + text));
+          return lab;
+        };
+        row.append(flag("forum_access", "Forumda yazar"), flag("forum_only", "Sadece forumda görünür"));
+      }
       const del = make("button", "ghost danger", "SİL");
       del.type = "button";
       del.addEventListener("click", async () => {
@@ -351,10 +370,17 @@ const AdminTools = (() => {
       name: q("#type-name").value.trim(),
       icon: q("#type-icon").value,
       color: q("#type-color").value,
-      duration_days: d ? Number(d) : null
+      duration_days: d ? Number(d) : null,
+      // Forum ayarları yalnızca işaretliyse gönderilir (supabase-forum.sql kurulmamışsa da tür oluşturulabilsin)
+      ...(q("#type-forum-access").checked ? { forum_access: true } : {}),
+      ...(q("#type-forum-only").checked ? { forum_only: true } : {})
     });
+    if (error && /forum_(access|only)/.test(error.message)) {
+      return showErr("#type-err", "Forum ayarları için önce supabase-forum.sql dosyasını çalıştır.");
+    }
     if (error) return showErr("#type-err", /duplicate|unique/i.test(error.message) ? "Bu adda bir tür zaten var." : "Oluşturulamadı: " + error.message);
     q("#type-name").value = "";
+    q("#type-forum-access").checked = q("#type-forum-only").checked = false;
     updateTypePreview();
     loadTypes();
   }
@@ -608,6 +634,139 @@ const AdminTools = (() => {
     await Promise.all([loadCodes(), loadMembers()]);
   }
 
+  /* =================================================================
+     FORUM BÖLÜMLERİ
+     ================================================================= */
+  let sections = [];
+  let forumReady = false;
+  const SECTION_ICONS = ["✦", "☺", "☕", "★", "◎", "◆", "☾", "♛", "❖", "✎", "♪", "⚑"];
+
+  async function loadForumPanel() {
+    if (!types.length) await loadTypes();
+    const [{ data, error }, { data: tps }] = await Promise.all([
+      sb.from("forum_sections").select("*").order("sort").order("name"),
+      sb.from("topics").select("category")
+    ]);
+    forumReady = !error;
+    q("#forum-setup-note").hidden = forumReady;
+    q("#section-add").hidden = !forumReady;
+    sections = !error && data ? data : [];
+    const counts = {};
+    (tps || []).forEach(t => { counts[t.category] = (counts[t.category] || 0) + 1; });
+    renderSections(counts);
+    if (error && !isMissingTable(error)) q("#section-list").replaceChildren(make("p", "err", "Yüklenemedi: " + error.message));
+  }
+
+  function renderSections(counts) {
+    const list = q("#section-list");
+    list.replaceChildren();
+    sections.forEach((s, i) => {
+      const row = make("div", "section-row");
+      const update = async (fields, revert) => {
+        const { error } = await sb.from("forum_sections").update(fields).eq("id", s.id);
+        if (error) { if (revert) revert(); return alert("Kaydedilemedi: " + error.message); }
+        Object.assign(s, fields);
+      };
+
+      const icon = make("select");
+      icon.title = "Simge";
+      [...new Set([s.icon, ...SECTION_ICONS])].forEach(c => icon.append(make("option", "", c)));
+      icon.value = s.icon;
+      icon.addEventListener("change", () => update({ icon: icon.value }));
+
+      const nameBox = make("div");
+      const name = make("input");
+      name.type = "text"; name.value = s.name; name.maxLength = 40;
+      name.setAttribute("aria-label", "Bölüm adı");
+      const save = make("button", "ghost", "KAYDET");
+      save.type = "button"; save.hidden = true; save.style.marginTop = "6px";
+      name.addEventListener("input", () => { save.hidden = name.value.trim() === s.name || !name.value.trim(); });
+      save.addEventListener("click", async () => {
+        const { error } = await sb.rpc("rename_forum_section", { p_id: s.id, p_name: name.value.trim() });
+        if (error) return alert("Ad değiştirilemedi: " + error.message);
+        loadForumPanel();
+      });
+      nameBox.append(name, save);
+
+      const desc = make("input", "sr-desc");
+      desc.type = "text"; desc.value = s.description || ""; desc.maxLength = 160; desc.placeholder = "Açıklama";
+      desc.addEventListener("change", () => update({ description: desc.value.trim() }));
+
+      const who = make("select", "sr-who");
+      who.title = "Kim yazabilir";
+      const all = make("option", "", "Forum yetkisi olan herkes"); all.value = "";
+      who.append(all, ...types.filter(t => t.forum_access).map(t => {
+        const o = make("option", "", `Sadece ${t.icon} ${t.name}`); o.value = t.id; return o;
+      }));
+      if (s.write_type_id && ![...who.options].some(o => o.value === s.write_type_id)) {
+        const t = types.find(x => x.id === s.write_type_id);
+        const o = make("option", "", t ? `Sadece ${t.icon} ${t.name} (forum yetkisi kapalı)` : "Silinmiş rozet"); o.value = s.write_type_id;
+        who.append(o);
+      }
+      who.value = s.write_type_id || "";
+      const prev = who.value;
+      who.addEventListener("change", () => update({ write_type_id: who.value || null }, () => { who.value = prev; }));
+
+      const count = make("span", "cat-count", `${counts[s.name] || 0} konu`);
+      const up = make("button", "ghost icon", "↑");
+      const down = make("button", "ghost icon", "↓");
+      up.type = down.type = "button";
+      up.disabled = i === 0;
+      down.disabled = i === sections.length - 1;
+      up.addEventListener("click", () => moveSection(i, -1));
+      down.addEventListener("click", () => moveSection(i, 1));
+
+      const del = make("button", "ghost danger", "SİL");
+      del.type = "button";
+      del.addEventListener("click", async () => {
+        const others = sections.filter(x => x.id !== s.id);
+        if (!others.length) return alert("En az bir bölüm kalmalı.");
+        const n = counts[s.name] || 0;
+        let target = others[0];
+        if (n) {
+          const pick = prompt(`"${s.name}" bölümündeki ${n} konu hangi bölüme taşınsın?\n\n` +
+            others.map((x, k) => `${k + 1}) ${x.name}`).join("\n") + "\n\nNumarasını yaz:", "1");
+          if (pick === null) return;
+          target = others[Number(pick) - 1];
+          if (!target) return alert("Geçersiz numara.");
+        }
+        if (!confirm(`"${s.name}" bölümü silinsin mi?` + (n ? `\n${n} konu "${target.name}" bölümüne taşınacak.` : ""))) return;
+        const { error } = await sb.rpc("delete_forum_section", { p_id: s.id, p_move_to: target.id });
+        if (error) return alert("Silinemedi: " + error.message);
+        loadForumPanel();
+      });
+
+      row.append(icon, nameBox, desc, who, count, up, down, del);
+      list.append(row);
+    });
+  }
+
+  async function moveSection(index, dir) {
+    const order = [...sections];
+    [order[index], order[index + dir]] = [order[index + dir], order[index]];
+    const results = await Promise.all(order.map((s, i) => sb.from("forum_sections").update({ sort: i + 1 }).eq("id", s.id)));
+    const failed = results.find(r => r.error);
+    if (failed) alert("Sıra kaydedilemedi: " + failed.error.message);
+    loadForumPanel();
+  }
+
+  async function addSection(e) {
+    e.preventDefault();
+    showErr("#section-err", "");
+    const name = q("#section-name").value.trim();
+    if (!name) return;
+    if (sections.some(s => s.name.toLocaleLowerCase("tr") === name.toLocaleLowerCase("tr"))) {
+      return showErr("#section-err", "Bu adda bir bölüm zaten var.");
+    }
+    const sort = Math.max(0, ...sections.map(s => s.sort || 0)) + 1;
+    const { error } = await sb.from("forum_sections").insert({
+      name, icon: q("#section-icon").value, description: q("#section-desc").value.trim(), sort
+    });
+    if (error) return showErr("#section-err", "Eklenemedi: " + error.message);
+    q("#section-name").value = q("#section-desc").value = "";
+    loadForumPanel();
+  }
+
   async function refreshAll() {
     await loadCategories();
     await loadFilms();
@@ -659,6 +818,7 @@ const AdminTools = (() => {
       }, "image/png");
     });
     q("#avatar-clear").addEventListener("submit", clearAvatar);
+    q("#section-add").addEventListener("submit", addSection);
     updateTypePreview();
   }
 
@@ -667,7 +827,7 @@ const AdminTools = (() => {
     await refreshAll();
     let tab = "add";
     try { tab = localStorage.getItem(TAB_KEY) || "add"; } catch (e) {}
-    showPanel(["add", "films", "cats", "members"].includes(tab) ? tab : "add");
+    showPanel(["add", "films", "cats", "members", "forum"].includes(tab) ? tab : "add");
   }
 
   return {
