@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
+  <title>Sayfa bulunamadı | The Last Frame</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="film-sayfa.css">
+  <link rel="icon" type="image/png" href="media/favicon.png">
+  <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="media/logo-256.webp" alt="The Last Frame logosu" width="48" height="48">
+      <span>THE LAST FRAME</span>
+    </a>
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="arsiv.html">Film Arşivi</a>
+      <a href="forum.html">Forum</a>
+      <a href="bagimsiz.html">Bağımsız Sinema</a>
+      <a href="fon.html">Film Fonu</a>
+    </nav>
+    <input type="search" id="search" class="search" placeholder="Film veya yönetmen ara..." aria-label="Film veya yönetmen ara">
+  </header>
+
+  <main class="not-found">
+    <p class="eyebrow">404 · SAHNE BULUNAMADI</p>
+    <h1>Bu kare <em>kayıp.</em></h1>
+    <p>Aradığın sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir. Film arşivinde aramayı dene ya da ana sayfaya dön.</p>
+    <div class="film-page-actions">
+      <a class="button button-red" href="arsiv.html">FİLM ARŞİVİ</a>
+      <a class="button" href="index.html">ANA SAYFA</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">THE LAST FRAME</div>
+    <p>Bağımsız dijital sinema platformu.</p>
+    <p>© <span id="year"></span> The Last Frame. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script src="nav.js" defer></script>
+</body>
+</html>

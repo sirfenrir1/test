@@ -68,3 +68,7 @@
   .home-cards { padding: 0 16px; }
   .home-card { padding: 32px 22px; }
 }
+
+/* Arşiv sayfasının ana başlığı (H1) — eski h2 ile aynı görünüm */
+.section-heading .page-title { font-size: 36px; font-weight: 400; margin: 10px 0; }
+@media (max-width: 580px) { .section-heading .page-title { font-size: 30px; } }

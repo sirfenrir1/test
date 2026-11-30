@@ -1,0 +1,47 @@
+/* The Last Frame — film sayfaları (/film/...) — styles.css paletiyle aynı */
+
+.film-page { max-width: var(--max); margin: auto; padding: 30px 24px 70px; }
+.film-page-crumbs { font: 11px Arial, sans-serif; letter-spacing: .06em; color: var(--muted); margin-bottom: 28px; }
+.film-page-crumbs a:hover { color: var(--gold); }
+.film-page-crumbs span { color: #c8beb3; }
+
+.film-page-main { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 45px; align-items: start; }
+.film-page-poster { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; display: block; border: 1px solid rgba(255,255,255,.13); background: var(--panel); }
+.film-page-noposter { display: flex; align-items: end; padding: 20px; background: linear-gradient(145deg, #8a5c45, #211c1a); }
+.film-page-noposter span { font-size: 24px; font-weight: bold; text-transform: uppercase; line-height: 1.05; }
+
+.film-page-info h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 400; line-height: 1.08; margin: 12px 0 24px; color: #f0e5d4; }
+.film-page-info > p:not(.eyebrow) { color: #c8beb3; line-height: 1.8; font-size: 16px; margin: 0 0 14px; max-width: 680px; }
+
+.film-page-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 24px; margin: 0 0 26px; padding: 0; }
+.film-page-facts div { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.film-page-facts dt { font: 10px Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.film-page-facts dd { margin: 0; color: #e6ddd0; font-size: 15px; }
+.film-page-facts a { border-bottom: 1px solid rgba(197,164,106,.4); }
+.film-page-facts a:hover { color: var(--gold); }
+
+.film-page-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.film-page-disabled { opacity: .5; cursor: default; }
+
+.film-page-more { margin-top: 70px; padding-top: 30px; border-top: 1px solid var(--line); }
+.film-page-more h2 { font-size: 30px; font-weight: 400; margin: 8px 0 18px; }
+.film-page-more ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 24px; }
+.film-page-more li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.film-page-more a:hover { color: var(--gold); }
+.film-page-more small { color: var(--muted); font: 11px Arial, sans-serif; margin-left: 6px; }
+
+/* 404 sayfası */
+.not-found { max-width: var(--max); margin: auto; padding: 90px 24px 110px; }
+.not-found h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 400; margin: 14px 0; color: #f0e5d4; }
+.not-found h1 em { color: var(--gold); }
+.not-found p:not(.eyebrow) { color: #c8beb3; line-height: 1.8; max-width: 560px; }
+.not-found .film-page-actions { margin-top: 30px; }
+
+@media (max-width: 760px) {
+  .film-page-main { grid-template-columns: 1fr; gap: 26px; }
+  .film-page-poster { max-width: 260px; }
+}
+@media (max-width: 580px) {
+  .film-page { padding: 22px 16px 50px; }
+  .not-found { padding: 60px 16px 80px; }
+}

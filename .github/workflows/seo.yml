@@ -1,0 +1,42 @@
+# The Last Frame — film sayfalarını ve sitemap.xml'i otomatik güncelle
+# Supabase'deki filmleri okur (araclar/seo-olustur.py), değişiklik varsa depoya kaydeder.
+# Cloudflare yeni kaydı görünce siteyi kendiliğinden yeniden yayınlar.
+name: SEO - film sayfalari ve sitemap
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # 3 saatte bir
+  workflow_dispatch:          # GitHub > Actions > "Run workflow" ile hemen çalıştırmak için
+  push:
+    branches: [main]
+    paths-ignore:
+      - "film/**"
+      - "sitemap.xml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Film sayfalarini ve sitemap.xml'i uret
+        run: python3 araclar/seo-olustur.py
+
+      - name: Degisiklik varsa kaydet
+        run: |
+          git add film sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Degisiklik yok."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898783+github-actions[bot]@users.noreply.github.com"
+            git commit -m "SEO: film sayfalari ve sitemap guncellendi"
+            git push
+          fi

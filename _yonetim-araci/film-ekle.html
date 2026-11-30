@@ -835,7 +835,7 @@
       }
       if (error) throw new Error("Film kaydedilemedi: " + error.message);
 
-      ok.textContent = `"${title}" eklendi. Arşivde görmek için sitede sayfayı yenile.`;
+      ok.textContent = `"${title}" eklendi. Arşivde görmek için sitede sayfayı yenile. Google için film sayfası ve site haritası en geç 3 saat içinde kendiliğinden güncellenir (hemen istersen: GitHub > Actions > "SEO" > Run workflow).`;
       ok.hidden = false;
       e.target.reset();
       $("#sub-rows").innerHTML = ""; addSubRow();

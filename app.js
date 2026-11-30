@@ -51,7 +51,19 @@ function render() {
     poster.append(year, title);
 
     const heading = document.createElement("h3");
-    heading.textContent = f.title;
+    if (f.pageSlug) {
+      // Google'ın film sayfasını bulabilmesi için gerçek bağlantı; tıklamada yine detay penceresi açılır
+      const link = document.createElement("a");
+      link.href = "film/" + f.pageSlug;
+      link.textContent = f.title;
+      link.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) { e.stopPropagation(); return; }   // yeni sekmede açma serbest
+        e.preventDefault();
+      });
+      heading.append(link);
+    } else {
+      heading.textContent = f.title;
+    }
 
     const small = document.createElement("small");
     small.textContent = f.director + " · " + f.category;

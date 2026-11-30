@@ -1,0 +1,12 @@
+# The Last Frame — arama motorları için tarama kuralları
+# Yönetim aracı ve iç dosyalar taranmaz. Giriş, profil, şifre ve hediye sayfaları
+# burada engellenmez; onlar sayfa içindeki "noindex" etiketiyle dizin dışında tutulur.
+User-agent: *
+Disallow: /_yonetim-araci/
+Disallow: /yonetim
+Disallow: /supabase/
+Disallow: /araclar/
+Disallow: /*.sql$
+Disallow: /*.md$
+
+Sitemap: https://thelastframe.bid/sitemap.xml

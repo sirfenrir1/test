@@ -82,11 +82,35 @@ function filmFromRow(r) {
   };
 }
 
+// Film sayfasının adresi (/film/<ad>): araclar/seo-olustur.py ile birebir aynı kural.
+// Kayıt numarasındaki rastgele ek atılır ("bisiklet-hirsizlari-nmnr" → "bisiklet-hirsizlari").
+function slugifyTitle(s) {
+  const map = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
+  return String(s).toLocaleLowerCase("tr").replace(/[çğıöşü]/g, c => map[c])
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "film";
+}
+function assignPageSlugs(rows) {
+  const used = new Set();
+  rows.forEach(f => {
+    const id = String(f.id);
+    const base = slugifyTitle(f.title || "");
+    const m = id.match(/^(.+)-[a-z0-9]{4}$/);
+    let slug = m && m[1] === base && !used.has(base) ? base : id;
+    if (!/^[a-z0-9-]{1,80}$/.test(slug)) slug = slugifyTitle(id);
+    used.add(slug);
+    f.pageSlug = slug;
+  });
+}
+
 async function loadRemoteFilms() {
   await loadCategories();   // kart renkleri için önce kategoriler
   try {
     const { data, error } = await sb.from("films").select("*").order("created_at", { ascending: true });
-    if (!error && data) films = [...baseFilms.map(f => ({ ...f, categories: filmCategories(f) })), ...data.map(filmFromRow)];
+    if (!error && data) {
+      const remote = data.filter(r => r.title).map(filmFromRow);
+      assignPageSlugs(remote);   // yalnızca veritabanındaki filmlerin sayfası vardır
+      films = [...baseFilms.map(f => ({ ...f, categories: filmCategories(f) })), ...remote];
+    }
   } catch (e) {}
   return films;
 }
