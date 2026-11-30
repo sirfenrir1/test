@@ -681,3 +681,6 @@ const AdminTools = (() => {
     }
   };
 })();
+
+// film-ekle.html bu modülü "window.AdminTools" olarak arar ("const" tek başına window'a eklenmez)
+window.AdminTools = AdminTools;
