@@ -308,6 +308,14 @@ def footer():
   </footer>"""
 
 
+# Yalnızca kategori sayfalarında. Film sayfalarına konmadı: otomatik reklamlar YouTube oynatıcısının
+# üstüne gelebilir ve YouTube, yalnızca video içeren sayfalarda reklam satışını sınırlar.
+ADSENSE = '''
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3960447706151452"
+     crossorigin="anonymous"></script>'''
+
+
 def head_tags(page_title, meta_desc, url, image, image_alt, og_type="website", og_title=None, css=(), extra=""):
     og_title = og_title or page_title
     styles = "\n".join(f'  <link rel="stylesheet" href="{c}">' for c in css)
@@ -573,7 +581,7 @@ def category_page(name, slug, pairs, all_cats):
     image = next((clean(f.get("poster")) for f, _ in pairs if clean(f.get("poster"))), f"{SITE}/media/logo.png")
     cards = "\n".join(card(f, s, i) for i, (f, s) in enumerate(pairs))
     others = "".join(f'<a class="filter{" active" if s == slug else ""}" href="kategori/{s}">{esc(n)}</a>' for n, s in all_cats.items())
-    return f"""{head_tags(f"{name} Filmleri | The Last Frame Film Arşivi", desc, url, image, f"{name} filmleri", css=["styles.css", "pages.css", "film-sayfa.css"], extra=ld)}
+    return f"""{head_tags(f"{name} Filmleri | The Last Frame Film Arşivi", desc, url, image, f"{name} filmleri", css=["styles.css", "pages.css", "film-sayfa.css"], extra=ld + ADSENSE)}
 
 <body>
 
