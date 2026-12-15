@@ -81,6 +81,9 @@
       font-size: 14px;
     }
 
+    .watch-status a { color: #c8beb3; text-decoration: underline; text-underline-offset: 3px; }
+    .watch-status a:hover { color: #fff; }
+
     /* FİLM BİLGİLERİ (sağ taraf) */
     .info-card {
       margin-top: 62px;
@@ -291,6 +294,7 @@
   <script src="ads.js"></script>
   <script src="preroll.js"></script>
   <script src="embed.js"></script>
+  <script src="player-sources.js"></script>
   <script src="player.js"></script>
   <script src="auth.js"></script>
   <script>
@@ -318,13 +322,38 @@
 
     /* ---------- VİDEO ---------- */
     function startVideo() {
-      // YouTube / Vimeo / Dailymotion / archive.org sayfa linki ise o sitenin resmi oynatıcısını göster.
-      // Film öncesi reklam ve sitedeki altyazılar bu oynatıcılarda çalışmaz (altyazıyı o sitede ekle).
-      const embed = Embed.parse(videoFile);
-      if (embed) {
-        filmTitle.textContent = title || "The Last Frame Film";
-        Embed.mount(document.querySelector(".video-box"), embed, title);
-        watchInfo.textContent = `İyi seyirler. (Oynatıcı: ${embed.provider})`;
+      const box = document.querySelector(".video-box");
+      const source = MediaSources.detect(videoFile);
+      filmTitle.textContent = title || "The Last Frame Film";
+
+      if (source.type === "invalid") {
+        TLFPlayer.mount(player, { title: title || "The Last Frame" })
+          .showError({ code: "link", message: "Video bağlantısı geçersiz. Bağlantı tek bir videoyu göstermeli." });
+        watchInfo.textContent = "Video yüklenemedi.";
+        return;
+      }
+
+      // YouTube: resmi IFrame API + The Last Frame kontrol paneli.
+      // Film öncesi reklam YouTube oynatıcısının üstüne konamaz, bu yüzden burada çalışmaz.
+      if (source.type === "youtube") {
+        const host = document.createElement("div");
+        host.className = "tlf-host";
+        box.replaceChildren(host);
+        const media = new MediaSources.YouTubeMedia(host, {
+          id: source.embed.youtubeId, start: source.embed.start, title: title || "Film"
+        });
+        TLFPlayer.mount(host, { title: title || "The Last Frame", media });
+        media.addEventListener("error", () => { watchInfo.textContent = "Video yüklenemedi."; });
+        media.addEventListener("loadedmetadata", showYouTubeNote);
+        showYouTubeNote();
+        media.load();
+        return;
+      }
+
+      // Vimeo / Dailymotion / archive.org sayfa linki: o sitenin resmi oynatıcısı
+      if (source.type === "embed") {
+        Embed.mount(box, source.embed, title);
+        watchInfo.textContent = `İyi seyirler. (Oynatıcı: ${source.embed.provider})`;
         return;
       }
 
@@ -349,20 +378,30 @@
         .map(q => ({ label: String(q.label), src: new URL(q.src, window.location.href).href }));
 
       // THE LAST FRAME oynatıcısı (player.js). Yüklenemezse tarayıcının standart oynatıcısı kalır.
-      let startSrc = null;
+      let tlf = null;
+      let reloadHls = null;
       if (typeof TLFPlayer !== "undefined") {
-        const tlf = TLFPlayer.mount(player, { title: title || "The Last Frame", qualities });
-        startSrc = tlf.startSrc;   // birden fazla kalite varsa oynatıcının seçtiği dosya
+        tlf = TLFPlayer.mount(player, {
+          title: title || "The Last Frame",
+          qualities: source.type === "hls" ? [] : qualities,   // HLS kaliteyi kendisi ayarlar
+          reload: source.type === "hls" ? () => reloadHls() : null
+        });
       }
-
-      player.src = startSrc || new URL(videoFile, window.location.href).href;
-      filmTitle.textContent = title || "The Last Frame Film";
       watchInfo.textContent = "Film yükleniyor...";
 
-      player.load();
+      if (source.type === "hls") {
+        reloadHls = MediaSources.attachHls(player, source.src, err => {
+          if (tlf) tlf.showError(err);
+          watchInfo.textContent = "Video yüklenemedi.";
+        });
+      } else {
+        // birden fazla kalite varsa oynatıcının seçtiği dosya
+        player.src = (tlf && tlf.startSrc) || source.src;
+        player.load();
+      }
 
       // Film öncesi reklam: film arkada yüklenirken reklam oynar, bitince film başlar
-      Preroll.run(document.querySelector(".video-box"), filmId).then(hadAd => {
+      Preroll.run(box, filmId).then(hadAd => {
         if (hadAd) player.play().catch(() => {});
       });
 
@@ -373,6 +412,18 @@
       player.addEventListener("error", () => {
         watchInfo.textContent = "Video yüklenemedi.";
       });
+    }
+
+    // YouTube API kuralı: kaynak, kullanım şartları ve gizlilik bağlantıları gösterilir
+    function showYouTubeNote() {
+      const link = (text, href) => {
+        const a = document.createElement("a");
+        a.textContent = text; a.href = href; a.target = "_blank"; a.rel = "noopener";
+        return a;
+      };
+      watchInfo.replaceChildren("İyi seyirler. Bu film YouTube üzerinden oynatılıyor · ",
+        link("YouTube Hizmet Şartları", "https://www.youtube.com/t/terms"), " · ",
+        link("Google Gizlilik Politikası", "https://policies.google.com/privacy"));
     }
 
     if (videoFile) {

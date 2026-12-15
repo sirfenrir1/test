@@ -1,7 +1,8 @@
 // The Last Frame — başka sitelerin resmi oynatıcılarını gömme (embed)
 //
 // Film kaydındaki "video" alanına şu sitelerden bir sayfa linki yazılırsa,
-// izleme sayfası kendi oynatıcısı yerine o sitenin resmi oynatıcısını gösterir:
+// izleme sayfası o sitenin resmi oynatıcısını gösterir. YouTube filmleri ayrıca
+// The Last Frame kontrol paneline bağlanır (bkz. player-sources.js):
 //   YouTube     https://www.youtube.com/watch?v=XXXXXXXXXXX   (youtu.be/..., /shorts/..., /embed/... da olur)
 //   Vimeo       https://vimeo.com/123456789                    (gizli videolar: vimeo.com/123456789/abcdef1234)
 //   Dailymotion https://www.dailymotion.com/video/x8abcd1
@@ -16,12 +17,19 @@
 const Embed = (() => {
   const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 
+  // "90", "90s" ya da "1h2m3s" → saniye
+  function seconds(v) {
+    if (/^\d{1,6}s?$/.test(v || "")) return parseInt(v, 10);
+    const m = /^(?:(\d{1,2})h)?(?:(\d{1,3})m)?(?:(\d{1,5})s)?$/.exec(v || "");
+    return m ? (m[1] || 0) * 3600 + (m[2] || 0) * 60 + Number(m[3] || 0) : 0;
+  }
+
   function parse(raw) {
     let u;
     try { u = new URL(String(raw || "").trim()); } catch (e) { return null; }
     if (!/^https?:$/.test(u.protocol)) return null;
 
-    const host = u.hostname.replace(/^(www\.|m\.)/, "").toLowerCase();
+    const host = u.hostname.replace(/^(www\.|m\.|music\.)/, "").toLowerCase();
     const parts = u.pathname.split("/").filter(Boolean);
 
     // YouTube
@@ -33,7 +41,9 @@ const Embed = (() => {
       if (!YT_ID.test(id)) return null;
       return {
         provider: "YouTube",
-        src: `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`
+        youtubeId: id,
+        start: seconds(u.searchParams.get("t") || u.searchParams.get("start")),
+        src: `https://www.youtube-nocookie.com/embed/${id}?rel=0`
       };
     }
 

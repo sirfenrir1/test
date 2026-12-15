@@ -8,9 +8,10 @@
 .tlf-player {
   --tlf-bg: #101010;
   --tlf-panel: #1b1918;
-  --tlf-red: #a83b35;
-  --tlf-gold: #c5a46a;
-  --tlf-text: #f0ece5;
+  --tlf-red: #d4302b;
+  --tlf-gold: #c5a46a;      /* yalnızca marka yazıları */
+  --tlf-accent: #ffffff;    /* simgeler ve seçili öğeler */
+  --tlf-text: #f5f5f5;
   --tlf-muted: #aaa198;
   --tlf-line: rgba(240, 236, 229, .18);
 
@@ -101,9 +102,9 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid rgba(197, 164, 106, .75);
+  border: 1px solid rgba(255, 255, 255, .75);
   background: rgba(16, 16, 16, .55);
-  color: var(--tlf-gold);
+  color: var(--tlf-accent);
   cursor: pointer;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -149,13 +150,14 @@
   background: transparent;
   color: var(--tlf-text);
   cursor: pointer;
-  transition: color .15s ease, background .15s ease;
+  opacity: .88;
+  transition: opacity .2s ease, transform .2s ease;
 }
 .tlf-btn svg { width: 22px; height: 22px; }
-.tlf-btn:hover { color: var(--tlf-gold); background: rgba(255, 255, 255, .06); }
+.tlf-btn:hover { opacity: 1; transform: scale(1.12); }
 
 .tlf-player :focus-visible {
-  outline: 2px solid var(--tlf-gold);
+  outline: 2px solid var(--tlf-accent);
   outline-offset: 2px;
 }
 
@@ -220,8 +222,8 @@
   height: 13px;
   margin: -6.5px 0 0 -6.5px;
   border-radius: 50%;
-  background: var(--tlf-gold);
-  box-shadow: 0 0 0 4px rgba(197, 164, 106, .2);
+  background: var(--tlf-accent);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .2);
   transform: scale(0);
   transition: transform .15s ease;
 }
@@ -235,7 +237,7 @@
   left: 0;
   padding: 4px 7px;
   background: var(--tlf-panel);
-  border: 1px solid rgba(197, 164, 106, .35);
+  border: 1px solid rgba(255, 255, 255, .14);
   font-size: 11px;
   color: var(--tlf-text);
   font-variant-numeric: tabular-nums;
@@ -272,9 +274,9 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid rgba(197, 164, 106, .18);
-  border-top-color: var(--tlf-gold);
-  border-right-color: rgba(197, 164, 106, .45);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-top-color: var(--tlf-accent);
+  border-right-color: rgba(255, 255, 255, .45);
   animation: tlf-spin 1.1s cubic-bezier(.55, .15, .45, .85) infinite;
 }
 .tlf-spinner img {
@@ -330,7 +332,7 @@
   align-items: center;
   gap: 8px;
   padding: 11px 18px;
-  border: 1px solid var(--tlf-gold);
+  border: 1px solid var(--tlf-accent);
   background: transparent;
   color: var(--tlf-text);
   font: 11px Arial, sans-serif;
@@ -341,7 +343,7 @@
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 .tlf-action svg { width: 15px; height: 15px; }
-.tlf-action:hover { background: var(--tlf-gold); color: #111; }
+.tlf-action:hover { background: var(--tlf-accent); color: #111; }
 .tlf-action.is-primary { background: var(--tlf-red); border-color: var(--tlf-red); }
 .tlf-action.is-primary:hover { background: #bf4740; border-color: #bf4740; color: var(--tlf-text); }
 
@@ -374,10 +376,10 @@
 .tlf-vol:focus-visible { width: 78px; opacity: 1; }
 .tlf-vol::-webkit-slider-runnable-track {
   height: 3px;
-  background: linear-gradient(90deg, var(--tlf-gold) var(--val), var(--tlf-line) var(--val));
+  background: linear-gradient(90deg, var(--tlf-accent) var(--val), var(--tlf-line) var(--val));
 }
 .tlf-vol::-moz-range-track { height: 3px; background: var(--tlf-line); }
-.tlf-vol::-moz-range-progress { height: 3px; background: var(--tlf-gold); }
+.tlf-vol::-moz-range-progress { height: 3px; background: var(--tlf-accent); }
 .tlf-vol::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 12px;
@@ -399,7 +401,7 @@
   font: 700 12px Arial, sans-serif;
   letter-spacing: .04em;
 }
-.tlf-player.is-fast .tlf-speed-btn { color: var(--tlf-gold); }
+.tlf-player.is-fast .tlf-speed-btn { color: var(--tlf-accent); }
 
 /* ---------- Görüntü kalitesi ---------- */
 .tlf-quality { position: relative; }
@@ -421,7 +423,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--tlf-gold);
+  background: var(--tlf-accent);
 }
 
 .tlf-menu {
@@ -433,7 +435,7 @@
   padding: 6px 0;
   list-style: none;
   background: rgba(27, 25, 24, .97);
-  border: 1px solid rgba(197, 164, 106, .35);
+  border: 1px solid rgba(255, 255, 255, .14);
   box-shadow: 0 12px 30px rgba(0, 0, 0, .55);
   animation: tlf-fade .15s ease;
 }
@@ -442,7 +444,7 @@
   font-size: 10px;
   letter-spacing: .22em;
   text-transform: uppercase;
-  color: var(--tlf-gold);
+  color: var(--tlf-accent);
   border-bottom: 1px solid var(--tlf-line);
   margin-bottom: 4px;
   white-space: nowrap;
@@ -467,7 +469,7 @@
   border-radius: 50%;
   background: transparent;
 }
-.tlf-menu button[aria-checked="true"] { color: var(--tlf-gold); }
+.tlf-menu button[aria-checked="true"] { color: var(--tlf-accent); }
 .tlf-menu button[aria-checked="true"]::before { background: var(--tlf-red); }
 .tlf-menu button:hover,
 .tlf-menu button:focus-visible { background: rgba(255, 255, 255, .06); outline: none; }
@@ -480,7 +482,7 @@
   z-index: 3;
   padding: 8px 16px;
   background: rgba(16, 16, 16, .72);
-  border: 1px solid rgba(197, 164, 106, .35);
+  border: 1px solid rgba(255, 255, 255, .14);
   font-size: 13px;
   letter-spacing: .08em;
   color: var(--tlf-text);
@@ -503,6 +505,73 @@
 .tlf-player.is-fullscreen .tlf-btn { width: 44px; height: 44px; }
 .tlf-player.is-fullscreen .tlf-btn svg { width: 25px; height: 25px; }
 .tlf-player.is-fullscreen .tlf-time { font-size: 14px; }
+
+/* ---------- YouTube: kontroller videonun ALTINDA ----------
+   YouTube, oynatıcısının üzerine hiçbir öğe konmasına izin vermez. Bu yüzden çubuk, menüler,
+   zaman ipucu ve bilgi yazısı bu düzende videonun dışında kalır. Buradaki konumları değiştirirken
+   hiçbirinin .tlf-host kutusunun üstüne taşmadığından emin ol. */
+.tlf-player.is-docked { display: flex; flex-direction: column; aspect-ratio: auto; height: auto; }
+.tlf-player.is-docked:focus { outline: none; }
+.tlf-host { position: relative; flex: none; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; background: #000; }
+.tlf-host iframe { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; display: block; }
+.tlf-host .tlf-loading { z-index: 0; }
+
+.is-docked .tlf-controls { position: relative; flex: none; padding: 4px 18px 10px; background: #000; transition: none; }
+.is-docked .tlf-row { flex-wrap: wrap; margin-top: 2px; row-gap: 4px; transition: opacity .35s ease; }
+.is-docked .tlf-tip { bottom: auto; top: 17px; z-index: 2; }
+
+/* Menüler çubuğun altında yatay bir satır olarak açılır */
+.is-docked .tlf-subs, .is-docked .tlf-quality, .is-docked .tlf-speed { display: contents; }
+.is-docked .tlf-menu {
+  position: static; order: 10; flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center;
+  padding: 4px 0 2px; background: none; border: 0; border-top: 1px solid var(--tlf-line); box-shadow: none;
+}
+.is-docked .tlf-menu-title { border: 0; margin: 0; padding: 6px 10px 6px 0; }
+.is-docked .tlf-menu button { width: auto; gap: 6px; padding: 8px 12px 8px 6px; }
+
+.is-docked .tlf-spacer { min-width: 0; text-align: center; overflow: hidden; }
+.is-docked .tlf-osd {
+  position: static; padding: 0; background: none; border: 0; font-size: 12px; letter-spacing: .04em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: none;
+}
+
+/* Oynatıcı daraldıkça önce marka yazısı, sonra logo gizlenir; düğmeler tek satırda kalır */
+.tlf-player.is-docked { container-type: inline-size; }
+@container (max-width: 640px) { .is-docked .tlf-mark > span { display: none; } .is-docked .tlf-row { column-gap: 8px; } }
+@container (max-width: 430px) {
+  .is-docked .tlf-mark { display: none; }
+  .is-docked .tlf-row { column-gap: 2px; }
+  .is-docked .tlf-spacer:has(.is-on) { order: 9; flex: 0 0 100%; }
+}
+
+/* Yüklenirken zaman çizgisinde akan ışık */
+.is-docked.is-loading .tlf-track { overflow: hidden; }
+.is-docked.is-loading .tlf-track::after {
+  content: ""; position: absolute; inset: 0; width: 30%;
+  background: linear-gradient(90deg, transparent, var(--tlf-red), transparent);
+  animation: tlf-sweep 1.2s ease-in-out infinite;
+}
+@keyframes tlf-sweep { from { transform: translateX(-100%); } to { transform: translateX(430%); } }
+
+/* Fare durunca yalnızca ince kırmızı çizgi kalır */
+.tlf-player.is-docked.is-idle .tlf-controls { opacity: 1; transform: none; pointer-events: auto; }
+.is-docked.is-idle .tlf-row { opacity: 0; pointer-events: none; }
+.is-docked.is-idle .tlf-thumb { transform: scale(0); }
+
+.is-docked.is-fullscreen .tlf-host { flex: 1 1 auto; height: auto; min-height: 0; aspect-ratio: auto; }
+.tlf-player.is-docked.is-fullscreen .tlf-controls { padding: 4px 28px 12px; }
+.tlf-player.is-docked.is-fullscreen.is-idle .tlf-controls { padding-bottom: 0; }
+.is-docked.is-fullscreen.is-idle .tlf-row { display: none; }
+/* Gizliyken ilk dokunuş yalnızca kontrolleri açar, filmi sarmaz */
+.is-docked.is-idle .tlf-timeline { pointer-events: none; }
+@media (pointer: coarse) { .tlf-player.is-docked.is-fullscreen.is-idle .tlf-controls { padding: 12px 28px; } }
+
+/* iPhone: tarayıcı tam ekranı desteklemediğinde oynatıcı bütün sayfayı kaplar */
+.tlf-player.is-pseudo-fs {
+  position: fixed; inset: 0; z-index: 9999; width: 100%; height: 100dvh; border: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+html.tlf-no-scroll, html.tlf-no-scroll body { overflow: hidden; }
 
 /* Dokunmatik cihazlarda ses telefonun tuşlarıyla ayarlanır; kaydırıcı gizlenir */
 @media (hover: none) {
@@ -535,6 +604,9 @@
   .tlf-btn { width: 34px; height: 34px; }
   .tlf-speed-btn { min-width: 34px; }
   .tlf-q-btn { min-width: 44px; padding: 0 4px; font-size: 11px; }
+  /* YouTube'da videoya çift dokunarak sarma yapılamaz; düğmeler görünür kalır */
+  .is-docked .tlf-rew, .is-docked .tlf-fwd { display: grid; }
+  .tlf-player.is-docked .tlf-controls { padding: 4px 10px 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

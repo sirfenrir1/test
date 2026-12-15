@@ -1,9 +1,15 @@
 // =====================================================================
 // THE LAST FRAME — Özel medya oynatıcısı
-// Saf HTML5 Video API ile yazılmıştır; dış kütüphane kullanılmaz.
+// Bütün kaynaklar (MP4, HLS, YouTube) için ortak kontrol paneli.
+// Kaynakların algılanması ve yüklenmesi: player-sources.js
 //
 // Kullanım (watch.html içinde):
 //   TLFPlayer.mount(videoElemanı, { title: "Film adı" });
+//   TLFPlayer.mount(kutu, { title: "Film adı", media: youtubeKaynağı });
+//
+// "media", <video> ile aynı özellik ve olayları sunan bir nesnedir. media.docked ise
+// (YouTube) kontroller videonun üstünde değil ALTINDA durur: YouTube, oynatıcısının
+// üzerine herhangi bir öğe konmasına izin vermez.
 //
 // Video elemanının bulunduğu kutuya (.video-box) kontroller, yükleme animasyonu,
 // hata ekranı ve bitiş ekranı eklenir. JavaScript çalışmazsa video, tarayıcının
@@ -78,14 +84,19 @@ const TLFPlayer = (() => {
   const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
   const fsSupported = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
 
-  function mount(video, opts = {}) {
-    const box = video.parentElement;
+  function mount(el, opts = {}) {
+    const box = el.parentElement;
     const title = opts.title || BRAND;
+    const video = opts.media || el;                      // <video> ya da aynı arayüzü sunan kaynak
+    const docked = !!video.docked;
 
     box.classList.add("tlf-player", "is-paused");
-    video.controls = false;
-    video.removeAttribute("controls");
-    video.setAttribute("tabindex", "-1");
+    box.classList.toggle("is-docked", docked);
+    if (!docked) {
+      video.controls = false;
+      video.removeAttribute("controls");
+      video.setAttribute("tabindex", "-1");
+    }
 
     /* ---------- Arayüzü oluştur ---------- */
     const speedItems = SPEEDS.map(r =>
@@ -159,6 +170,7 @@ const TLFPlayer = (() => {
         <p class="tlf-error-msg"></p>
         <div class="tlf-actions">
           <button type="button" class="tlf-action is-primary tlf-retry">${ICON.replay} Tekrar dene</button>
+          <a class="tlf-action tlf-source" target="_blank" rel="noopener" hidden>YouTube'da aç</a>
           <a class="tlf-action" href="arsiv.html">${ICON.back} Arşive dön</a>
         </div>
       </div>
@@ -175,7 +187,7 @@ const TLFPlayer = (() => {
         </div>
       </div>`;
     // Kutunun içine (videonun hemen arkasına) ekle; reklam katmanı sonradan eklenip üstte kalır
-    video.after(...ui.children);
+    el.after(...ui.children);
 
     const $ = sel => box.querySelector(sel);
     const stage = $(".tlf-stage");
@@ -203,6 +215,16 @@ const TLFPlayer = (() => {
     const endScreen = $(".tlf-end");
 
     $(".tlf-end-title").textContent = title;   // film adı her zaman metin olarak yazılır
+
+    if (docked) {
+      // Videonun üstüne gelecek parçaları kaldır; bilgi yazısını kontrol çubuğuna taşı
+      stage.remove();
+      bigPlay.remove();
+      captions.remove();
+      $(".tlf-spacer").append(osd);
+      el.prepend($(".tlf-loading"));            // iframe'in arkasında kalır, yalnızca o gelene kadar görünür
+      box.tabIndex = -1;
+    }
 
     /* ---------- Durum yardımcıları ---------- */
     const setState = (name, on) => box.classList.toggle(name, on);
@@ -234,19 +256,20 @@ const TLFPlayer = (() => {
 
     // Ortada kısa süre görünen bilgi (ör. "+10 sn", "Ses %60", "1,5x")
     let osdTimer;
-    function flash(text) {
+    function flash(text, ms = docked ? 1400 : 700) {
       osd.textContent = text;
       osd.classList.add("is-on");
       clearTimeout(osdTimer);
-      osdTimer = setTimeout(() => osd.classList.remove("is-on"), 700);
+      osdTimer = setTimeout(() => osd.classList.remove("is-on"), ms);
     }
 
     function renderPlayState() {
       const playing = !video.paused && !video.ended;
       setState("is-playing", playing);
       setState("is-paused", !playing);
-      playBtn.innerHTML = playing ? ICON.pause : ICON.play;
-      playBtn.setAttribute("aria-label", playing ? "Duraklat" : "Oynat");
+      const again = docked && video.ended;       // YouTube'da bitiş ekranı yok; düğme "yeniden oynat" olur
+      playBtn.innerHTML = playing ? ICON.pause : again ? ICON.replay : ICON.play;
+      playBtn.setAttribute("aria-label", playing ? "Duraklat" : again ? "Yeniden oynat" : "Oynat");
       wake();
     }
 
@@ -417,7 +440,34 @@ const TLFPlayer = (() => {
       }
     }
 
+    // YouTube altyazısı: dil istenir, videoda o dil varsa YouTube gösterir
+    const captionChoices = video.captionChoices || null;
+    function pickCaption(code) {
+      const c = captionChoices.find(x => x.code === code);
+      video.setCaption(code);
+      setState("is-subs-on", !!code);
+      renderSubsMenu();
+      flash(code ? `Altyazı: ${c.label} (videoda varsa)` : "Altyazı: YouTube ayarı");
+    }
+
     function renderSubsMenu() {
+      if (captionChoices) {
+        subsBox.hidden = false;
+        subsMenu.querySelectorAll("li:not(.tlf-menu-title)").forEach(li => li.remove());
+        captionChoices.forEach(c => {
+          const li = document.createElement("li");
+          const b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("role", "menuitemradio");
+          b.setAttribute("aria-checked", String(video.caption === c.code));
+          b.dataset.caption = c.code;
+          b.textContent = c.label;
+          li.append(b);
+          subsMenu.append(li);
+        });
+        ccBtn.setAttribute("aria-label", "Altyazılar: " + captionChoices.find(c => c.code === video.caption).label);
+        return;
+      }
       const tracks = subTracks();
       subsBox.hidden = tracks.length === 0;
       subsMenu.querySelectorAll("li:not(.tlf-menu-title)").forEach(li => li.remove());
@@ -447,6 +497,7 @@ const TLFPlayer = (() => {
     }
 
     function toggleSubtitles() {
+      if (captionChoices) { pickCaption(video.caption ? "" : "tr"); return; }
       if (!subTracks().length) { flash("Bu filmde altyazı yok"); return; }
       if (activeTrack) { setSubtitle(null); flash("Altyazı kapalı"); }
       else {
@@ -457,17 +508,19 @@ const TLFPlayer = (() => {
     }
 
     makeMenu(ccBtn, subsMenu, b => {
+      if (captionChoices) { pickCaption(b.dataset.caption); return; }
       setSubtitle(b._track);
       flash(b._track ? "Altyazı: " + trackName(b._track) : "Altyazı kapalı");
     });
 
     // "default" işaretli altyazıyı tarayıcı kendisi çizmesin; seçimi biz yapalım
-    video.querySelectorAll("track[default]").forEach(t => t.removeAttribute("default"));
+    el.querySelectorAll("track[default]").forEach(t => t.removeAttribute("default"));
     const initSubtitles = () => setSubtitle(preferredTrack(), false);
     initSubtitles();
+    if (captionChoices) setState("is-subs-on", !!video.caption);
     video.textTracks.addEventListener("addtrack", () => setTimeout(initSubtitles, 0));
     // Tarayıcı yükleme sırasında altyazı modunu değiştirirse seçimimizi geri uygula
-    video.addEventListener("loadedmetadata", () => setSubtitle(activeTrack, false));
+    video.addEventListener("loadedmetadata", () => { if (!captionChoices) setSubtitle(activeTrack, false); });
     // iPhone'un kendi tam ekranında bizim katmanımız görünmez; orada tarayıcı çizsin
     video.addEventListener("webkitbeginfullscreen", () => { if (activeTrack) activeTrack.mode = "showing"; });
     video.addEventListener("webkitendfullscreen", () => { if (activeTrack) activeTrack.mode = "hidden"; });
@@ -592,24 +645,35 @@ const TLFPlayer = (() => {
     renderQuality();
 
     /* ---------- Tam ekran ---------- */
+    let pseudo = false;                         // tam ekranı desteklemeyen telefonlarda (iPhone) sayfayı kaplama
+    const isFullscreen = () => pseudo || fsElement() === box;
+    function setPseudo(on) {
+      pseudo = on;
+      setState("is-pseudo-fs", on);
+      document.documentElement.classList.toggle("tlf-no-scroll", on);
+      renderFullscreen();
+    }
     function toggleFullscreen() {
-      if (fsElement()) {
+      if (pseudo) setPseudo(false);
+      else if (fsElement()) {
         (document.exitFullscreen || document.webkitExitFullscreen).call(document);
       } else if (fsSupported()) {
         const req = box.requestFullscreen || box.webkitRequestFullscreen;
         const p = req.call(box);
-        if (p && p.catch) p.catch(() => {});
+        if (p && p.catch) p.catch(() => { if (docked) setPseudo(true); });   // izin verilmezse sayfayı kapla
       } else if (video.webkitEnterFullscreen) {
         video.webkitEnterFullscreen();          // iPhone: yalnızca videonun kendi tam ekranı var
+      } else if (docked) {
+        setPseudo(true);
       }
     }
     function renderFullscreen() {
-      const on = fsElement() === box;
+      const on = isFullscreen();
       setState("is-fullscreen", on);
       fsBtn.innerHTML = on ? ICON.fsExit : ICON.fsEnter;
       fsBtn.setAttribute("aria-label", on ? "Tam ekrandan çık" : "Tam ekran");
     }
-    if (!fsSupported() && !video.webkitEnterFullscreen) fsBtn.hidden = true;
+    if (!fsSupported() && !video.webkitEnterFullscreen && !docked) fsBtn.hidden = true;
     fsBtn.addEventListener("click", toggleFullscreen);
     document.addEventListener("fullscreenchange", renderFullscreen);
     document.addEventListener("webkitfullscreenchange", renderFullscreen);
@@ -650,6 +714,12 @@ const TLFPlayer = (() => {
 
     video.addEventListener("ended", () => {
       renderPlayState();
+      setState("is-loading", false);
+      if (docked) {                              // YouTube'un bitiş ekranı kapatılmaz
+        if (isFullscreen()) toggleFullscreen();
+        flash("Film bitti", 4000);
+        return;
+      }
       setState("is-ended", true);
       endScreen.hidden = false;
       if (fsElement() === box) toggleFullscreen();   // bitiş ekranını sayfada göster
@@ -658,12 +728,35 @@ const TLFPlayer = (() => {
 
     video.addEventListener("error", () => {
       if (tryNextQuality()) return;
+      showError(video.error);
+    });
+    function showError(err) {
       setState("is-loading", false);
       setState("is-error", true);
-      $(".tlf-error-msg").textContent = errorText(video.error);
+      $(".tlf-error-msg").textContent = (err && typeof err.code !== "number") || docked ? err.message : errorText(err);
+      const link = $(".tlf-source");
+      link.hidden = !(err && err.link);
+      if (!link.hidden) link.href = err.link;
       errorScreen.hidden = false;
       renderPlayState();
+    }
+    video.addEventListener("playblocked", () => {
+      setState("is-loading", false);
+      flash("Başlatmak için videoya dokun", 5000);
     });
+
+    // YouTube'un penceresine tıklanınca klavye oraya geçer; kısayollar çalışsın diye geri al
+    // (Tab tuşuyla bilerek girildiyse dokunma)
+    if (docked && window.matchMedia("(hover: hover)").matches) {
+      let viaTab = false;
+      document.addEventListener("keydown", e => { viaTab = e.key === "Tab"; }, true);
+      document.addEventListener("pointerdown", () => { viaTab = false; }, true);
+      window.addEventListener("blur", () => setTimeout(() => {
+        const a = document.activeElement;
+        if (!viaTab && a && a.tagName === "IFRAME" && box.contains(a)) box.focus({ preventScroll: true });
+      }, 0));
+      el.addEventListener("pointerenter", () => { viaTab = false; });
+    }
 
     /* ---------- Videoya tıklama ve dokunma ----------
        Fare:      tıkla = oynat/duraklat, çift tıkla = tam ekran
@@ -723,11 +816,13 @@ const TLFPlayer = (() => {
       const resumeAt = video.currentTime || 0;
       hideScreens();
       setState("is-loading", true);
-      video.load();
+      if (docked) { video.load({ start: resumeAt, autoplay: true }); return; }
       video.addEventListener("loadedmetadata", () => {
         if (resumeAt) video.currentTime = resumeAt;
         play();
       }, { once: true });
+      if (opts.reload) opts.reload();           // HLS: yayını baştan bağla
+      else video.load();
     });
 
     /* ---------- Zaman çizelgesi: tıkla, sürükle, klavye ---------- */
@@ -788,15 +883,16 @@ const TLFPlayer = (() => {
       // Yorum yazarken ya da arama yaparken kısayollar çalışmasın
       if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
       if (adShowing() || !errorScreen.hidden) return;
+      if (e.key === "Escape" && pseudo) { setPseudo(false); return; }
       // Oynatıcı ekranda görünmüyorsa (ör. yorumları okurken) oklar ve boşluk sayfayı kaydırsın
       const r = box.getBoundingClientRect();
-      if (!fsElement() && (r.bottom < 60 || r.top > window.innerHeight - 60)) return;
+      if (!isFullscreen() && (r.bottom < 60 || r.top > window.innerHeight - 60)) return;
 
       const onButton = /^(BUTTON|A)$/.test(t.tagName);
       const k = e.key;
       const lower = k.length === 1 ? k.toLocaleLowerCase("tr") : k;
 
-      if ((k === " " && !onButton) || lower === "k") { toggle(); flash(video.paused ? "Duraklatıldı" : "Oynatılıyor"); }
+      if ((k === " " && !onButton) || lower === "k") { const starting = video.paused || video.ended; toggle(); flash(starting ? "Oynatılıyor" : "Duraklatıldı"); }
       else if (k === "ArrowLeft" || lower === "j") seekBy(-SEEK_STEP);
       else if (k === "ArrowRight" || lower === "l") seekBy(SEEK_STEP);
       else if (k === "ArrowUp" || k === "ArrowDown") {
@@ -825,7 +921,7 @@ const TLFPlayer = (() => {
     if (video.networkState === 2 && video.readyState < 1) setState("is-loading", true);
 
     // startSrc: birden fazla kalite varsa oynatıcının seçtiği dosya (watch.html bunu video.src yapar)
-    return { video, play, toggle, startSrc: currentQ ? currentQ.src : null };
+    return { video, play, toggle, showError, startSrc: currentQ ? currentQ.src : null };
   }
 
   return { mount };
