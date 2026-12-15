@@ -2,6 +2,7 @@
 const baseFilms = [
   {
     id: "elephants-dream",
+    pageSlug: "elephants-dream-2006",
     title: "Elephants Dream",
     year: "2006",
     director: "Bassam Kurdali",
@@ -82,21 +83,19 @@ function filmFromRow(r) {
   };
 }
 
-// Film sayfasının adresi (/film/<ad>): araclar/seo-olustur.py ile birebir aynı kural.
-// Kayıt numarasındaki rastgele ek atılır ("bisiklet-hirsizlari-nmnr" → "bisiklet-hirsizlari").
+// Film sayfasının adresi (/film/<ad>-<yıl>): araclar/seo-olustur.py ile birebir aynı kural.
 function slugifyTitle(s) {
   const map = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
   return String(s).toLocaleLowerCase("tr").replace(/[çğıöşü]/g, c => map[c])
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "film";
 }
 function assignPageSlugs(rows) {
-  const used = new Set();
+  const used = new Set(baseFilms.map(f => f.pageSlug));
   rows.forEach(f => {
     const id = String(f.id);
-    const base = slugifyTitle(f.title || "");
-    const m = id.match(/^(.+)-[a-z0-9]{4}$/);
-    let slug = m && m[1] === base && !used.has(base) ? base : id;
-    if (!/^[a-z0-9-]{1,80}$/.test(slug)) slug = slugifyTitle(id);
+    const year = String(f.year || "").trim();
+    let slug = slugifyTitle(f.title || "") + (/^\d{4}$/.test(year) ? "-" + year : "");
+    if (used.has(slug)) slug = /^[a-z0-9-]{1,80}$/.test(id) ? id : slugifyTitle(id);
     used.add(slug);
     f.pageSlug = slug;
   });

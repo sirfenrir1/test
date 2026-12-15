@@ -1,0 +1,22 @@
+{
+  "_aciklama": "seo-olustur.py için elle yönetilen ayarlar. Bilgiler gerçek kaynaklardan alınmıştır; tahmin yazma.",
+
+  "_hak_onayli": "Kendi sunucundaki (R2/Supabase) videolardan yayımlama hakkı doğrulanmış filmler. Normalde film ekleme aracındaki 'yayımlama hakkım var' kutusu kullanılır; burası yalnızca veritabanında olmayan filmler içindir.",
+  "hak_onayli": ["elephants-dream"],
+
+  "_yukleme_tarihi": "Veritabanında tarihi olmayan filmler: video dosyasının sunucudaki Last-Modified tarihi.",
+  "yukleme_tarihi": { "elephants-dream": "2026-11-11T11:36:34+00:00" },
+
+  "_video_uyusmazligi": "Film kaydı ile videosu birbirini tutmayan kayıtlar. Kayıttaki yıl ya da video değişince kural kendiliğinden devreden çıkar.",
+  "video_uyusmazligi": [
+    { "id": "sekiz-bucuk-pgrd", "yil": "1963", "video": "I91TFlJe2e8", "neden": "Video filmin kendisi değil, film hakkında bir podcast (Catholic Culture, 96 dk)." },
+    { "id": "nosferatu-wttk", "yil": "2024", "video": "dCT1YUtNOA8", "neden": "Film kaydı 2024 yapımı (Robert Eggers), video ise 1922 yapımı Nosferatu." }
+  ],
+
+  "_video_sureleri": "YouTube videolarının saniye cinsinden gerçek uzunluğu (15.12.2026'da resmi IFrame API getDuration ile okundu). Listede olmayan YouTube videosunda süre yazılmaz. MP4 için film kayıt numarası kullanılır.",
+  "video_sureleri": {
+    "enwB5zZfaV4": 8935, "Gs8mMgghD50": 1873, "ZNAHcMMOHE8": 936, "6ssUicYRgPs": 6172, "dCT1YUtNOA8": 5292,
+    "P2Zr5N9AVPo": 5124, "cT6Pz9t89Lk": 805, "GYYvBHkODfw": 501, "-h53_e8xp2Y": 4638,
+    "elephants-dream": 653
+  }
+}

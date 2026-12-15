@@ -11,7 +11,9 @@ on:
     branches: [main]
     paths-ignore:
       - "film/**"
+      - "kategori/**"
       - "sitemap.xml"
+      - "video-sitemap.xml"
 
 permissions:
   contents: write
@@ -31,7 +33,7 @@ jobs:
 
       - name: Degisiklik varsa kaydet
         run: |
-          git add film sitemap.xml
+          git add -A film kategori arsiv.html sitemap.xml video-sitemap.xml _redirects araclar/seo-durum.json
           if git diff --cached --quiet; then
             echo "Degisiklik yok."
           else

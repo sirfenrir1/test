@@ -544,6 +544,13 @@
   .is-docked .tlf-spacer:has(.is-on) { order: 9; flex: 0 0 100%; }
 }
 
+/* Dar telefonda 1 saati aşan süre (0:00:00 / 2:28:55) de tek satıra sığsın */
+@container (max-width: 400px) {
+  .is-docked .tlf-row { column-gap: 0; }
+  .is-docked .tlf-btn { width: 33px; min-width: 33px; padding: 0; }
+  .is-docked .tlf-time { font-size: 11px; letter-spacing: 0; white-space: nowrap; }
+}
+
 /* Yüklenirken zaman çizgisinde akan ışık */
 .is-docked.is-loading .tlf-track { overflow: hidden; }
 .is-docked.is-loading .tlf-track::after {

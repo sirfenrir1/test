@@ -359,7 +359,8 @@
   color: #aaa198;
 }
 
-@media(max-width:950px) {
+/* 1180px altında menü, arama ve üyelik düğmesi tek satıra sığmıyor */
+@media(max-width:1180px) {
   .site-header {
     flex-wrap: wrap;
   }

@@ -1,0 +1,14 @@
+# Siteye yüklenmeyecek iç dosyalar
+.git
+.github
+.gitignore
+.assetsignore
+.DS_Store
+.claude
+.wrangler
+node_modules
+wrangler.jsonc
+araclar
+supabase
+*.sql
+*.md

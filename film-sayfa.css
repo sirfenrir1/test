@@ -45,3 +45,22 @@
   .film-page { padding: 22px 16px 50px; }
   .not-found { padding: 60px 16px 80px; }
 }
+
+/* Oynatıcılı film sayfası */
+.film-page-head h1 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 400; line-height: 1.08; margin: 10px 0 24px; color: #f0e5d4; }
+.film-page-player { margin: 0 0 50px; font-family: Arial, sans-serif; }
+.film-page-player .tlf-host { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; }
+.film-page-player .tlf-host iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Kontrol çubuğu eklenince sayfa kaymasın diye yeri baştan ayrılır */
+.film-page-player .video-box:has(> .tlf-host):not(.tlf-player) { aspect-ratio: auto; padding-bottom: 72px; }
+.film-page-info .film-page-sub { font-size: 28px; font-weight: 400; margin: 0 0 18px; color: #f0e5d4; }
+.film-page-credit { margin-top: 34px; color: var(--muted); font: 11px/1.7 Arial, sans-serif; }
+
+/* Arşivdeki kategori sayfası bağlantıları */
+.category-links { margin-top: 40px; color: var(--muted); font: 12px/1.8 Arial, sans-serif; }
+.category-links a { color: #d2cbc2; border-bottom: 1px solid rgba(197,164,106,.4); }
+.category-links a:hover { color: var(--gold); }
+@media (max-width: 580px) {
+  .film-page-player { margin-bottom: 36px; }
+  .film-page-player .video-box:has(> .tlf-host):not(.tlf-player) { padding-bottom: 66px; }
+}

@@ -1,0 +1,70 @@
+/* The Last Frame — video kutusu ve film öncesi reklam
+   (izleme sayfası ve film sayfaları ortak kullanır; kontrollerin görünümü player.css içinde) */
+
+.video-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid #332c25;
+}
+
+:where(.video-box) video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* Gömülü oynatıcı (YouTube, Vimeo, Dailymotion, archive.org) */
+.embed-frame {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+.watch-status {
+  margin: 18px 0 0;
+  color: #aaa39a;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.watch-status a { color: #c8beb3; text-decoration: underline; text-underline-offset: 3px; }
+.watch-status a:hover { color: #fff; }
+
+/* REKLAM (film öncesi) */
+.video-box { position: relative; overflow: hidden; }
+.ad-layer { position: absolute; inset: 0; z-index: 5; background: #000; }
+.ad-video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ad-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(0,0,0,.7), transparent);
+  font-size: 11px; letter-spacing: .1em; color: #eee5d8;
+  pointer-events: none;
+}
+.ad-badge { background: #c5a46a; color: #111; padding: 3px 7px; font-weight: 700; letter-spacing: .15em; }
+.ad-time { margin-left: auto; font-variant-numeric: tabular-nums; }
+.ad-skip, .ad-visit, .ad-sound, .ad-start {
+  position: absolute; z-index: 2;
+  font: 11px Arial, sans-serif; letter-spacing: .1em;
+  padding: 11px 16px; cursor: pointer;
+  background: rgba(10,10,10,.82); color: #f0ece5;
+  border: 1px solid rgba(240,236,229,.35);
+}
+.ad-skip { right: 0; bottom: 34px; border-right: 0; min-width: 190px; text-align: left; }
+.ad-skip:not(:disabled):hover { background: #c5a46a; color: #111; border-color: #c5a46a; }
+.ad-skip:disabled { cursor: default; color: #c8beb3; font-size: 10px; }
+.ad-visit { left: 14px; bottom: 34px; color: #c5a46a; border-color: rgba(197,164,106,.6); }
+.ad-visit:hover { background: #c5a46a; color: #111; }
+.ad-sound { left: 14px; top: 50px; }
+.ad-start { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 14px; padding: 16px 26px; border-color: #c5a46a; color: #c5a46a; }
+.ad-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.15); }
+.ad-progress span { display: block; height: 100%; width: 0; background: #c5a46a; transition: width .25s linear; }
+@media (max-width: 600px) {
+  .ad-skip { min-width: 0; bottom: 26px; padding: 9px 12px; }
+  .ad-visit { bottom: 26px; padding: 9px 12px; }
+  .ad-sponsor { display: none; }
+}

@@ -7,6 +7,18 @@ const empty = document.querySelector("#empty");
 let activeFilter = "all";
 let selectedFilm = null;
 
+// Afişler: küçük ekranda küçük dosya, ekranda görünmeyenler sonra yüklenir (seo-olustur.py'deki poster_img ile aynı)
+function posterAttrs(image, src, index) {
+  image.width = 500;
+  image.height = 750;
+  image.decoding = "async";
+  if (index >= 4) image.loading = "lazy";
+  if (src.includes("image.tmdb.org/t/p/w500/")) {
+    image.sizes = "(max-width: 580px) 46vw, (max-width: 900px) 30vw, 280px";
+    image.srcset = `${src.replace("/w500/", "/w342/")} 342w, ${src} 500w`;
+  }
+}
+
 // FİLM KATALOĞUNU OLUŞTUR
 function render() {
   const q = search.value.trim().toLocaleLowerCase("tr");
@@ -21,7 +33,7 @@ function render() {
 
   grid.innerHTML = "";
 
-  list.forEach(f => {
+  list.forEach((f, index) => {
     const card = document.createElement("article");
     card.className = "film-card";
 
@@ -32,6 +44,7 @@ function render() {
 
     if (f.poster) {
       const image = document.createElement("img");
+      posterAttrs(image, f.poster, index);
       image.src = f.poster;
       image.alt = f.title + " film afişi";
 
@@ -245,9 +258,11 @@ if (incomingFilter) {
 }
 
 // SAYFAYI BAŞLAT
-render();
+// Kartlar sayfada hazır gelir; arama ya da filtre yoksa liste yüklenene kadar onlar kalır
+const prerendered = grid.children.length > 0 && !incomingQuery && !incomingFilter;
+if (!prerendered) render();
 Promise.all([Auth.ready, loadRemoteFilms()]).then(() => {
   if (incomingFilter && categoryList.some(c => c.name === incomingFilter)) activeFilter = incomingFilter;
   renderFilterButtons();
-  render();
+  if (!prerendered || films.some(f => f.remote)) render();   // bağlantı kurulamazsa hazır kartlar kalsın
 });

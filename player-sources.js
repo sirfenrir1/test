@@ -119,7 +119,12 @@ const MediaSources = (() => {
     /* Yükle (ilk açılış, "Tekrar dene" ve altyazı dili değişimi) */
     async load({ start = this._start, autoplay = false } = {}) {
       const run = ++this._run;
-      this._destroy();
+      // Film sayfalarında çerçeve HTML'de hazır gelir (arama motorları görsün diye); ilk yüklemede o kullanılır
+      let ready = run === 1 && !this.caption && !this._start ? this.host.querySelector("iframe[id]") : null;
+      // Çerçeve yalnızca hazırlandığı alan adında API ile konuşur; başka adreste yeniden kurulur
+      if (ready && new URL(ready.src).searchParams.get("origin") !== window.location.origin) ready = null;
+      if (!ready) this._destroy();
+      this._readyFrame = ready;
       this.error = null;
       this._start = Math.max(0, Math.floor(start));
       this._wantPlay = autoplay;
@@ -129,8 +134,8 @@ const MediaSources = (() => {
       try { YT = await loadYouTubeApi(); } catch (e) { if (run === this._run) this._fail("api"); return; }
       if (run !== this._run) return;
 
-      const slot = document.createElement("div");
-      this.host.append(slot);
+      const slot = ready || document.createElement("div");
+      if (!ready) this.host.append(slot);
       const vars = {
         controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, iv_load_policy: 3, hl: "tr",
         enablejsapi: 1, origin: window.location.origin
@@ -139,11 +144,13 @@ const MediaSources = (() => {
       if (this.caption) { vars.cc_load_policy = 1; vars.cc_lang_pref = this.caption; }
 
       this._yt = new YT.Player(slot, {
-        width: "100%",
-        height: "100%",
-        host: "https://www.youtube-nocookie.com",
-        videoId: this.id,
-        playerVars: vars,
+        ...(ready ? {} : {
+          width: "100%",
+          height: "100%",
+          host: "https://www.youtube-nocookie.com",
+          videoId: this.id,
+          playerVars: vars
+        }),
         events: {
           onReady: () => { if (run === this._run) this._onReady(); },
           onStateChange: e => { if (run === this._run) this._onState(e.data); },
@@ -176,6 +183,18 @@ const MediaSources = (() => {
     }
 
     _fail(code) {
+      // API'ye ulaşılamadı ama hazır çerçeve sayfada: filmi YouTube'un kendi kontrolleriyle oynat
+      const frame = this._readyFrame;
+      this._readyFrame = null;
+      if (code === "api" && frame && frame.isConnected) {
+        this._run++;
+        clearTimeout(this._readyTimer);
+        const url = new URL(frame.src);
+        ["controls", "disablekb", "fs", "enablejsapi"].forEach(k => url.searchParams.delete(k));
+        frame.src = url.href;
+        this._emit("nativecontrols");
+        return;
+      }
       this._destroy();                           // hata ekranı YouTube oynatıcısının üstüne binmesin
       this._wantPlay = false;
       this.error = { code, message: ytErrorText(code), link: code === "api" ? "" : this.watchUrl };
@@ -193,6 +212,7 @@ const MediaSources = (() => {
     _onReady() {
       clearTimeout(this._readyTimer);
       this._ready = true;
+      this._readyFrame = null;
       this._call("setVolume", Math.round(this._volume * 100));
       this._call(this._muted ? "mute" : "unMute");
       if (this._rate !== 1) this._call("setPlaybackRate", this._rate);

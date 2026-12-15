@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex, follow">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="player.css">
+  <link rel="stylesheet" href="video-kutusu.css">
 
   <style>
     body {
@@ -51,38 +52,6 @@
       font-weight: normal;
       margin: 12px 0 28px;
     }
-
-    .video-box {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border: 1px solid #332c25;
-    }
-
-    video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-    }
-
-    /* Gömülü oynatıcı (YouTube, Vimeo, Dailymotion, archive.org) */
-    .embed-frame {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border: 0;
-    }
-
-    .watch-status {
-      margin: 18px 0 0;
-      color: #aaa39a;
-      line-height: 1.7;
-      font-size: 14px;
-    }
-
-    .watch-status a { color: #c8beb3; text-decoration: underline; text-underline-offset: 3px; }
-    .watch-status a:hover { color: #fff; }
 
     /* FİLM BİLGİLERİ (sağ taraf) */
     .info-card {
@@ -171,41 +140,6 @@
       .watch-layout { width: 94%; margin-top: 35px; }
       h1 { font-size: 28px; }
     }
-    /* REKLAM (film öncesi) */
-    .video-box { position: relative; overflow: hidden; }
-    .ad-layer { position: absolute; inset: 0; z-index: 5; background: #000; }
-    .ad-video { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .ad-top {
-      position: absolute; top: 0; left: 0; right: 0;
-      display: flex; align-items: center; gap: 10px;
-      padding: 12px 14px;
-      background: linear-gradient(180deg, rgba(0,0,0,.7), transparent);
-      font-size: 11px; letter-spacing: .1em; color: #eee5d8;
-      pointer-events: none;
-    }
-    .ad-badge { background: #c5a46a; color: #111; padding: 3px 7px; font-weight: 700; letter-spacing: .15em; }
-    .ad-time { margin-left: auto; font-variant-numeric: tabular-nums; }
-    .ad-skip, .ad-visit, .ad-sound, .ad-start {
-      position: absolute; z-index: 2;
-      font: 11px Arial, sans-serif; letter-spacing: .1em;
-      padding: 11px 16px; cursor: pointer;
-      background: rgba(10,10,10,.82); color: #f0ece5;
-      border: 1px solid rgba(240,236,229,.35);
-    }
-    .ad-skip { right: 0; bottom: 34px; border-right: 0; min-width: 190px; text-align: left; }
-    .ad-skip:not(:disabled):hover { background: #c5a46a; color: #111; border-color: #c5a46a; }
-    .ad-skip:disabled { cursor: default; color: #c8beb3; font-size: 10px; }
-    .ad-visit { left: 14px; bottom: 34px; color: #c5a46a; border-color: rgba(197,164,106,.6); }
-    .ad-visit:hover { background: #c5a46a; color: #111; }
-    .ad-sound { left: 14px; top: 50px; }
-    .ad-start { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 14px; padding: 16px 26px; border-color: #c5a46a; color: #c5a46a; }
-    .ad-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.15); }
-    .ad-progress span { display: block; height: 100%; width: 0; background: #c5a46a; transition: width .25s linear; }
-    @media (max-width: 600px) {
-      .ad-skip { min-width: 0; bottom: 26px; padding: 9px 12px; }
-      .ad-visit { bottom: 26px; padding: 9px 12px; }
-      .ad-sponsor { display: none; }
-    }
   </style>
   <link rel="icon" type="image/png" href="media/favicon.png">
   <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
@@ -216,17 +150,17 @@
   <!-- ÜST MENÜ -->
   <header class="site-header">
 
-    <a href="index.html" class="brand">
-      <img class="brand-logo" src="media/logo-256.webp" alt="The Last Frame logosu" width="48" height="48">
+    <a href="/" class="brand">
+      <img class="brand-logo" src="media/logo-96.png" alt="The Last Frame logosu" width="48" height="48">
       <span>THE LAST FRAME</span>
     </a>
 
     <nav>
-      <a href="index.html">Ana Sayfa</a>
-      <a href="arsiv.html">Film Arşivi</a>
-      <a href="forum.html">Forum</a>
-      <a href="bagimsiz.html">Bağımsız Sinema</a>
-      <a href="fon.html">Film Fonu</a>
+      <a href="/">Ana Sayfa</a>
+      <a href="arsiv">Film Arşivi</a>
+      <a href="forum">Forum</a>
+      <a href="bagimsiz">Bağımsız Sinema</a>
+      <a href="fon">Film Fonu</a>
     </nav>
 
     <input
@@ -243,7 +177,7 @@
 
     <!-- SOL: VİDEO -->
     <section class="watch-video">
-      <a href="arsiv.html" class="back-link">← FİLM ARŞİVİNE DÖN</a>
+      <a href="arsiv" class="back-link">← FİLM ARŞİVİNE DÖN</a>
 
       <p class="eyebrow">THE LAST FRAME • FİLM GÖSTERİMİ</p>
 
@@ -296,6 +230,7 @@
   <script src="embed.js"></script>
   <script src="player-sources.js"></script>
   <script src="player.js"></script>
+  <script src="film-oynatici.js"></script>
   <script src="auth.js"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -316,114 +251,19 @@
     const title = params.get("title");
     let filmId = params.get("id");
 
-    const player = document.getElementById("player");
     const filmTitle = document.getElementById("film-title");
     const watchInfo = document.getElementById("watch-info");
 
     /* ---------- VİDEO ---------- */
     function startVideo() {
-      const box = document.querySelector(".video-box");
-      const source = MediaSources.detect(videoFile);
-      filmTitle.textContent = title || "The Last Frame Film";
-
-      if (source.type === "invalid") {
-        TLFPlayer.mount(player, { title: title || "The Last Frame" })
-          .showError({ code: "link", message: "Video bağlantısı geçersiz. Bağlantı tek bir videoyu göstermeli." });
-        watchInfo.textContent = "Video yüklenemedi.";
-        return;
-      }
-
-      // YouTube: resmi IFrame API + The Last Frame kontrol paneli.
-      // Film öncesi reklam YouTube oynatıcısının üstüne konamaz, bu yüzden burada çalışmaz.
-      if (source.type === "youtube") {
-        const host = document.createElement("div");
-        host.className = "tlf-host";
-        box.replaceChildren(host);
-        const media = new MediaSources.YouTubeMedia(host, {
-          id: source.embed.youtubeId, start: source.embed.start, title: title || "Film"
-        });
-        TLFPlayer.mount(host, { title: title || "The Last Frame", media });
-        media.addEventListener("error", () => { watchInfo.textContent = "Video yüklenemedi."; });
-        media.addEventListener("loadedmetadata", showYouTubeNote);
-        showYouTubeNote();
-        media.load();
-        return;
-      }
-
-      // Vimeo / Dailymotion / archive.org sayfa linki: o sitenin resmi oynatıcısı
-      if (source.type === "embed") {
-        Embed.mount(box, source.embed, title);
-        watchInfo.textContent = `İyi seyirler. (Oynatıcı: ${source.embed.provider})`;
-        return;
-      }
-
-      // Altyazılar (films.js içindeki "subtitles" alanından)
-      const subFilm = films.find(f => f.id === filmId) || films.find(f => f.video && f.video === videoFile);
-      const subs = (subFilm && subFilm.subtitles) || [];
-      // Başka bir sitedeki altyazı dosyası için video "crossorigin" ister
-      if (subs.some(s => /^https?:/i.test(s.src))) player.crossOrigin = "anonymous";
-      subs.forEach((s, i) => {
-        const t = document.createElement("track");
-        t.kind = "subtitles";
-        t.src = s.src;
-        t.srclang = s.lang;
-        t.label = s.label;
-        if (i === 0) t.default = true;
-        player.append(t);
+      FilmOynatici.start({
+        box: document.querySelector(".video-box"),
+        status: watchInfo,
+        video: videoFile,
+        title,
+        filmId,
+        film: films.find(f => f.id === filmId) || films.find(f => f.video && f.video === videoFile)
       });
-
-      // Görüntü kalitesi seçenekleri (film kaydındaki "qualities" alanından; yalnızca veritabanından okunur)
-      const qualities = ((subFilm && subFilm.qualities) || [])
-        .filter(q => q && q.src && q.label)
-        .map(q => ({ label: String(q.label), src: new URL(q.src, window.location.href).href }));
-
-      // THE LAST FRAME oynatıcısı (player.js). Yüklenemezse tarayıcının standart oynatıcısı kalır.
-      let tlf = null;
-      let reloadHls = null;
-      if (typeof TLFPlayer !== "undefined") {
-        tlf = TLFPlayer.mount(player, {
-          title: title || "The Last Frame",
-          qualities: source.type === "hls" ? [] : qualities,   // HLS kaliteyi kendisi ayarlar
-          reload: source.type === "hls" ? () => reloadHls() : null
-        });
-      }
-      watchInfo.textContent = "Film yükleniyor...";
-
-      if (source.type === "hls") {
-        reloadHls = MediaSources.attachHls(player, source.src, err => {
-          if (tlf) tlf.showError(err);
-          watchInfo.textContent = "Video yüklenemedi.";
-        });
-      } else {
-        // birden fazla kalite varsa oynatıcının seçtiği dosya
-        player.src = (tlf && tlf.startSrc) || source.src;
-        player.load();
-      }
-
-      // Film öncesi reklam: film arkada yüklenirken reklam oynar, bitince film başlar
-      Preroll.run(box, filmId).then(hadAd => {
-        if (hadAd) player.play().catch(() => {});
-      });
-
-      player.addEventListener("canplay", () => {
-        watchInfo.textContent = "İyi seyirler.";
-      });
-
-      player.addEventListener("error", () => {
-        watchInfo.textContent = "Video yüklenemedi.";
-      });
-    }
-
-    // YouTube API kuralı: kaynak, kullanım şartları ve gizlilik bağlantıları gösterilir
-    function showYouTubeNote() {
-      const link = (text, href) => {
-        const a = document.createElement("a");
-        a.textContent = text; a.href = href; a.target = "_blank"; a.rel = "noopener";
-        return a;
-      };
-      watchInfo.replaceChildren("İyi seyirler. Bu film YouTube üzerinden oynatılıyor · ",
-        link("YouTube Hizmet Şartları", "https://www.youtube.com/t/terms"), " · ",
-        link("Google Gizlilik Politikası", "https://policies.google.com/privacy"));
     }
 
     if (videoFile) {

@@ -10,3 +10,4 @@ Disallow: /*.sql$
 Disallow: /*.md$
 
 Sitemap: https://thelastframe.bid/sitemap.xml
+Sitemap: https://thelastframe.bid/video-sitemap.xml

@@ -265,6 +265,10 @@ const AdminTools = (() => {
     q("#e-description").value = f.description || "";
     q("#e-poster").value = f.poster || "";
     q("#e-video").value = f.video || "";
+    q("#e-original").value = f.original_title || "";
+    q("#e-cast").value = f.cast_names || "";
+    q("#e-rights").checked = f.rights_confirmed === true;
+    q("#e-tmdb-note").hidden = true;
 
     const cats = filmCats(f);
     const names = [...new Set([...categories.map(c => c.name), ...cats])];   // silinmiş eski kategori de görünsün
@@ -296,8 +300,11 @@ const AdminTools = (() => {
     if (!update.title) return showErr("#e-err", "Film adı boş olamaz.");
     if (catReady) update.categories = cats;
     q("#e-save").disabled = true;
-    const { error } = await sb.from("films").update(update).eq("id", editing.id);
+    let { error } = await sb.from("films").update(seoFields(update, "e")).eq("id", editing.id);
+    const noSeoColumns = seoColumnsMissing(error);
+    if (noSeoColumns) ({ error } = await sb.from("films").update(update).eq("id", editing.id));
     q("#e-save").disabled = false;
+    if (noSeoColumns && !error) alert("Film kaydedildi, ama orijinal ad, oyuncular ve yayın hakkı kaydedilemedi: önce Supabase SQL Editor'de supabase-seo.sql dosyasını çalıştır.");
     if (error) return showErr("#e-err", "Kaydedilemedi: " + error.message);
     q("#edit-dialog").close();
     editing = null;

@@ -1,0 +1,9 @@
+{
+  // Cloudflare yayın ayarı. "name", Cloudflare'deki projenin adıdır; değiştirme.
+  "name": "test",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"   // var olmayan adreslerde 404.html gösterilir
+  }
+}

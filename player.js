@@ -740,6 +740,11 @@ const TLFPlayer = (() => {
       errorScreen.hidden = false;
       renderPlayState();
     }
+    // YouTube API'si yüklenemedi: YouTube'un kendi kontrolleri kullanılır, bizim çubuk gizlenir
+    video.addEventListener("nativecontrols", () => {
+      setState("is-loading", false);
+      controls.hidden = true;
+    });
     video.addEventListener("playblocked", () => {
       setState("is-loading", false);
       flash("Başlatmak için videoya dokun", 5000);

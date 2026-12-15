@@ -240,6 +240,10 @@
         </div>
 
         <label>Açıklama (boş bırakabilirsin) <textarea id="f-description" rows="3"></textarea></label>
+        <label>Orijinal adı <input type="text" id="f-original" maxlength="160" placeholder="ör. Ladri di biciclette"></label>
+        <label>Oyuncular <input type="text" id="f-cast" maxlength="400" placeholder="Virgülle ayır"></label>
+        <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="f-rights" style="width:auto;margin-top:3px">
+          <span>Bu filmi yayımlama hakkım var <small>Kendi yüklediğin (MP4) filmlerde işaretlemezsen film sayfasında oynatıcı ve Google Video bilgisi yer almaz; arşivde yine izlenir. YouTube filmlerinde gerekmez.</small></span></label>
 
         <label>Video dosyası *
           <input type="file" id="f-video-file" accept="video/*">
@@ -429,6 +433,12 @@
           <label>Dil <input type="text" id="e-language" maxlength="30"></label>
         </div>
         <label>Açıklama <textarea id="e-description" rows="3"></textarea></label>
+        <label>Orijinal adı <input type="text" id="e-original" maxlength="160" placeholder="ör. Ladri di biciclette"></label>
+        <label>Oyuncular <input type="text" id="e-cast" maxlength="400" placeholder="Virgülle ayır"></label>
+        <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="e-rights" style="width:auto;margin-top:3px">
+          <span>Bu filmi yayımlama hakkım var <small>Kendi yüklediğin (MP4) filmlerde işaretlemezsen film sayfasında oynatıcı ve Google Video bilgisi yer almaz; arşivde yine izlenir. YouTube filmlerinde gerekmez.</small></span></label>
+        <button type="button" class="ghost" id="e-tmdb">ORİJİNAL ADI VE OYUNCULARI TMDB'DEN GETİR</button>
+        <p class="or" id="e-tmdb-note" style="margin:10px 0 18px" hidden></p>
         <label>Afiş adresi <input type="text" id="e-poster"></label>
         <label>Video adresi <input type="text" id="e-video"></label>
         <p class="err" id="e-err" hidden></p>
@@ -743,6 +753,35 @@
     return url;
   }
 
+  /* ---------- GOOGLE İÇİN EK BİLGİLER (supabase-seo.sql ile gelen sütunlar) ---------- */
+  function seoFields(record, prefix) {
+    return {
+      ...record,
+      original_title: $(`#${prefix}-original`).value.trim(),
+      cast_names: $(`#${prefix}-cast`).value.trim(),
+      rights_confirmed: $(`#${prefix}-rights`).checked
+    };
+  }
+  const seoColumnsMissing = error => !!error && /original_title|cast_names|rights_confirmed/.test(error.message);
+  const castText = credits => ((credits && credits.cast) || []).slice(0, 8).map(c => c.name).join(", ");
+
+  // Film düzenleme penceresi: ad ve yıl birebir tutan TMDB kaydından getir (kaydetmeden önce göster)
+  $("#e-tmdb").addEventListener("click", async () => {
+    const note = $("#e-tmdb-note"), btn = $("#e-tmdb");
+    const year = $("#e-year").value.trim();
+    note.hidden = false; note.textContent = "Aranıyor…"; btn.disabled = true;
+    try {
+      const data = await tmdb("/search/movie", { query: $("#e-title").value.trim(), language: "tr-TR", include_adult: "false" });
+      const hit = data.results.find(m => year && (m.release_date || "").slice(0, 4) === year);
+      if (!hit) { note.textContent = "Aynı ad ve yılda film bulunamadı. Yılı kontrol et ya da bilgileri elle yaz."; return; }
+      const m = await tmdb("/movie/" + hit.id, { language: "tr-TR", append_to_response: "credits" });
+      $("#e-original").value = m.original_title || "";
+      $("#e-cast").value = castText(m.credits);
+      note.textContent = `Bulunan film: ${m.title} (${year}). Doğruysa KAYDET'e bas.`;
+    } catch (ex) { note.textContent = ex.message; }
+    finally { btn.disabled = false; }
+  });
+
   /* ---------- FİLM EKLE ---------- */
   $("#film-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -829,7 +868,8 @@
       };
       // "qualities" sütunu yalnızca kalite sürümü eklendiyse gönderilir (sütun henüz yoksa diğer filmler etkilenmesin)
       if (qualities.length) record.qualities = qualities;
-      const { error } = await sb.from("films").insert(record);
+      let { error } = await sb.from("films").insert(seoFields(record, "f"));
+      if (seoColumnsMissing(error)) ({ error } = await sb.from("films").insert(record));   // supabase-seo.sql henüz çalıştırılmamış
       if (error && /qualities/.test(error.message)) {
         throw new Error("Film kaydedilemedi: veritabanında kalite sütunu yok. Supabase SQL Editor'de KALITE-KURULUM.md'deki komutu çalıştırıp tekrar dene. (Dosyalar yüklendi; tekrar eklediğinde yeniden yüklenir.)");
       }
@@ -933,6 +973,8 @@
       $("#f-country").value = countries.join(", ");
       $("#f-language").value = (langs.length ? langs : [cap(langName(m.original_language))]).filter(Boolean).join(", ");
       $("#f-description").value = overview;
+      $("#f-original").value = m.original_title || "";
+      $("#f-cast").value = castText(m.credits);
       $("#f-poster-url").value = m.poster_path ? TMDB_IMG + m.poster_path : "";
       if (isTR) $("#f-category").value = "Türk Sineması";
 
