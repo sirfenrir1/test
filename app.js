@@ -11,8 +11,8 @@ let selectedFilm = null;
 function posterAttrs(image, src, index) {
   image.width = 500;
   image.height = 750;
-  image.decoding = "async";
   if (index >= 4) image.loading = "lazy";
+  else image.decoding = "sync";   // ilk sıradaki afişler kartla aynı anda çizilsin
   if (src.includes("image.tmdb.org/t/p/w500/")) {
     image.sizes = "(max-width: 580px) 46vw, (max-width: 900px) 30vw, 280px";
     image.srcset = `${src.replace("/w500/", "/w342/")} 342w, ${src} 500w`;

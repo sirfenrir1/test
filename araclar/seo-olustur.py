@@ -459,7 +459,7 @@ def film_page(f, slug, others, cat_slugs, config, state):
 
     if poster:
         lazy = ' loading="lazy"' if playable else ""
-        poster_html = f'<img class="film-page-poster" src="{esc(poster)}" alt="{esc(title)} film afişi" width="500" height="750"{lazy} decoding="async">'
+        poster_html = f'<img class="film-page-poster" src="{esc(poster)}" alt="{esc(title)} film afişi" width="500" height="750"{lazy}>'
     else:
         poster_html = f'<div class="film-page-poster film-page-noposter" role="img" aria-label="{esc(title)}"><span>{esc(title)}</span></div>'
 
@@ -551,8 +551,8 @@ def poster_img(src, title, eager):
     if "image.tmdb.org/t/p/w500/" in src:
         small = src.replace("/w500/", "/w342/")
         srcset = f' srcset="{esc(small)} 342w, {esc(src)} 500w" sizes="(max-width: 580px) 46vw, (max-width: 900px) 30vw, 280px"'
-    return (f'<img src="{esc(src)}"{srcset} alt="{esc(title)} film afişi" width="500" height="750" decoding="async"'
-            + ("" if eager else ' loading="lazy"') + ">")
+    return (f'<img src="{esc(src)}"{srcset} alt="{esc(title)} film afişi" width="500" height="750"'
+            + (' decoding="sync"' if eager else ' loading="lazy"') + ">")
 
 
 def card(f, slug, i):
