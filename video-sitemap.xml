@@ -89,6 +89,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://thelastframe.bid/film/nosferatu-1922</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/dCT1YUtNOA8/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Nosferatu (1922)</video:title>
+      <video:description>Genç emlakçı Hutter, gizemli Kont Orlok&#x27;a ev satmak için Karpatlar&#x27;daki şatosuna gider. Kontun bir vampir olduğunu anladığında Orlok çoktan yola çıkmıştır ve gittiği yere ölümü de götürür. Bram Stoker&#x27;ın Drakula romanından izinsiz uyarlanan film, korku sinemasının kurucu yapıtlarındandır.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/dCT1YUtNOA8</video:player_loc>
+      <video:duration>5292</video:duration>
+      <video:publication_date>2026-11-30T13:53:53+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://thelastframe.bid/film/alice-in-wonderland-1903</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/GYYvBHkODfw/maxresdefault.jpg</video:thumbnail_loc>
@@ -97,6 +108,1513 @@
       <video:player_loc>https://www.youtube.com/embed/GYYvBHkODfw</video:player_loc>
       <video:duration>501</video:duration>
       <video:publication_date>2026-11-30T13:55:30+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/lumiere-fabrikasindan-cikan-isciler-1895</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-lumi-re-fabrikasindan-cikan-isciler-1895.jpg</video:thumbnail_loc>
+      <video:title>Lumière Fabrikasından Çıkan İşçiler (1895)</video:title>
+      <video:description>Lyon&#x27;daki Lumière fabrikasının kapıları açılır ve işçiler iş çıkışında sokağa dağılır. Sinema tarihinin en ünlü ilk filmlerinden biri.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/a/a2/La_Sortie_de_l%27usine_Lumi%C3%A8re_%C3%A0_Lyon%2C_II.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:08:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/trenin-la-ciotat-garina-girisi-1896</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-trenin-la-ciotat-garina-girisi-1896.jpg</video:thumbnail_loc>
+      <video:title>Trenin La Ciotat Garına Girişi (1896)</video:title>
+      <video:description>Bir tren istasyona yaklaşır, yolcular iner ve biner. Derinlik duygusuyla ilk seyircileri büyüleyen Lumière klasiği.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/6/67/L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat%2C_Complete.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:09:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/bebegin-kahvaltisi-1895</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-bebegin-kahvaltisi-1895.jpg</video:thumbnail_loc>
+      <video:title>Bebeğin Kahvaltısı (1895)</video:title>
+      <video:description>Auguste Lumière ile eşi, bahçede kızlarına kahvaltı yaptırır. Bilinen ilk aile filmlerinden biri.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Repas_de_b%C3%A9b%C3%A9_%281895%29.webm/Repas_de_b%C3%A9b%C3%A9_%281895%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:10:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/bir-duvarin-yikilisi-1896</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-bir-duvarin-yikilisi-1896.jpg</video:thumbnail_loc>
+      <video:title>Bir Duvarın Yıkılışı (1896)</video:title>
+      <video:description>İşçiler bir duvarı yıkar. Film geriye doğru oynatıldığında duvarın yeniden ayağa kalkması, sinemanın ilk hilelerinden biri oldu.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3e/D%C3%A9molition_d%27un_mur_%281897%29.webm/D%C3%A9molition_d%27un_mur_%281897%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:11:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kartopu-savasi-1896</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kartopu-savasi-1896.jpg</video:thumbnail_loc>
+      <video:title>Kartopu Savaşı (1896)</video:title>
+      <video:description>Lyon&#x27;da karlı bir sokakta kartopu oynayanların arasına bir bisikletli girer. Kısacık ve neşeli bir Lumière filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f7/Bataille_de_neige_%281896%29.webm/Bataille_de_neige_%281896%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:12:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/demirci-sahnesi-1893</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-demirci-sahnesi-1893.jpg</video:thumbnail_loc>
+      <video:title>Demirci Sahnesi (1893)</video:title>
+      <video:description>Üç demirci örs başında çalışır ve mola verir. Edison&#x27;un Kinetoskop aygıtıyla halka gösterilen ilk filmlerden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/Blacksmith_Scene.ogv/Blacksmith_Scene.ogv.480p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:13:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/dickson-in-sesli-film-deneyi-1895</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-dickson-in-sesli-film-deneyi-1895.jpg</video:thumbnail_loc>
+      <video:title>Dickson&#x27;ın Sesli Film Deneyi (1895)</video:title>
+      <video:description>Bir adam keman çalar, iki kişi dans eder. Görüntüyle sesi birlikte kaydetmeye yönelik bilinen en eski denemelerden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e6/The_Dickson_Experimental_Sound_Film_%281894%29.Original.webm/The_Dickson_Experimental_Sound_Film_%281894%29.Original.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:14:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/annabelle-in-serpantin-dansi-1895</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-annabelle-in-serpantin-dansi-1895.jpg</video:thumbnail_loc>
+      <video:title>Annabelle&#x27;in Serpantin Dansı (1895)</video:title>
+      <video:description>Dansçı Annabelle, dalgalanan kumaşlarla dönemin ünlü serpantin dansını yapar.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/d/d0/Serpentine_Dance_%281895%29_-_yt.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:15:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/carmencita-1894</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-carmencita-1894.jpg</video:thumbnail_loc>
+      <video:title>Carmencita (1894)</video:title>
+      <video:description>İspanyol dansçı Carmencita, Edison&#x27;un stüdyosunda kameranın karşısına geçer.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/5/57/Carmencita_%281894%29.webm/Carmencita_%281894%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:16:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/opucuk-1896</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-opucuk-1896.jpg</video:thumbnail_loc>
+      <video:title>Öpücük (1896)</video:title>
+      <video:description>Bir tiyatro oyununun son sahnesindeki öpüşme, sinemaya taşınan ilk öpücüklerden biri olarak tarihe geçti.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dd/The_Kiss_%281896%29.webm/The_Kiss_%281896%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:17:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/balahani-da-petrol-fiskiyesi-1898</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-balahani-da-petrol-fiskiyesi-1898.jpg</video:thumbnail_loc>
+      <video:title>Balahanı&#x27;da Petrol Fıskiyesi (1898)</video:title>
+      <video:description>Bakü yakınlarındaki Balahanı&#x27;da fışkıran petrol. Azerbaycan&#x27;da çekilen en eski filmlerden biri.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/4/42/Puits_de_p%C3%A9trole_%C3%A0_Bakou._Vue_de_pr%C3%A8s_-_Film_1897.webm/Puits_de_p%C3%A9trole_%C3%A0_Bakou._Vue_de_pr%C3%A8s_-_Film_1897.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:18:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/buyuk-yutma-1901</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-buyuk-yutma-1901.jpg</video:thumbnail_loc>
+      <video:title>Büyük Yutma (1901)</video:title>
+      <video:description>Filme alınmaktan hoşlanmayan bir adam kameraya yaklaşır, yaklaşır ve sonunda kamerayı yutar.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/The_Big_Swallow_%281901%29.ogv/The_Big_Swallow_%281901%29.ogv.240p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T16:19:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/yangin-1901</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-yangin-1901.jpg</video:thumbnail_loc>
+      <video:title>Yangın! (1901)</video:title>
+      <video:description>Bir ev yanar, itfaiye yetişir ve içeridekileri kurtarır. Birden çok mekânı kurguyla bağlayan öncü bir İngiliz filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/1/11/James_Williamson_Fire%21_%281901%29.webm</video:content_loc>
+      <video:duration>300</video:duration>
+      <video:publication_date>2027-01-01T16:20:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/bir-sucun-oykusu-1901</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-bir-sucun-oykusu-1901.jpg</video:thumbnail_loc>
+      <video:title>Bir Suçun Öyküsü (1901)</video:title>
+      <video:description>Bir hırsızlık cinayete döner; suçlu, hücresinde geçmişini düşünür. Geriye dönüşü kullanan ilk filmlerden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/2/2f/Histoire_d%27un_crime.webm</video:content_loc>
+      <video:duration>300</video:duration>
+      <video:publication_date>2027-01-01T16:21:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/momijigari-1899</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-momijigari-1899.jpg</video:thumbnail_loc>
+      <video:title>Momijigari (1899)</video:title>
+      <video:description>İki ünlü kabuki oyuncusunun bir oyundan sahneleri. Japonya&#x27;dan günümüze kalan en eski filmlerden biri.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/9/97/Momijigari_%281899%29.webm</video:content_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2027-01-01T16:22:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/o-berbat-sapkalar-1909</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-o-berbat-sapkalar-1909.jpg</video:thumbnail_loc>
+      <video:title>O Berbat Şapkalar (1909)</video:title>
+      <video:description>Sinemada koca şapkalarıyla perdeyi kapatan hanımlara pratik bir çözüm bulunur.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Those_Awful_Hats_%281909%29_-_Super_8_-_Sound_-_UHD.webm/Those_Awful_Hats_%281909%29_-_Super_8_-_Sound_-_UHD.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>240</video:duration>
+      <video:publication_date>2027-01-01T16:23:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/poker-tedavisi-1912</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-poker-tedavisi-1912.jpg</video:thumbnail_loc>
+      <video:title>Poker Tedavisi (1912)</video:title>
+      <video:description>Kocasının poker tutkusundan bıkan bir kadın, polis kılığındaki akrabalarıyla ona ders vermeyi planlar.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/1/14/A_Cure_for_Pokeritis.ogv/A_Cure_for_Pokeritis.ogv.240p.vp9.webm</video:content_loc>
+      <video:duration>780</video:duration>
+      <video:publication_date>2027-01-01T16:24:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/bangville-polisi-1913</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-bangville-polisi-1913.jpg</video:thumbnail_loc>
+      <video:title>Bangville Polisi (1913)</video:title>
+      <video:description>Ahırda hırsız olduğunu sanan genç bir kız polisi arar; kasabanın beceriksiz polisleri yola koyulur.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Bangville_Police_%281913%29_.webm/Bangville_Police_%281913%29_.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>540</video:duration>
+      <video:publication_date>2027-01-01T16:25:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/ekmek-parasi-1914</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-ekmek-parasi-1914.jpg</video:thumbnail_loc>
+      <video:title>Ekmek Parası (1914)</video:title>
+      <video:description>Charlie Chaplin&#x27;in beyazperdedeki ilk rolü: gazeteci olmaya çalışan bir düzenbaz.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/8/8e/Making_a_Living.webm</video:content_loc>
+      <video:duration>780</video:duration>
+      <video:publication_date>2027-01-01T16:26:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/mabel-in-gafi-1914</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-mabel-in-gafi-1914.jpg</video:thumbnail_loc>
+      <video:title>Mabel&#x27;in Gafı (1914)</video:title>
+      <video:description>Mabel, sevgilisini izlemek için erkek kılığına girer ve işler birbirine dolanır. Mabel Normand hem yönetir hem oynar.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Mabel%27s_Blunder_%281914%29.webm/Mabel%27s_Blunder_%281914%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>960</video:duration>
+      <video:publication_date>2027-01-01T16:27:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kasap-ciragi-1917</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kasap-ciragi-1917.jpg</video:thumbnail_loc>
+      <video:title>Kasap Çırağı (1917)</video:title>
+      <video:description>Roscoe Arbuckle&#x27;ın dükkânı karıştırdığı bu komedi, Buster Keaton&#x27;ın ilk filmidir.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/1/15/The_Butcher_Boy_%281917%29_by_Roscoe_Arbuckle.webm/The_Butcher_Boy_%281917%29_by_Roscoe_Arbuckle.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>1440</video:duration>
+      <video:publication_date>2027-01-01T16:28:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/oh-doktor-1917</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-oh-doktor-1917.jpg</video:thumbnail_loc>
+      <video:title>Oh Doktor! (1917)</video:title>
+      <video:description>At yarışlarına meraklı bir doktor, kumar ve kalp işleri yüzünden başını derde sokar. Arbuckle ve Keaton birlikte.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/1/14/Oh_Doctor%21_%281917%29_by_Roscoe_Arbuckle.webm/Oh_Doctor%21_%281917%29_by_Roscoe_Arbuckle.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>1440</video:duration>
+      <video:publication_date>2027-01-01T16:29:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/coney-island-1917</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-coney-island-1917.jpg</video:thumbnail_loc>
+      <video:title>Coney Island (1917)</video:title>
+      <video:description>Ünlü lunaparkta eşinden kaçan bir koca ve peş peşe gelen karışıklıklar. Arbuckle ve Keaton&#x27;dan eğlenceli bir kısa film.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6e/Coney_Island_%281917%29_by_Roscoe_Arbuckle.webm/Coney_Island_%281917%29_by_Roscoe_Arbuckle.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>1500</video:duration>
+      <video:publication_date>2027-01-01T16:30:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/asci-1918</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-asci-1918.jpg</video:thumbnail_loc>
+      <video:title>Aşçı (1918)</video:title>
+      <video:description>Arbuckle mutfakta, Keaton serviste: lokantadaki en basit iş bile akrobasiye dönüşür.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0b/The_Cook_%281918%29_by_Roscoe_Arbuckle.webm/The_Cook_%281918%29_by_Roscoe_Arbuckle.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>1200</video:duration>
+      <video:publication_date>2027-01-01T16:31:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/koylu-1919</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-koylu-1919.jpg</video:thumbnail_loc>
+      <video:title>Köylü (1919)</video:title>
+      <video:description>Bir köy dükkânında aşk, rekabet ve sakarlık. Arbuckle ile Keaton&#x27;ın geç dönem ortaklıklarından.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/9/94/The_Hayseed_%281919%29.webm/The_Hayseed_%281919%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>1320</video:duration>
+      <video:publication_date>2027-01-01T16:32:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/sahne-arkasi-1919</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-sahne-arkasi-1919.jpg</video:thumbnail_loc>
+      <video:title>Sahne Arkası (1919)</video:title>
+      <video:description>Gösteri topluluğu greve gidince, sahne işçileri gösteriyi kendileri yapmaya kalkar.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Back_Stage_%281919%29.webm/Back_Stage_%281919%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>1260</video:duration>
+      <video:publication_date>2027-01-01T16:33:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/garaj-1920</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-garaj-1920.jpg</video:thumbnail_loc>
+      <video:title>Garaj (1920)</video:title>
+      <video:description>Hem garaj hem itfaiye istasyonu olan bir binada iki sakar çalışan. Arbuckle ile Keaton&#x27;ın birlikte yaptığı son kısa film.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/The_Garage_%281920%29.webm/The_Garage_%281920%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>1320</video:duration>
+      <video:publication_date>2027-01-01T16:34:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/saf-cocuk-1920</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-saf-cocuk-1920.jpg</video:thumbnail_loc>
+      <video:title>Saf Çocuk (1920)</video:title>
+      <video:description>Zengin ve saf bir genç, sevdiği kız için borsaya girer. Buster Keaton&#x27;ın ilk uzun metrajlı başrolü.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/7/73/The_Saphead_%281920%29.webm/The_Saphead_%281920%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>4620</video:duration>
+      <video:publication_date>2027-01-01T16:35:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/erkek-olmak-istemiyorum-1918</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-erkek-olmak-istemiyorum-1918.jpg</video:thumbnail_loc>
+      <video:title>Erkek Olmak İstemiyorum (1918)</video:title>
+      <video:description>Kurallardan bunalan genç bir kadın erkek kılığına girip geceye çıkar. Lubitsch&#x27;ten zamanının ötesinde bir komedi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d4/I_Don%27t_Want_to_Be_a_Man_%281918%29_by_Ernst_Lubitsch.webm/I_Don%27t_Want_to_Be_a_Man_%281918%29_by_Ernst_Lubitsch.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>2700</video:duration>
+      <video:publication_date>2027-01-01T16:36:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/dag-kedisi-1921</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-dag-kedisi-1921.jpg</video:thumbnail_loc>
+      <video:title>Dağ Kedisi (1921)</video:title>
+      <video:description>Haydutların reisinin kızı ile çapkın bir teğmenin yolları kesişir. Lubitsch&#x27;ten orduyla dalga geçen çılgın bir masal.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Die_Bergkatze_%28Ernst_Lubitsch%2C_1921%29.webm/Die_Bergkatze_%28Ernst_Lubitsch%2C_1921%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>5040</video:duration>
+      <video:publication_date>2027-01-01T16:37:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/yedi-yillik-ugursuzluk-1921</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-yedi-yillik-ugursuzluk-1921.jpg</video:thumbnail_loc>
+      <video:title>Yedi Yıllık Uğursuzluk (1921)</video:title>
+      <video:description>Aynası kırılan Max, uğursuzluktan kaçmaya çalıştıkça daha çok belaya bulaşır. Ünlü ayna sahnesiyle.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/4/47/Seven_Years_of_Bad_Luck_%281921%29.webm</video:content_loc>
+      <video:duration>3720</video:duration>
+      <video:publication_date>2027-01-01T16:38:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/uc-silahsorlar-olmazsa-olmaz-1922</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-uc-silahsorlar-olmazsa-olmaz-1922.jpg</video:thumbnail_loc>
+      <video:title>Üç Silahşorlar Olmazsa Olmaz (1922)</video:title>
+      <video:description>Max Linder&#x27;den Üç Silahşorlar&#x27;a atlar, kılıçlar ve bilerek yapılmış tarih hatalarıyla dolu bir parodi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/6/67/The_Three_Must_Get_Theres_%281922%29.webm/The_Three_Must_Get_Theres_%281922%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>3240</video:duration>
+      <video:publication_date>2027-01-01T16:39:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/emekcinin-aski-1922</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-emekcinin-aski-1922.jpg</video:thumbnail_loc>
+      <video:title>Emekçinin Aşkı (1922)</video:title>
+      <video:description>Marangozluktan manavlığa geçen bir adam, doktorun kızıyla evlenebilmek için kurnazca bir plan yapar. Çin&#x27;den günümüze ulaşan en eski eksiksiz filmlerden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/1/14/Laborer%27s_Love_%281922%29.webm/Laborer%27s_Love_%281922%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>1320</video:duration>
+      <video:publication_date>2027-01-01T16:40:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/evlilik-cemberi-1924</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-evlilik-cemberi-1924.jpg</video:thumbnail_loc>
+      <video:title>Evlilik Çemberi (1924)</video:title>
+      <video:description>Viyana&#x27;da mutlu bir evlilik ile mutsuz bir evlilik iç içe geçer. Lubitsch&#x27;ten zarif bir aldatma komedisi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/2/26/The_Marriage_Circle_%281924%29.webm/The_Marriage_Circle_%281924%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>5100</video:duration>
+      <video:publication_date>2027-01-01T16:41:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/bugday-vurgunu-1909</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-bugday-vurgunu-1909.jpg</video:thumbnail_loc>
+      <video:title>Buğday Vurgunu (1909)</video:title>
+      <video:description>Buğday piyasasını ele geçiren bir tüccar zenginleşirken yoksullar ekmeksiz kalır. Griffith&#x27;ten kısa ve sert bir eleştiri.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/c/c9/Corner_in_Wheat.webm</video:content_loc>
+      <video:duration>840</video:duration>
+      <video:publication_date>2027-01-01T16:42:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/ucurum-1910</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-ucurum-1910.jpg</video:thumbnail_loc>
+      <video:title>Uçurum (1910)</video:title>
+      <video:description>Bir piyano öğretmeni, sirk sanatçısına duyduğu tutkunun peşinden gider. Asta Nielsen&#x27;i yıldız yapan Danimarka filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/f/fb/The_Abyss_%281910%29.webm</video:content_loc>
+      <video:duration>2220</video:duration>
+      <video:publication_date>2027-01-01T16:43:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/gorunmeyen-dusman-1912</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-gorunmeyen-dusman-1912.jpg</video:thumbnail_loc>
+      <video:title>Görünmeyen Düşman (1912)</video:title>
+      <video:description>Kardeşler Lillian ve Dorothy Gish&#x27;in ilk filmi: Evde mahsur kalan iki kız kardeş, kapının ardındaki hırsızlarla karşı karşıyadır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/7/72/An_Unseen_Enemy_%281912%29.webm</video:content_loc>
+      <video:duration>900</video:duration>
+      <video:publication_date>2027-01-01T16:44:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/cocuklarin-cigligi-1912</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-cocuklarin-cigligi-1912.jpg</video:thumbnail_loc>
+      <video:title>Çocukların Çığlığı (1912)</video:title>
+      <video:description>Fabrikada çalışan yoksul bir ailenin dramı üzerinden çocuk işçiliğine karşı bir film.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/e/ed/The_Cry_of_the_Children_1912_George_Nichols_Elizabeth_Barrett_Browning_Edwin_Thanhouser.webm</video:content_loc>
+      <video:duration>1560</video:duration>
+      <video:publication_date>2027-01-01T16:45:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/bir-kadin-ruhunun-alacakaranligi-1913</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-bir-kadin-ruhunun-alacakaranligi-1913.jpg</video:thumbnail_loc>
+      <video:title>Bir Kadın Ruhunun Alacakaranlığı (1913)</video:title>
+      <video:description>Varlıklı Vera yoksullara yardım etmek isterken saldırıya uğrar ve hayatı değişir. Yevgeni Bauer&#x27;in günümüze ulaşan en eski filmlerinden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/3/3e/1913_%D0%A1%D1%83%D0%BC%D0%B5%D1%80%D0%BA%D0%B8_%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B9_%D0%B4%D1%83%D1%88%D0%B8.webm</video:content_loc>
+      <video:duration>2940</video:duration>
+      <video:publication_date>2027-01-01T16:46:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/sessiz-taniklar-1914</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-sessiz-taniklar-1914.jpg</video:thumbnail_loc>
+      <video:title>Sessiz Tanıklar (1914)</video:title>
+      <video:description>Zengin bir evdeki ilişkiler, hizmetkârların gözünden anlatılır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/7/76/%D0%9D%D0%B5%D0%BC%D1%8B%D0%B5_%D1%81%D0%B2%D0%B8%D0%B4%D0%B5%D1%82%D0%B5%D0%BB%D0%B8._%281914%29.webm/%D0%9D%D0%B5%D0%BC%D1%8B%D0%B5_%D1%81%D0%B2%D0%B8%D0%B4%D0%B5%D1%82%D0%B5%D0%BB%D0%B8._%281914%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>3840</video:duration>
+      <video:publication_date>2027-01-01T16:47:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/cagin-cocuklari-1915</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-cagin-cocuklari-1915.jpg</video:thumbnail_loc>
+      <video:title>Çağın Çocukları (1915)</video:title>
+      <video:description>Mutlu bir evliliği olan genç kadın, varlıklı bir adamın ilgisiyle lüks hayatın çekimine kapılır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/8/82/%D0%94%D0%B5%D1%82%D0%B8_%D0%B2%D0%B5%D0%BA%D0%B0._%281915%29.webm/%D0%94%D0%B5%D1%82%D0%B8_%D0%B2%D0%B5%D0%BA%D0%B0._%281915%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>2400</video:duration>
+      <video:publication_date>2027-01-01T16:48:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/hayata-karsilik-hayat-1916</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-hayata-karsilik-hayat-1916.jpg</video:thumbnail_loc>
+      <video:title>Hayata Karşılık Hayat (1916)</video:title>
+      <video:description>Aynı evde büyüyen iki genç kadın aynı adamı sever. Vera Holodnaya&#x27;nın başrolünde olduğu görkemli bir melodram.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/%D0%96%D0%B8%D0%B7%D0%BD%D1%8C_%D0%B7%D0%B0_%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C._%281916%29.webm/%D0%96%D0%B8%D0%B7%D0%BD%D1%8C_%D0%B7%D0%B0_%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C._%281916%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>4080</video:duration>
+      <video:publication_date>2027-01-01T16:49:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/olen-kugu-1917</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-olen-kugu-1917.jpg</video:thumbnail_loc>
+      <video:title>Ölen Kuğu (1917)</video:title>
+      <video:description>Sessiz bir dansçı, ölümü resmetmeye takıntılı bir ressamın modeli olur.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/3/32/The_Dying_Swan_%281917%29.webm</video:content_loc>
+      <video:duration>2940</video:duration>
+      <video:publication_date>2027-01-01T16:50:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/mutluluga-dogru-1917</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-mutluluga-dogru-1917.jpg</video:thumbnail_loc>
+      <video:title>Mutluluğa Doğru (1917)</video:title>
+      <video:description>Bir anne ile kızı aynı adama âşıktır. Yevgeni Bauer&#x27;in son filmlerinden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0c/%D0%97%D0%B0_%D1%81%D1%87%D0%B0%D1%81%D1%82%D1%8C%D0%B5%D0%BC_1917.webm/%D0%97%D0%B0_%D1%81%D1%87%D0%B0%D1%81%D1%82%D1%8C%D0%B5%D0%BC_1917.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>2460</video:duration>
+      <video:publication_date>2027-01-01T16:51:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kirik-cicekler-1919</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kirik-cicekler-1919.jpg</video:thumbnail_loc>
+      <video:title>Kırık Çiçekler (1919)</video:title>
+      <video:description>Londra&#x27;nın yoksul bir semtinde, babasından şiddet gören bir kız ile Çinli bir göçmen arasında kırılgan bir bağ kurulur. Dönemin ırkçı kalıplarını da taşıyan bir klasik.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/7/73/Broken_Blossoms.webm/Broken_Blossoms.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>5280</video:duration>
+      <video:publication_date>2027-01-01T16:52:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/sadik-susie-1919</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-sadik-susie-1919.jpg</video:thumbnail_loc>
+      <video:title>Sadık Susie (1919)</video:title>
+      <video:description>Susie, sevdiği genci gizlice okutmak için ineğini bile satar; o ise başka birine âşık olur.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b4/True_Heart_Susie_%281919%29_by_D._W._Griffith.webm/True_Heart_Susie_%281919%29_by_D._W._Griffith.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>5220</video:duration>
+      <video:publication_date>2027-01-01T16:53:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/ejder-ressami-1919</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-ejder-ressami-1919.jpg</video:thumbnail_loc>
+      <video:title>Ejder Ressamı (1919)</video:title>
+      <video:description>Kayıp prensesini arayan dâhi bir ressam, aşkı bulunca ilhamını yitirir. Sessue Hayakawa başrolde.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/The_Dragon_Painter_%281919%29.webm/The_Dragon_Painter_%281919%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>3000</video:duration>
+      <video:publication_date>2027-01-01T16:54:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/way-down-east-1920</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-way-down-east-1920.jpg</video:thumbnail_loc>
+      <video:title>Way Down East (1920)</video:title>
+      <video:description>Aldatılıp terk edilen Anna, geçmişini saklayarak bir çiftlikte iş bulur. Buzların üzerindeki kurtarma sahnesi sinema tarihine geçti.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Way_Down_East_%28film%2C_1920%29.webm/Way_Down_East_%28film%2C_1920%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>8880</video:duration>
+      <video:publication_date>2027-01-01T16:55:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kapilarimizin-icinde-1920</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kapilarimizin-icinde-1920.jpg</video:thumbnail_loc>
+      <video:title>Kapılarımızın İçinde (1920)</video:title>
+      <video:description>Güneyli bir öğretmen, siyah çocukların okulu için para toplamaya çalışır. Siyah bir yönetmenin günümüze ulaşan en eski uzun filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/Within_Our_Gates_HQ.webm/Within_Our_Gates_HQ.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>4800</video:duration>
+      <video:publication_date>2027-01-01T16:56:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/satilik-ruhlar-1923</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-satilik-ruhlar-1923.jpg</video:thumbnail_loc>
+      <video:title>Satılık Ruhlar (1923)</video:title>
+      <video:description>Düğün gecesi trenden kaçan genç bir kadın kendini Hollywood&#x27;da bulur. Dönemin stüdyolarından gerçek görüntülerle.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/8/82/Souls_For_Sale_%281923%29.webm</video:content_loc>
+      <video:duration>5340</video:duration>
+      <video:publication_date>2027-01-01T16:57:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/seytanin-malikanesi-1896</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-seytanin-malik-nesi-1896.jpg</video:thumbnail_loc>
+      <video:title>Şeytanın Malikânesi (1896)</video:title>
+      <video:description>Bir şatoda yarasalar, iskeletler ve şeytan belirir. Pek çok tarihçinin ilk korku filmi saydığı Méliès yapımı.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/The_Haunted_Castle_1896.ogv/The_Haunted_Castle_1896.ogv.240p.vp9.webm</video:content_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2027-01-01T16:58:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/frankenstein-1910</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-frankenstein-1910.jpg</video:thumbnail_loc>
+      <video:title>Frankenstein (1910)</video:title>
+      <video:description>Genç Frankenstein kusursuz bir insan yaratmak ister, ortaya bir canavar çıkar. Mary Shelley romanının bilinen ilk sinema uyarlaması.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/1/15/Frankenstein_%281910%29_-_Full_Movie.ogv/Frankenstein_%281910%29_-_Full_Movie.ogv.240p.vp9.webm</video:content_loc>
+      <video:duration>780</video:duration>
+      <video:publication_date>2027-01-01T16:59:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/hayaletler-evi-1907</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-hayaletler-evi-1907.jpg</video:thumbnail_loc>
+      <video:title>Hayaletler Evi (1907)</video:title>
+      <video:description>Fırtınadan kaçan yolcular, eşyaların kendi kendine hareket ettiği perili bir eve sığınır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b7/La_Maison_ensorcel%C3%A9e_%281907%29.webm/La_Maison_ensorcel%C3%A9e_%281907%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>360</video:duration>
+      <video:publication_date>2027-01-01T17:00:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/dr-jekyll-ve-mr-hyde-1912</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-dr-jekyll-ve-mr-hyde-1912.jpg</video:thumbnail_loc>
+      <video:title>Dr. Jekyll ve Mr. Hyde (1912)</video:title>
+      <video:description>Saygın bir doktor, icat ettiği iksirle içindeki kötülüğü serbest bırakır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/7/73/Dr._Jekyll_and_Mr._Hyde_%281912%29_by_Lucius_J._Henderson.webm/Dr._Jekyll_and_Mr._Hyde_%281912%29_by_Lucius_J._Henderson.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>660</video:duration>
+      <video:publication_date>2027-01-01T17:01:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/tehlike-ani-1913</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-tehlike-ani-1913.jpg</video:thumbnail_loc>
+      <video:title>Tehlike Anı (1913)</video:title>
+      <video:description>Issız bir evde bebeğiyle yalnız kalan bir kadın, içeri girmeye çalışan bir yabancıyı fark eder. Bölünmüş ekran kullanan öncü bir gerilim.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/6/61/Suspense_%28Lois_Weber_and_Phillips_Smalley%2C_1913%29.webm/Suspense_%28Lois_Weber_and_Phillips_Smalley%2C_1913%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>600</video:duration>
+      <video:publication_date>2027-01-01T17:02:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/pragli-ogrenci-1913</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-pragli-ogrenci-1913.jpg</video:thumbnail_loc>
+      <video:title>Praglı Öğrenci (1913)</video:title>
+      <video:description>Yoksul bir öğrenci, para karşılığında aynadaki yansımasını gizemli bir adama satar. Yansıması artık peşindedir.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/a/ae/The_Student_of_Prague_%281913%29.webm</video:content_loc>
+      <video:duration>2460</video:duration>
+      <video:publication_date>2027-01-01T17:03:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/vogelod-satosu-1921</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-vogelod-satosu-1921.jpg</video:thumbnail_loc>
+      <video:title>Vogelöd Şatosu (1921)</video:title>
+      <video:description>Bir av partisine davetsiz gelen kont, yıllar önce işlenmiş bir cinayetin gölgesini de getirir. Murnau&#x27;nun erken dönem gizemi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fa/The_Haunted_Castle_%281921%29_by_F._W._Murnau.webm/The_Haunted_Castle_%281921%29_by_F._W._Murnau.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>4800</video:duration>
+      <video:publication_date>2027-01-01T17:04:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/balmumu-heykeller-muzesi-1924</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-balmumu-heykeller-muzesi-1924.jpg</video:thumbnail_loc>
+      <video:title>Balmumu Heykeller Müzesi (1924)</video:title>
+      <video:description>Genç bir yazar, müzedeki Harun Reşid, Korkunç İvan ve Karındeşen Jack heykelleri için öyküler uydurur.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/9/96/Waxworks_%281924%29_by_Paul_Leni.webm/Waxworks_%281924%29_by_Paul_Leni.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>4980</video:duration>
+      <video:publication_date>2027-01-01T17:05:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/orlac-in-elleri-1924</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-orlac-in-elleri-1924.jpg</video:thumbnail_loc>
+      <video:title>Orlac&#x27;ın Elleri (1924)</video:title>
+      <video:description>Ellerini kazada kaybeden piyanist Orlac&#x27;a bir katilin elleri nakledilir. Conrad Veidt&#x27;ın unutulmaz oyunuyla.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f7/Orlacs_H%C3%A4nde_%281924%29.webm/Orlacs_H%C3%A4nde_%281924%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>5880</video:duration>
+      <video:publication_date>2027-01-01T17:06:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/imkansiz-yolculuk-1904</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-imk-nsiz-yolculuk-1904.jpg</video:thumbnail_loc>
+      <video:title>İmkânsız Yolculuk (1904)</video:title>
+      <video:description>Bir grup gezgin, akla gelen her taşıtı kullanarak Güneş&#x27;e doğru yola çıkar. Méliès&#x27;nin Aya Seyahat&#x27;i izleyen büyük serüveni.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4c/Le_Voyage_%C3%A0_travers_l%27impossible_%28Georges_M%C3%A9li%C3%A8s%2C_1904%29.webm/Le_Voyage_%C3%A0_travers_l%27impossible_%28Georges_M%C3%A9li%C3%A8s%2C_1904%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>1260</video:duration>
+      <video:publication_date>2027-01-01T17:07:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kutbun-fethi-1912</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kutbun-fethi-1912.jpg</video:thumbnail_loc>
+      <video:title>Kutbun Fethi (1912)</video:title>
+      <video:description>Bilim insanları uçan bir makineyle Kuzey Kutbu&#x27;na gider ve orada dev bir buz yaratığıyla karşılaşır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/6/60/The_Conquest_of_the_Pole_%281912%29_.webm/The_Conquest_of_the_Pole_%281912%29_.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>1800</video:duration>
+      <video:publication_date>2027-01-01T17:08:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/denizler-altinda-1907</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-denizler-altinda-1907.jpg</video:thumbnail_loc>
+      <video:title>Denizler Altında (1907)</video:title>
+      <video:description>Bir balıkçı, rüyasında kendini denizaltıyla fantastik bir su altı dünyasında bulur. Jules Verne&#x27;den esinli bir Méliès düşü.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/7/79/Deux_Cents_Mille_Lieues_sous_les_mers_ou_le_Cauchemar_du_p%C3%AAcheur_%281907%29_par_Georges_M%C3%A9li%C3%A8s.webm/Deux_Cents_Mille_Lieues_sous_les_mers_ou_le_Cauchemar_du_p%C3%AAcheur_%281907%29_par_Georges_M%C3%A9li%C3%A8s.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>600</video:duration>
+      <video:publication_date>2027-01-01T17:09:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/periler-kralligi-1903</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-periler-kralligi-1903.jpg</video:thumbnail_loc>
+      <video:title>Periler Krallığı (1903)</video:title>
+      <video:description>Kötü bir cadının kaçırdığı prensesi kurtarmak için prens, denizin dibine kadar uzanan bir yolculuğa çıkar.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c8/Le_Royaume_des_f%C3%A9es_%28Georges_M%C3%A9li%C3%A8s%2C_1903%29.webm/Le_Royaume_des_f%C3%A9es_%28Georges_M%C3%A9li%C3%A8s%2C_1903%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>1020</video:duration>
+      <video:publication_date>2027-01-01T17:10:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kulkedisi-1899</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kulkedisi-1899.jpg</video:thumbnail_loc>
+      <video:title>Külkedisi (1899)</video:title>
+      <video:description>Balkabağı arabaya dönüşür, saat gece yarısını vurur. Ünlü masalın Méliès elinden çıkan ilk uyarlaması.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Cinderella_%281899_film%29.webm/Cinderella_%281899_film%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>360</video:duration>
+      <video:publication_date>2027-01-01T17:11:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/lastik-kafali-adam-1901</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-lastik-kafali-adam-1901.jpg</video:thumbnail_loc>
+      <video:title>Lastik Kafalı Adam (1901)</video:title>
+      <video:description>Bir kimyager, kendi kafasının eşini körükle şişirir; ta ki çırağı işi abartana kadar.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/L%27Homme_%C3%A0_la_t%C3%AAte_en_caoutchouc_%281901%29_par_Georges_M%C3%A9li%C3%A8s.webm/L%27Homme_%C3%A0_la_t%C3%AAte_en_caoutchouc_%281901%29_par_Georges_M%C3%A9li%C3%A8s.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2027-01-01T17:12:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/dort-bas-belasi-kafa-1898</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-dort-bas-belasi-kafa-1898.jpg</video:thumbnail_loc>
+      <video:title>Dört Baş Belası Kafa (1898)</video:title>
+      <video:description>Bir sihirbaz kafasını defalarca çıkarıp masaya koyar; kafalar birlikte şarkı söylemeye başlayınca işler karışır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/3/33/Un_homme_de_t%C3%AAte_%281898%29.webm/Un_homme_de_t%C3%AAte_%281898%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T17:13:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/astronomun-ruyasi-1898</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-astronomun-ruyasi-1898.jpg</video:thumbnail_loc>
+      <video:title>Astronomun Rüyası (1898)</video:title>
+      <video:description>Uykuya dalan bir gökbilimcinin gözlemevine Ay&#x27;ın kendisi konuk olur.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4d/La_Lune_%C3%A0_un_m%C3%A8tre_%281898%29.webm/La_Lune_%C3%A0_un_m%C3%A8tre_%281898%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2027-01-01T17:14:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/gunes-ile-ay-in-bulusmasi-1907</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-gunes-ile-ay-in-bulusmasi-1907.jpg</video:thumbnail_loc>
+      <video:title>Güneş ile Ay&#x27;ın Buluşması (1907)</video:title>
+      <video:description>Bir gökbilim dersinde öğrenciler tutulmayı izler; gökyüzünde Güneş ile Ay birbirine kur yapar.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2e/L%27%C3%A9clipse_du_soleil_en_pleine_lune_%281907%29.webm/L%27%C3%A9clipse_du_soleil_en_pleine_lune_%281907%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>540</video:duration>
+      <video:publication_date>2027-01-01T17:15:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/binbir-gece-sarayi-1905</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-binbir-gece-sarayi-1905.jpg</video:thumbnail_loc>
+      <video:title>Binbir Gece Sarayı (1905)</video:title>
+      <video:description>Yoksul bir prens, sevdiği kadına kavuşmak için hazinelerle ve tehlikelerle dolu bir saraya ulaşmak zorundadır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Le_Palais_des_mille_et_une_nuits_%281905%29.webm/Le_Palais_des_mille_et_une_nuits_%281905%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>1260</video:duration>
+      <video:publication_date>2027-01-01T17:16:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/baron-munchausen-in-seruvenleri-1911</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-baron-munchausen-in-seruvenleri-1911.jpg</video:thumbnail_loc>
+      <video:title>Baron Munchausen&#x27;in Serüvenleri (1911)</video:title>
+      <video:description>Fazla yiyip içen Baron, gece boyunca birbirinden tuhaf rüyalar görür.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/Les_Hallucinations_du_baron_de_Munchausen_%281911%29.webm/Les_Hallucinations_du_baron_de_Munchausen_%281911%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>600</video:duration>
+      <video:publication_date>2027-01-01T17:17:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/elektrikli-otel-1908</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-elektrikli-otel-1908.jpg</video:thumbnail_loc>
+      <video:title>Elektrikli Otel (1908)</video:title>
+      <video:description>Bir çift, bavulların kendi kendine açıldığı, fırçaların kendi kendine çalıştığı bir otele yerleşir. Kare kare canlandırmanın öncülerinden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/El_Hotel_Electrico_%281905%29.ogv/El_Hotel_Electrico_%281905%29.ogv.240p.vp9.webm</video:content_loc>
+      <video:duration>600</video:duration>
+      <video:publication_date>2027-01-01T17:18:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/prenses-nikotin-1909</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-prenses-nikotin-1909.jpg</video:thumbnail_loc>
+      <video:title>Prenses Nikotin (1909)</video:title>
+      <video:description>Uyuklayan bir tiryakinin masasındaki minik periler ona türlü oyunlar oynar. Döneminin şaşırtıcı özel efektleriyle.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Princess_Nicotine.ogv/Princess_Nicotine.ogv.240p.vp9.webm</video:content_loc>
+      <video:duration>300</video:duration>
+      <video:publication_date>2027-01-01T17:19:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/pamuk-prenses-1916</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-pamuk-prenses-1916.jpg</video:thumbnail_loc>
+      <video:title>Pamuk Prenses (1916)</video:title>
+      <video:description>Kıskanç kraliçeden kaçan Pamuk Prenses, yedi cücelere sığınır. Genç Walt Disney&#x27;i derinden etkileyen uyarlama.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Snow_White_%281916%29.webm/Snow_White_%281916%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>3780</video:duration>
+      <video:publication_date>2027-01-01T17:20:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/dunyanin-sonu-1916</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-dunyanin-sonu-1916.jpg</video:thumbnail_loc>
+      <video:title>Dünyanın Sonu (1916)</video:title>
+      <video:description>Dünyaya yaklaşan bir kuyruklu yıldız, toplumdaki açgözlülüğü ve korkuyu ortaya çıkarır. Danimarka&#x27;dan erken bir felaket filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/0/0d/The_End_of_the_World_%281916%29_.webm</video:content_loc>
+      <video:duration>4620</video:duration>
+      <video:publication_date>2027-01-01T17:21:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/gokyuzu-gemisi-1918</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-gokyuzu-gemisi-1918.jpg</video:thumbnail_loc>
+      <video:title>Gökyüzü Gemisi (1918)</video:title>
+      <video:description>Bir grup insan Mars&#x27;a uçar ve orada barış içinde yaşayan bir uygarlık bulur. Savaş yıllarında çekilmiş barışçı bir bilimkurgu.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/Himmelskibet_%281918%29_by_Holger-Madsen.webm/Himmelskibet_%281918%29_by_Holger-Madsen.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>4800</video:duration>
+      <video:publication_date>2027-01-01T17:22:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/bebek-1919</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-bebek-1919.jpg</video:thumbnail_loc>
+      <video:title>Bebek (1919)</video:title>
+      <video:description>Evlenmekten korkan bir genç, gerçek gelin yerine mekanik bir bebekle evlenmeye karar verir. Ama bebek sandığı kadar cansız değildir.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/Die_Puppe_%281919%29.webm/Die_Puppe_%281919%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>3840</video:duration>
+      <video:publication_date>2027-01-01T17:23:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/atlantis-1921</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-atlantis-1921.jpg</video:thumbnail_loc>
+      <video:title>Atlantis (1921)</video:title>
+      <video:description>Sahra&#x27;da kaybolan iki subay, gizemli kraliçe Antinea&#x27;nın hüküm sürdüğü Atlantis&#x27;i bulur.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/5/55/L%27Atlantide_%281921%29_par_Jacques_Feyder.webm/L%27Atlantide_%281921%29_par_Jacques_Feyder.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>9780</video:duration>
+      <video:publication_date>2027-01-01T17:24:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/mekanik-adam-1921</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-mekanik-adam-1921.jpg</video:thumbnail_loc>
+      <video:title>Mekanik Adam (1921)</video:title>
+      <video:description>Bir suç çetesi, insanüstü güçteki dev robotu ele geçirir. Yalnızca bir bölümü günümüze ulaşan İtalyan bilimkurgusu.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/a/a9/L%27uomo_meccanico_%281921%29.webm</video:content_loc>
+      <video:duration>1560</video:duration>
+      <video:publication_date>2027-01-01T17:25:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/sherlock-holmes-saskin-1900</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-sherlock-holmes-saskin-1900.jpg</video:thumbnail_loc>
+      <video:title>Sherlock Holmes Şaşkın (1900)</video:title>
+      <video:description>Hırsız bir görünür bir kaybolur; Holmes çaresizdir. Ünlü dedektifin bilinen ilk filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/Sherlock_Holmes_Baffled.ogv/Sherlock_Holmes_Baffled.ogv.240p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T17:26:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/robin-hood-1912</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-robin-hood-1912.jpg</video:thumbnail_loc>
+      <video:title>Robin Hood (1912)</video:title>
+      <video:description>Sherwood Ormanı&#x27;nın okçusu ile Nottingham Şerifi karşı karşıya gelir.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/4/40/Robin_Hood_%281912%29_-_Full_Movie.webm</video:content_loc>
+      <video:duration>1860</video:duration>
+      <video:publication_date>2027-01-01T17:27:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kiz-ve-emaneti-1912</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kiz-ve-emaneti-1912.jpg</video:thumbnail_loc>
+      <video:title>Kız ve Emaneti (1912)</video:title>
+      <video:description>Genç bir telgrafçı, istasyondaki parayı hırsızlardan korumak için trenle kovalamacaya girişir.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/4/4a/The_Girl_and_Her_Trust_%281912%29.webm</video:content_loc>
+      <video:duration>900</video:duration>
+      <video:publication_date>2027-01-01T17:28:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/pazarlik-1914</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-pazarlik-1914.jpg</video:thumbnail_loc>
+      <video:title>Pazarlık (1914)</video:title>
+      <video:description>Yakalanan bir haydut, kumarda her şeyini yitiren şerifle sıra dışı bir anlaşma yapar. William S. Hart&#x27;ın ilk uzun westerni.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/The_Bargain_%281914%29.webm/The_Bargain_%281914%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>4800</video:duration>
+      <video:publication_date>2027-01-01T17:29:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/filibus-1915</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-filibus-1915.jpg</video:thumbnail_loc>
+      <video:title>Filibus (1915)</video:title>
+      <video:description>Gizemli bir hava korsanı, zeplini ve kılık değiştirme ustalığıyla dedektifi peşinden koşturur.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/Filibus_1915.webm/Filibus_1915.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>4200</video:duration>
+      <video:publication_date>2027-01-01T17:30:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/sherlock-holmes-1916</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-sherlock-holmes-1916.jpg</video:thumbnail_loc>
+      <video:title>Sherlock Holmes (1916)</video:title>
+      <video:description>Holmes, şantaj için kullanılabilecek mektupların peşinde Moriarty ile çarpışır. Rolü sahnede ünlü yapan William Gillette&#x27;ten.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9f/Sherlock_Holmes_%281916%29.webm/Sherlock_Holmes_%281916%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>6840</video:duration>
+      <video:publication_date>2027-01-01T17:31:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/denizler-altinda-yirmi-bin-fersah-1916</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-denizler-altinda-yirmi-bin-fersah-1916.jpg</video:thumbnail_loc>
+      <video:title>Denizler Altında Yirmi Bin Fersah (1916)</video:title>
+      <video:description>Kaptan Nemo ve denizaltısı Nautilus. Gerçek su altı çekimleriyle döneminde çığır açan Jules Verne uyarlaması.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e0/20%2C000_Leagues_Under_the_Sea_%281916%29.webm/20%2C000_Leagues_Under_the_Sea_%281916%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>5160</video:duration>
+      <video:publication_date>2027-01-01T17:32:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/maymunlar-arasinda-tarzan-1918</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-maymunlar-arasinda-tarzan-1918.jpg</video:thumbnail_loc>
+      <video:title>Maymunlar Arasında Tarzan (1918)</video:title>
+      <video:description>Afrika&#x27;da maymunların büyüttüğü çocuk, kim olduğunu keşfeder. Tarzan&#x27;ın sinemadaki ilk filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/4/4c/Tarzan_of_the_Apes_%281918%29.webm</video:content_loc>
+      <video:duration>3600</video:duration>
+      <video:publication_date>2027-01-01T17:33:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/batiya-giden-kervan-1923</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-batiya-giden-kervan-1923.jpg</video:thumbnail_loc>
+      <video:title>Batıya Giden Kervan (1923)</video:title>
+      <video:description>Yüzlerce araba Oregon&#x27;a doğru yola çıkar; yolda nehirler, açlık ve rekabet vardır. Destansı western türünün öncüsü.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/7/75/The_Covered_Wagon_%281923%29_by_James_Cruze.webm/The_Covered_Wagon_%281923%29_by_James_Cruze.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>5940</video:duration>
+      <video:publication_date>2027-01-01T17:34:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/dreyfus-olayi-1899</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-dreyfus-olayi-1899.jpg</video:thumbnail_loc>
+      <video:title>Dreyfus Olayı (1899)</video:title>
+      <video:description>Haksız yere casuslukla suçlanan Yüzbaşı Dreyfus&#x27;un davası. Méliès&#x27;nin güncel siyasete cesur bakışı.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Dreyfus_Affair_%281899_film%29.webm</video:content_loc>
+      <video:duration>660</video:duration>
+      <video:publication_date>2027-01-01T17:35:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/jeanne-d-arc-1900</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-jeanne-d-arc-1900.jpg</video:thumbnail_loc>
+      <video:title>Jeanne d&#x27;Arc (1900)</video:title>
+      <video:description>Köylü kızı Jeanne&#x27;ın çağrıdan yargılanmaya uzanan öyküsü, renklendirilmiş sahnelerle.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/Jeanne_d%27Arc_%281900%29.webm/Jeanne_d%27Arc_%281900%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>600</video:duration>
+      <video:publication_date>2027-01-01T17:36:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/guise-duku-nun-oldurulmesi-1908</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-guise-duku-nun-oldurulmesi-1908.jpg</video:thumbnail_loc>
+      <video:title>Guise Dükü&#x27;nün Öldürülmesi (1908)</video:title>
+      <video:description>Kral III. Henri, rakibi Guise Dükü&#x27;nü şatosunda tuzağa düşürür. Müziğini besteci Saint-Saëns&#x27;ın yazdığı öncü film.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/e/ef/L%27Assassinat_du_duc_de_Guise_%281908%29.webm</video:content_loc>
+      <video:duration>840</video:duration>
+      <video:publication_date>2027-01-01T17:37:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/sivastopol-savunmasi-1911</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-sivastopol-savunmasi-1911.jpg</video:thumbnail_loc>
+      <video:title>Sivastopol Savunması (1911)</video:title>
+      <video:description>Kırım Savaşı&#x27;ndaki Sivastopol kuşatmasının canlandırması. Rusya&#x27;nın ilk uzun metrajlı filmlerinden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4a/1911_%D0%9E%D0%B1%D0%BE%D1%80%D0%BE%D0%BD%D0%B0_%D0%A1%D0%B5%D0%B2%D0%B0%D1%81%D1%82%D0%BE%D0%BF%D0%BE%D0%BB%D1%8F.ogv/1911_%D0%9E%D0%B1%D0%BE%D1%80%D0%BE%D0%BD%D0%B0_%D0%A1%D0%B5%D0%B2%D0%B0%D1%81%D1%82%D0%BE%D0%BF%D0%BE%D0%BB%D1%8F.ogv.480p.vp9.webm</video:content_loc>
+      <video:duration>3540</video:duration>
+      <video:publication_date>2027-01-01T17:38:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/1812-1912</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-1812-1912.jpg</video:thumbnail_loc>
+      <video:title>1812 (1912)</video:title>
+      <video:description>Napolyon&#x27;un Moskova seferi ve ordusunun karlar içindeki geri çekilişi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4b/1812_%D0%B3%D0%BE%D0%B4._%281912%29.webm/1812_%D0%B3%D0%BE%D0%B4._%281912%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>1620</video:duration>
+      <video:publication_date>2027-01-01T17:39:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/quo-vadis-1913</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-quo-vadis-1913.jpg</video:thumbnail_loc>
+      <video:title>Quo Vadis (1913)</video:title>
+      <video:description>Neron döneminde Roma&#x27;da bir asker ile Hristiyan bir genç kadının aşkı. Görkemli sahneleriyle İtalyan destanlarının öncüsü.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/8/82/Quo_vadis_%281913%29.webm/Quo_vadis_%281913%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>6120</video:duration>
+      <video:publication_date>2027-01-01T17:40:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/pompei-nin-son-gunleri-1913</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-pompei-nin-son-gunleri-1913.jpg</video:thumbnail_loc>
+      <video:title>Pompei&#x27;nin Son Günleri (1913)</video:title>
+      <video:description>Vezüv patlamadan önce Pompei&#x27;de aşk, kıskançlık ve büyü iç içe geçer.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/0/04/Last_Days_of_Pompei_%281913%29.webm</video:content_loc>
+      <video:duration>5280</video:duration>
+      <video:publication_date>2027-01-01T17:41:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/dunyanin-kalpleri-1918</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-dunyanin-kalpleri-1918.jpg</video:thumbnail_loc>
+      <video:title>Dünyanın Kalpleri (1918)</video:title>
+      <video:description>Savaş, bir Fransız köyünde evlenmek üzere olan iki genci ayırır. Griffith&#x27;in savaş yıllarında çektiği propaganda filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/c/c5/Hearts_of_the_World_%281918%29.webm</video:content_loc>
+      <video:duration>6840</video:duration>
+      <video:publication_date>2027-01-01T17:42:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/madame-dubarry-1919</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-madame-dubarry-1919.jpg</video:thumbnail_loc>
+      <video:title>Madame DuBarry (1919)</video:title>
+      <video:description>Şapkacı çırağı Jeanne, kralın gözdesi olur ve Devrim&#x27;le birlikte her şeyini yitirir. Pola Negri başrolde.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/Madame_DuBarry_%281919%29.webm/Madame_DuBarry_%281919%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>6780</video:duration>
+      <video:publication_date>2027-01-01T17:43:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/anna-boleyn-1920</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-anna-boleyn-1920.jpg</video:thumbnail_loc>
+      <video:title>Anna Boleyn (1920)</video:title>
+      <video:description>VIII. Henry&#x27;nin ikinci eşi Anne Boleyn&#x27;in saraydan idam sehpasına uzanan yazgısı.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cf/Anna_Boleyn_%281920%29_by_Ernst_Lubitsch.webm/Anna_Boleyn_%281920%29_by_Ernst_Lubitsch.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>7320</video:duration>
+      <video:publication_date>2027-01-01T17:44:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/mahserin-dort-atlisi-1921</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-mahserin-dort-atlisi-1921.jpg</video:thumbnail_loc>
+      <video:title>Mahşerin Dört Atlısı (1921)</video:title>
+      <video:description>Arjantinli bir ailenin iki kolu, Birinci Dünya Savaşı&#x27;nda karşı cephelere düşer. Rudolph Valentino&#x27;yu yıldız yapan film.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/d/da/The_Four_Horsemen_of_the_Apocalypse_%281921%29.webm/The_Four_Horsemen_of_the_Apocalypse_%281921%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>7920</video:duration>
+      <video:publication_date>2027-01-01T17:45:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/firtinanin-oksuzleri-1921</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-firtinanin-oksuzleri-1921.jpg</video:thumbnail_loc>
+      <video:title>Fırtınanın Öksüzleri (1921)</video:title>
+      <video:description>Fransız Devrimi&#x27;nin kargaşasında biri görme engelli iki kız kardeş birbirini arar. Lillian ve Dorothy Gish birlikte.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d3/Orphans_of_the_Storm_%281921%29.webm/Orphans_of_the_Storm_%281921%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>9000</video:duration>
+      <video:publication_date>2027-01-01T17:46:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/firavunun-aski-1922</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-firavunun-aski-1922.jpg</video:thumbnail_loc>
+      <video:title>Firavunun Aşkı (1922)</video:title>
+      <video:description>Firavun, tutulduğu köle kız uğruna savaşı ve tahtını göze alır. Lubitsch&#x27;in Almanya&#x27;daki son dönem dev yapımlarından.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fa/The_Loves_of_Pharaoh_%281922%29_by_Ernst_Lubitsch.webm/The_Loves_of_Pharaoh_%281922%29_by_Ernst_Lubitsch.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>6000</video:duration>
+      <video:publication_date>2027-01-01T17:47:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/st-petersburg-un-sonu-1927</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-st-petersburg-un-sonu-1927.jpg</video:thumbnail_loc>
+      <video:title>St. Petersburg&#x27;un Sonu (1927)</video:title>
+      <video:description>Köyden başkente gelen genç bir adam, savaşın ve devrimin ortasında kalır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/%D0%9A%D0%BE%D0%BD%D0%B5%D1%86_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0_%281927%29.webm/%D0%9A%D0%BE%D0%BD%D0%B5%D1%86_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0_%281927%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>4380</video:duration>
+      <video:publication_date>2027-01-01T17:48:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/asya-uzerinde-firtina-1928</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-asya-uzerinde-firtina-1928.jpg</video:thumbnail_loc>
+      <video:title>Asya Üzerinde Fırtına (1928)</video:title>
+      <video:description>Moğol bir avcı, Cengiz Han&#x27;ın soyundan geldiği sanılınca işgalciler tarafından kukla hükümdar yapılır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/Storm_Over_Asia_%281928%29_by_Vsevolod_Pudovkin.webm/Storm_Over_Asia_%281928%29_by_Vsevolod_Pudovkin.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>7860</video:duration>
+      <video:publication_date>2027-01-01T17:49:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/zvenigora-1927</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-zvenigora-1927.jpg</video:thumbnail_loc>
+      <video:title>Zvenigora (1927)</video:title>
+      <video:description>Gizli bir hazinenin efsanesi, Ukrayna tarihinin yüzyılları içinden anlatılır. Dovjenko&#x27;dan şiirsel bir film.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cc/Zvenigora_%281928%29_by_Alexander_Dovzhenko.webm/Zvenigora_%281928%29_by_Alexander_Dovzhenko.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>5520</video:duration>
+      <video:publication_date>2027-01-01T17:50:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/abraham-lincoln-1930</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-abraham-lincoln-1930.jpg</video:thumbnail_loc>
+      <video:title>Abraham Lincoln (1930)</video:title>
+      <video:description>Lincoln&#x27;ün kulübede doğuşundan suikaste uzanan hayatı. Griffith&#x27;in ilk sesli filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/Abraham_Lincoln_%28D._W._Griffith%2C_1930%29.webm/Abraham_Lincoln_%28D._W._Griffith%2C_1930%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>5580</video:duration>
+      <video:publication_date>2027-01-01T17:51:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/scrooge-1901</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-scrooge-1901.jpg</video:thumbnail_loc>
+      <video:title>Scrooge (1901)</video:title>
+      <video:description>Cimri Scrooge&#x27;un Noel gecesi. Charles Dickens öyküsünün bilinen en eski film uyarlaması.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/3/34/Scrooge_or_Marley%27s_Ghost_%281901%29_-_yt.webm/Scrooge_or_Marley%27s_Ghost_%281901%29_-_yt.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>300</video:duration>
+      <video:publication_date>2027-01-01T17:52:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kibritci-kiz-1902</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kibritci-kiz-1902.jpg</video:thumbnail_loc>
+      <video:title>Kibritçi Kız (1902)</video:title>
+      <video:description>Soğuk bir gecede kibrit satan küçük kız, yaktığı her kibritte bir hayal görür. Andersen masalından.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/The_Little_Match_Seller_1902.ogv/The_Little_Match_Seller_1902.ogv.240p.vp9.webm</video:content_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2027-01-01T17:53:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/robinson-crusoe-1902</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-robinson-crusoe-1902.jpg</video:thumbnail_loc>
+      <video:title>Robinson Crusoe (1902)</video:title>
+      <video:description>Issız adaya düşen Robinson&#x27;un hayatta kalma mücadelesi, Méliès&#x27;nin renkli sahneleriyle.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fb/Les_Aventures_de_Robinson_Cruso%C3%A9_%281902%29.webm/Les_Aventures_de_Robinson_Cruso%C3%A9_%281902%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>720</video:duration>
+      <video:publication_date>2027-01-01T17:54:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/noel-den-onceki-gece-1905</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-noel-den-onceki-gece-1905.jpg</video:thumbnail_loc>
+      <video:title>Noel&#x27;den Önceki Gece (1905)</video:title>
+      <video:description>Noel Baba&#x27;nın atölyesi, geyikleri ve çatılar üzerindeki yolculuğu. Ünlü Noel şiirinden uyarlama.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5b/The_Night_Before_Christmas_%281905%29.webm/The_Night_Before_Christmas_%281905%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>540</video:duration>
+      <video:publication_date>2027-01-01T17:55:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/bir-noel-sarkisi-1910</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-bir-noel-sarkisi-1910.jpg</video:thumbnail_loc>
+      <video:title>Bir Noel Şarkısı (1910)</video:title>
+      <video:description>Üç ruh, bir gecede Scrooge&#x27;a hayatını sorgulatır. Dickens klasiğinin erken bir uyarlaması.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/3/35/A_Christmas_Carol_%281910%29.webm/A_Christmas_Carol_%281910%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>780</video:duration>
+      <video:publication_date>2027-01-01T17:56:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/maca-kizi-1910</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-maca-kizi-1910.jpg</video:thumbnail_loc>
+      <video:title>Maça Kızı (1910)</video:title>
+      <video:description>Kumarda yenilmezliğin sırrını arayan bir subayın çöküşü. Puşkin ve Çaykovski&#x27;den esinli kısa uyarlama.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c1/%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0._%281910%29.webm/%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0._%281910%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>900</video:duration>
+      <video:publication_date>2027-01-01T17:57:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kral-lear-1910</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kral-lear-1910.jpg</video:thumbnail_loc>
+      <video:title>Kral Lear (1910)</video:title>
+      <video:description>Krallığını kızları arasında paylaştıran yaşlı hükümdarın trajedisi. Renklendirilmiş bir Shakespeare uyarlaması.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b3/Re_Lear_%281910%29_.webm/Re_Lear_%281910%29_.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>840</video:duration>
+      <video:publication_date>2027-01-01T17:58:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/oz-buyucusu-1910</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-oz-buyucusu-1910.jpg</video:thumbnail_loc>
+      <video:title>Oz Büyücüsü (1910)</video:title>
+      <video:description>Dorothy ve dostları, kasırganın götürdüğü Oz ülkesinde. L. Frank Baum&#x27;un dünyasından günümüze kalan en eski film.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f4/The_Wonderful_Wizard_of_Oz_%281910%29.ogv/The_Wonderful_Wizard_of_Oz_%281910%29.ogv.240p.vp9.webm</video:content_loc>
+      <video:duration>780</video:duration>
+      <video:publication_date>2027-01-01T17:59:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kolomna-daki-kucuk-ev-1913</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kolomna-daki-kucuk-ev-1913.jpg</video:thumbnail_loc>
+      <video:title>Kolomna&#x27;daki Küçük Ev (1913)</video:title>
+      <video:description>Bir asker, sevgilisine yakın olmak için kadın aşçı kılığına girer. Puşkin&#x27;in şiirinden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/9/94/%D0%94%D0%BE%D0%BC%D0%B8%D0%BA_%D0%B2_%D0%9A%D0%BE%D0%BB%D0%BE%D0%BC%D0%BD%D0%B5._%281913%29.webm/%D0%94%D0%BE%D0%BC%D0%B8%D0%BA_%D0%B2_%D0%9A%D0%BE%D0%BB%D0%BE%D0%BC%D0%BD%D0%B5._%281913%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>1800</video:duration>
+      <video:publication_date>2027-01-01T18:00:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/olumden-sonra-1915</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-olumden-sonra-1915.jpg</video:thumbnail_loc>
+      <video:title>Ölümden Sonra (1915)</video:title>
+      <video:description>İçine kapanık bir genç, kısa süre tanıdığı ve ölen oyuncuyu aklından çıkaramaz. Turgenyev&#x27;in öyküsünden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/5/5d/After_Death_%281915%29.webm</video:content_loc>
+      <video:duration>2760</video:duration>
+      <video:publication_date>2027-01-01T18:01:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/maca-kizi-1916</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-maca-kizi-1916.jpg</video:thumbnail_loc>
+      <video:title>Maça Kızı (1916)</video:title>
+      <video:description>Subay Hermann, yaşlı kontesten üç kartın sırrını öğrenmek ister. İvan Mozjuhin&#x27;in unutulmaz Puşkin yorumu.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0c/%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0._%281916%29.webm/%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0._%281916%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>3780</video:duration>
+      <video:publication_date>2027-01-01T18:02:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/tom-sawyer-1917</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-tom-sawyer-1917.jpg</video:thumbnail_loc>
+      <video:title>Tom Sawyer (1917)</video:title>
+      <video:description>Mississippi kıyısında çit boyama, kaçış ve yaramazlık. Mark Twain&#x27;in kahramanı Jack Pickford&#x27;un yorumuyla.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/0/0b/Tom_Sawyer_%281917%29.webm</video:content_loc>
+      <video:duration>3540</video:duration>
+      <video:publication_date>2027-01-01T18:03:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/monte-kristo-kontu-1918</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-monte-kristo-kontu-1918.jpg</video:thumbnail_loc>
+      <video:title>Monte Kristo Kontu (1918)</video:title>
+      <video:description>Haksız yere zindana atılan Edmond Dantès, kaçar ve intikamını planlar. Alexandre Dumas&#x27;dan geniş bir uyarlama.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/d/df/Le_Comte_de_Monte-Cristo_%281918%29.webm/Le_Comte_de_Monte-Cristo_%281918%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>10380</video:duration>
+      <video:publication_date>2027-01-01T18:04:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/baba-sergius-1918</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-baba-sergius-1918.jpg</video:thumbnail_loc>
+      <video:title>Baba Sergius (1918)</video:title>
+      <video:description>Parlak bir subay, hayal kırıklığının ardından keşiş olur ama tutkularından kaçamaz. Tolstoy uyarlaması.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/8/87/Father_Sergius_%281917%29.webm</video:content_loc>
+      <video:duration>4680</video:duration>
+      <video:publication_date>2027-01-01T18:05:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/crainquebille-1922</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-crainquebille-1922.jpg</video:thumbnail_loc>
+      <video:title>Crainquebille (1922)</video:title>
+      <video:description>Yaşlı bir seyyar satıcı, polise hakaretten haksız yere hapse girer ve hayatı altüst olur. Anatole France&#x27;tan.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c3/Crainquebille_%281922%29.webm/Crainquebille_%281922%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>4500</video:duration>
+      <video:publication_date>2027-01-01T18:06:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/tartuffe-1925</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-tartuffe-1925.jpg</video:thumbnail_loc>
+      <video:title>Tartuffe (1925)</video:title>
+      <video:description>Sahte dindar Tartuffe, saf ev sahibini parmağında oynatır. Murnau, Molière&#x27;i film içinde filmle anlatır.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/Tartuffe_%281926%29_by_F._W._Murnau.webm/Tartuffe_%281926%29_by_F._W._Murnau.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>3900</video:duration>
+      <video:publication_date>2027-01-01T18:07:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/restorandaki-adam-1927</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-restorandaki-adam-1927.jpg</video:thumbnail_loc>
+      <video:title>Restorandaki Adam (1927)</video:title>
+      <video:description>Lüks bir restoranda çalışan garson, kızını ve onurunu korumaya çalışır. İvan Şmelyov&#x27;un öyküsünden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/6/62/Man_from_the_Restaurant_%281927%29.webm</video:content_loc>
+      <video:duration>4140</video:duration>
+      <video:publication_date>2027-01-01T18:08:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/zavalli-pierrot-1892</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-zavalli-pierrot-1892.jpg</video:thumbnail_loc>
+      <video:title>Zavallı Pierrot (1892)</video:title>
+      <video:description>Pierrot, sevdiği Colombine&#x27;i görmek için geceleyin bahçeye girer ama karşısına Arlequin çıkar. Elle boyanmış, sinemadan da eski bir canlandırma.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/1/18/Pauvre_Pierrot_%28Emile_Reynaud%2C_1892%29.webm</video:content_loc>
+      <video:duration>300</video:duration>
+      <video:publication_date>2027-01-01T18:09:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/bir-kabinin-cevresinde-1894</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-bir-kabinin-cevresinde-1894.jpg</video:thumbnail_loc>
+      <video:title>Bir Kabinin Çevresinde (1894)</video:title>
+      <video:description>Plajdaki soyunma kabininin çevresinde gelişen küçük bir komedi. Émile Reynaud&#x27;nun elle çizdiği ışıklı gösterilerden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/1894_-_Autour_D%27une_Cabine.webm/1894_-_Autour_D%27une_Cabine.webm.240p.vp9.webm</video:content_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2027-01-01T18:10:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/buyulu-cizim-1900</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-buyulu-cizim-1900.jpg</video:thumbnail_loc>
+      <video:title>Büyülü Çizim (1900)</video:title>
+      <video:description>Bir çizer, kâğıda çizdiği nesneleri gerçeğe dönüştürür ve çizdiği yüz ona tepki verir.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c6/The_Enchanted_Drawing.ogv/The_Enchanted_Drawing.ogv.240p.vp9.webm</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2027-01-01T18:11:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/komik-yuzlerin-gulunc-halleri-1906</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-komik-yuzlerin-gulunc-halleri-1906.jpg</video:thumbnail_loc>
+      <video:title>Komik Yüzlerin Gülünç Halleri (1906)</video:title>
+      <video:description>Kara tahtaya çizilen yüzler canlanır, göz kırpar ve şekil değiştirir. Çizgi film tarihinin ilk örneklerinden.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2c/Humorous_Phases_of_Funny_Faces_HD.webm/Humorous_Phases_of_Funny_Faces_HD.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2027-01-01T18:12:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/fantasmagorie-1908</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-fantasmagorie-1908.jpg</video:thumbnail_loc>
+      <video:title>Fantasmagorie (1908)</video:title>
+      <video:description>Çöp adam benzeri bir figür, sürekli biçim değiştiren bir dünyada maceradan maceraya atlar. Émile Cohl&#x27;ün öncü çizgi filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f2/Fantasmagorie_%281908%29.webm/Fantasmagorie_%281908%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2027-01-01T18:13:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/little-nemo-1911</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-little-nemo-1911.jpg</video:thumbnail_loc>
+      <video:title>Little Nemo (1911)</video:title>
+      <video:description>Çizer Winsor McCay, arkadaşlarıyla girdiği iddiayı kazanmak için binlerce çizim yapar ve kahramanlarına can verir.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/Winsor_McCay%2C_the_Famous_Cartoonist_of_the_N.Y._Herald_and_His_Moving_Comics_-_Little_Nemo_%281911%29.webm/Winsor_McCay%2C_the_Famous_Cartoonist_of_the_N.Y._Herald_and_His_Moving_Comics_-_Little_Nemo_%281911%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>720</video:duration>
+      <video:publication_date>2027-01-01T18:14:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/lusitania-nin-batisi-1918</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-lusitania-nin-batisi-1918.jpg</video:thumbnail_loc>
+      <video:title>Lusitania&#x27;nın Batışı (1918)</video:title>
+      <video:description>Yolcu gemisi Lusitania&#x27;nın 1915&#x27;te torpillenmesi, çizgilerle anlatılan dramatik bir belgesele dönüşür.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/d/df/The_Sinking_of_the_Lusitania_%281918%29.webm/The_Sinking_of_the_Lusitania_%281918%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>660</video:duration>
+      <video:publication_date>2027-01-01T18:15:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/somme-muharebesi-1916</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-somme-muharebesi-1916.jpg</video:thumbnail_loc>
+      <video:title>Somme Muharebesi (1916)</video:title>
+      <video:description>Birinci Dünya Savaşı&#x27;nın en kanlı muharebelerinden birinde cepheden görüntüler. Milyonlarca kişinin izlediği savaş belgeseli.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/3/31/The_Battle_of_the_Somme_%281916%29.webm</video:content_loc>
+      <video:duration>4380</video:duration>
+      <video:publication_date>2027-01-01T18:16:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/dunyanin-altida-biri-1926</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-dunyanin-altida-biri-1926.jpg</video:thumbnail_loc>
+      <video:title>Dünyanın Altıda Biri (1926)</video:title>
+      <video:description>Sovyet coğrafyasının halkları ve emekleri, Vertov&#x27;un ritmik kurgusuyla bir şiire dönüşür.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/A_Sixth_Part_of_the_World_%281926%29.webm/A_Sixth_Part_of_the_World_%281926%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>4440</video:duration>
+      <video:publication_date>2027-01-01T18:17:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/kamerali-adam-1929</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-kamerali-adam-1929.jpg</video:thumbnail_loc>
+      <video:title>Kameralı Adam (1929)</video:title>
+      <video:description>Bir kameraman kentin bir gününü kaydeder. Oyuncusuz, senaryosuz ve sinemanın bütün olanaklarını deneyen bir başyapıt.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e6/Man_with_a_Movie_Camera_%281929%29_by_Dziga_Vertov.webm/Man_with_a_Movie_Camera_%281929%29_by_Dziga_Vertov.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>4020</video:duration>
+      <video:publication_date>2027-01-01T18:18:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/cosku-donbas-senfonisi-1930</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-cosku-donbas-senfonisi-1930.jpg</video:thumbnail_loc>
+      <video:title>Coşku: Donbas Senfonisi (1930)</video:title>
+      <video:description>Kömür ocakları ve fabrikalar, gerçek seslerle kurulmuş bir senfoniye dönüşür. Vertov&#x27;un ilk sesli filmi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0d/Enthusiasm_%281931%29_by_Dziga_Vertov.webm/Enthusiasm_%281931%29_by_Dziga_Vertov.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>3960</video:duration>
+      <video:publication_date>2027-01-01T18:19:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/jean-taris-yuzme-sampiyonu-1931</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-jean-taris-yuzme-sampiyonu-1931.jpg</video:thumbnail_loc>
+      <video:title>Jean Taris, Yüzme Şampiyonu (1931)</video:title>
+      <video:description>Şampiyon yüzücü Jean Taris&#x27;in tekniği, Jean Vigo&#x27;nun oyunbaz su altı görüntüleriyle.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2b/Taris%2C_roi_de_l%27eau_%281931%29_par_Jean_Vigo.webm/Taris%2C_roi_de_l%27eau_%281931%29_par_Jean_Vigo.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>540</video:duration>
+      <video:publication_date>2027-01-01T18:20:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/ana-1926</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-ana-1926.jpg</video:thumbnail_loc>
+      <video:title>Ana (1926)</video:title>
+      <video:description>Oğlu uğruna hata yapan bir anne, grevin ve baskının içinde bilinçlenir. Gorki&#x27;nin romanından bir Sovyet klasiği.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/9/99/Mother_%281926%29.webm/Mother_%281926%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>5220</video:duration>
+      <video:publication_date>2027-01-01T18:21:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/gulen-adam-1928</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-gulen-adam-1928.jpg</video:thumbnail_loc>
+      <video:title>Gülen Adam (1928)</video:title>
+      <video:description>Yüzüne çocukken silinmez bir gülümseme kazınan Gwynplaine&#x27;in öyküsü. Victor Hugo uyarlaması, Joker karakterine de ilham verdi.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/The_Man_Who_Laughs_%281928%29.webm/The_Man_Who_Laughs_%281928%29.webm.480p.vp9.webm</video:content_loc>
+      <video:duration>6600</video:duration>
+      <video:publication_date>2027-01-01T18:22:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/safak-1927</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-safak-1927.jpg</video:thumbnail_loc>
+      <video:title>Şafak (1927)</video:title>
+      <video:description>Şehirli bir kadının etkisine giren çiftçi, karısını öldürmeyi düşünür. Murnau&#x27;nun Oscar ödüllü başyapıtı.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/1/11/Sunrise_-_A_Song_of_Two_Humans_%281927%29.webm/Sunrise_-_A_Song_of_Two_Humans_%281927%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>5640</video:duration>
+      <video:publication_date>2027-01-01T18:23:03+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thelastframe.bid/film/faust-1926</loc>
+    <video:video>
+      <video:thumbnail_loc>https://thelastframe.bid/media/afis/kamu-faust-1926.jpg</video:thumbnail_loc>
+      <video:title>Faust (1926)</video:title>
+      <video:description>Yaşlı bilgin Faust, gençlik ve güç karşılığında ruhunu Mephisto&#x27;ya satar. Murnau&#x27;nun Almanya&#x27;da çektiği son film.</video:description>
+      <video:content_loc>https://upload.wikimedia.org/wikipedia/commons/transcoded/3/33/Faust_%281926%29.webm/Faust_%281926%29.webm.1080p.vp9.webm</video:content_loc>
+      <video:duration>6360</video:duration>
+      <video:publication_date>2027-01-01T18:24:03+00:00</video:publication_date>
     </video:video>
   </url>
 </urlset>
