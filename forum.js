@@ -14,7 +14,8 @@ const DEFAULT_SECTIONS = [
   { name: "Film Önerileri", icon: "★", description: "İzlediğin ve önerdiğin filmler." },
   { name: "Yönetmenler", icon: "◎", description: "Yönetmenler, üslupları ve filmografileri." },
   { name: "Bağımsız Sinema", icon: "◆", description: "Bağımsız yapımlar, festivaller, kısa filmler." },
-  { name: "Türk Sineması", icon: "☾", description: "Yeşilçam'dan bugüne Türk sineması." }
+  { name: "Türk Sineması", icon: "☾", description: "Yeşilçam'dan bugüne Türk sineması." },
+  { name: "Sinema Yazıları", icon: "✎", description: "Ünlü yazarların sinema üzerine, telif süresi dolmuş yazıları." }
 ];
 
 const $ = s => document.querySelector(s);

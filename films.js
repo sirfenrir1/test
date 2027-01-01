@@ -58,6 +58,12 @@ const filmCategories = f => (Array.isArray(f.categories) && f.categories.length 
 
 let films = baseFilms.map(f => ({ ...f, categories: filmCategories(f) }));
 
+// Afişin üstündeki büyük harfli ad: Türkçe adlarda "i" → "İ", özgün adlarda "I" (GARINA GİRİŞİ, METROPOLIS)
+function upperTitle(title, original) {
+  const turkish = /[çğıöşüÇĞİÖŞÜ]/.test(title) || (original && original.toLowerCase() !== title.toLowerCase());
+  return turkish ? title.toLocaleUpperCase("tr") : title.toUpperCase();
+}
+
 function filmFromRow(r) {
   const cats = filmCategories(r);
   return {
@@ -71,7 +77,7 @@ function filmFromRow(r) {
     country: r.country || "—",
     language: r.language || "—",
     description: r.description || "",
-    posterTitle: escapeHtml((r.title || "").toUpperCase()),
+    posterTitle: escapeHtml(upperTitle(r.title || "", r.original_title)),
     colors: FILM_COLORS[cats[0]] || FILM_COLORS["Sanat Sineması"],
     poster: r.poster || "",
     hls: "",
@@ -87,6 +93,7 @@ function filmFromRow(r) {
 function slugifyTitle(s) {
   const map = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
   return String(s).toLocaleLowerCase("tr").replace(/[çğıöşü]/g, c => map[c])
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")   // â, é gibi harflerin işareti kalkar
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "film";
 }
 function assignPageSlugs(rows) {

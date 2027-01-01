@@ -164,6 +164,7 @@
   position: relative;
   z-index: 2;
 }
+.poster-title { min-width: 0; margin-right: -14px; overflow-wrap: break-word; }   /* uzun sözcükler afişin kenarında kesilmesin */
 /* Öne çıkan film alanı */
 .featured-film {
   min-height: 430px;

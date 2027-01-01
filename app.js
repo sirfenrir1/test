@@ -227,7 +227,8 @@ filterBox.addEventListener("click", (e) => {
 
 // Veritabanındaki kategorilerden filtre düğmelerini oluştur (sıra ve adlar film ekleme aracından yönetilir)
 function renderFilterButtons() {
-  const buttons = [["all", "TÜMÜ"], ...categoryList.map(c => [c.name, c.name.toLocaleUpperCase("tr")])];
+  const used = new Set(films.flatMap(filmCategories));   // içinde film olmayan kategori düğme olarak görünmesin
+  const buttons = [["all", "TÜMÜ"], ...categoryList.filter(c => used.has(c.name)).map(c => [c.name, c.name.toLocaleUpperCase("tr")])];
   if (!buttons.some(([value]) => value === activeFilter)) activeFilter = "all";
   filterBox.replaceChildren(...buttons.map(([value, text]) => {
     const b = document.createElement("button");

@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -37,7 +38,7 @@ CONFIG_FILE = os.path.join(ROOT, "araclar", "seo-ayar.json")
 MARKER = "<!-- seo-olustur.py tarafından otomatik üretildi; elle düzenleme (bir sonraki çalıştırmada silinir) -->"
 
 # Site haritasındaki herkese açık sayfalar (uzantısız adresler; Cloudflare .html'i bunlara yönlendirir)
-STATIC_PAGES = ["/", "/arsiv", "/forum", "/bagimsiz", "/fon"]
+STATIC_PAGES = ["/", "/arsiv", "/forum", "/bagimsiz", "/fon", "/gizlilik"]
 
 LANG_NAMES = {"xx": "Diyalogsuz"}  # film ekleme aracı "xx" kodunu "Diyalogsuz" olarak gösterir
 
@@ -63,7 +64,11 @@ def fetch(table_query):
 
 def fetch_category_order():
     try:
-        return [c["name"] for c in fetch("categories?select=name,sort&order=sort.asc,name.asc")]
+        rows = fetch("categories?select=name,color,sort&order=sort.asc,name.asc")
+        for c in rows:
+            if re.match(r"^#[0-9a-fA-F]{6}$", str(c.get("color") or "")):
+                CAT_COLORS[c["name"]] = (c["color"], dark_shade(c["color"]))
+        return [c["name"] for c in rows]
     except Exception:
         return []          # tablo yoksa kategoriler filmlerden, alfabetik sırayla alınır
 
@@ -92,9 +97,10 @@ def read_json(path, default):
 
 # ---------------------------------------------------------------- yardımcılar
 def slugify(s):
-    """Film ekleme aracındaki slugify ile birebir aynı (Türkçe harfler sadeleşir)."""
+    """Türkçe harfler sadeleşir; films.js'teki slugifyTitle() ile birebir aynı."""
     s = str(s).replace("I", "ı").replace("İ", "i").lower()
     s = s.translate(str.maketrans("çğıöşü", "cgiosu"))
+    s = "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c))   # â, é gibi harflerin işareti kalkar
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:40]
     return s or "film"
 
@@ -319,6 +325,7 @@ def footer():
         <a href="forum">Forum</a>
         <a href="bagimsiz">Bağımsız Sinema</a>
         <a href="fon">Film Fonu</a>
+        <a href="gizlilik">Gizlilik Politikası</a>
       </nav>
     </section>
     <div class="footer-brand">THE LAST FRAME</div>
@@ -501,6 +508,10 @@ def film_page(f, slug, others, cat_slugs, config, state):
                       ("embed", "player-sources", "player", "film-oynatici")) if playable else ""
     credit = ('\n    <p class="film-page-credit">Film bilgileri ve afiş: TMDB. Bu ürün TMDB API\'sini kullanır; TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.</p>'
               if "image.tmdb.org" in poster else "")
+    source = commons_page(video)
+    if source:
+        credit += (f'\n    <p class="film-page-credit">Video kaynağı: <a href="{esc(source)}" target="_blank" rel="noopener">Wikimedia Commons</a>, '
+                   'kamu malı (public domain) olarak işaretli.</p>')
     crumbs_html = " / ".join([f'<a href="{esc(u.replace(SITE + "/", "") or "/")}">{esc(n)}</a>' for n, u in crumbs[:-1]] + [f"<span>{esc(title)}</span>"])
     title_html = f"""<p class="eyebrow">{meta_line}</p>
         <h1>{esc(title)}</h1>"""
@@ -564,6 +575,25 @@ CAT_COLORS = {"Sanat Sineması": ("#8a5c45", "#211c1a"), "Bağımsız": ("#53645
               "Dünya Klasikleri": ("#666b7a", "#1c2028"), "Türk Sineması": ("#8b6c40", "#292016")}
 
 
+def upper_title(f):
+    """films.js'teki upperTitle() ile aynı kural."""
+    title, original = f["title"], f.get("original_title") or ""
+    turkish = re.search("[çğıöşüÇĞİÖŞÜ]", title) or (original and original.lower() != title.lower())
+    return title.replace("i", "İ").upper() if turkish else title.upper()
+
+
+def dark_shade(color):
+    """films.js'teki darkShade() ile aynı: kategori renginden kartın koyu ikinci tonu."""
+    parts = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{int(c * 0.28 + 0x14 * 0.72 + 0.5):02x}" for c in parts)
+
+
+def commons_page(video):
+    """Wikimedia Commons'taki dosyanın tanıtım sayfası (kaynak göstermek için)."""
+    m = re.match(r"^https://upload\.wikimedia\.org/wikipedia/commons/(?:transcoded/)?[0-9a-f]/[0-9a-f]{2}/([^/]+)", str(video or ""))
+    return f"https://commons.wikimedia.org/wiki/File:{m.group(1)}" if m else ""
+
+
 def poster_img(src, title, eager):
     """app.js'teki posterAttrs() ile aynı: küçük ekranda küçük afiş, ekranda görünmeyen afişi sonra yükle."""
     srcset = ""
@@ -581,7 +611,7 @@ def card(f, slug, i):
     return (f'        <article class="film-card"><div class="poster" style="--c1:{c1};--c2:{c2}">'
             + (poster_img(poster, f["title"], i < 4) if poster else "")
             + f'<span class="poster-year">{esc(clean(f.get("year")) or "—")}</span>'
-            + f'<span class="poster-title">{esc(f["title"].upper())}</span></div>'
+            + f'<span class="poster-title">{esc(upper_title(f))}</span></div>'
             + f'<h3><a href="film/{slug}">{esc(f["title"])}</a></h3>'
             + f'<small>{esc(clean(f.get("director")) or "—")} · {esc(cats[0] if cats else "")}</small></article>')
 
